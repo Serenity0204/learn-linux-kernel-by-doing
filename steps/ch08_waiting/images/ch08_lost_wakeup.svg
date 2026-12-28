@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">丢失的唤醒：先看、再睡，中间有一道缝</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间从左向右；上一排是读者（CPU 0），下一排是写者（CPU 1）</text>
+<rect x="32" y="92" width="1136" height="222" rx="12" fill="#FFF5F6" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="52" y="118" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">错：先检查条件，后设状态</text>
+<text x="48" y="159" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">读者</text>
+<polyline points="150,154 1150,154" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="48" y="233" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">写者</text>
+<polyline points="150,228 1150,228" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+<rect x="160" y="132" width="180" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="250" y="158.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">① 看：没数据</text>
+<rect x="360" y="206" width="150" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="435" y="232.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">② 放入数据</text>
+<rect x="525" y="206" width="200" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="625" y="232.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ wake_up()：没人睡</text>
+<rect x="745" y="132" width="190" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="840" y="158.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ 状态 = 睡眠</text>
+<rect x="950" y="132" width="190" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1045" y="158.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ schedule()</text>
+<rect x="360" y="132" width="365" height="44" rx="6" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="542" y="159" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">缝：读者还以为没数据</text>
+<text x="1045" y="202" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">永远睡下去</text>
+<text x="600" y="290" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据已经在那里，唤醒也发过了，只是发给了一个还没睡的人</text>
+<rect x="32" y="332" width="1136" height="232" rx="12" fill="#F2FCF8" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="52" y="358" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">对：先设状态（并挂进队列），后检查条件</text>
+<text x="48" y="399" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">读者</text>
+<polyline points="150,394 1150,394" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+<text x="48" y="473" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">写者</text>
+<polyline points="150,468 1150,468" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+<rect x="160" y="372" width="190" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="255" y="398.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">① 进队列，状态 = 睡眠</text>
+<rect x="365" y="372" width="150" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="440" y="398.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">② 看：没数据</text>
+<rect x="530" y="446" width="140" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="472.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ 放入数据</text>
+<rect x="685" y="446" width="200" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="785" y="472.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ wake_up()</text>
+<rect x="900" y="372" width="240" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1020" y="398.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ schedule() 立刻返回</text>
+<polyline points="785,444 785,398" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="785,398 898,398" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="775" y="392" font-size="13" fill="#0E9F6E" text-anchor="end" xml:space="preserve">把状态改回 RUNNING</text>
+<text x="600" y="540" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">唤醒落在缝里也没事：它改掉了状态，schedule() 不会让读者睡着；醒来后再看一次条件</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">顺序：登记 → 设状态 → 检查 → 睡。写者的顺序：改条件 → wake_up</text>
+</svg>

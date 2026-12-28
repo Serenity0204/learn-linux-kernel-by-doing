@@ -12,7 +12,7 @@ IMAGE=$KBUILD/arch/arm64/boot/Image
 
 boot() {  # boot <shared dir> <extra kernel arguments> [qemu arguments]
   local dir=$1 append=$2; shift 2
-  qemu-system-aarch64 -M virt,gic-version=3 -cpu cortex-a72 -smp "${SMP:-2}" -m "${MEM:-512M}" \
+  exec qemu-system-aarch64 -M virt,gic-version=3 -cpu cortex-a72 -smp "${SMP:-2}" -m "${MEM:-512M}" \
     -kernel "$IMAGE" -initrd "$INITRD" -append "console=ttyAMA0 nokaslr panic=-1 $append" \
     -nographic -no-reboot -nic none \
     -fsdev local,id=lab,path="$dir",security_model=none -device virtio-9p-pci,fsdev=lab,mount_tag=lab \

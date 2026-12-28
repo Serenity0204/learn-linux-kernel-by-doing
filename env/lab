@@ -18,10 +18,10 @@ if [ $variant = my ] && [ ! -d "$lab/my" ]; then cp -r "$lab/starter" "$lab/my";
 out=$WORK/labs/$CONFIG/${name/\//-}-$variant; rm -rf "$out"; mkdir -p "$out"   # never build inside the repository
 cp -r "$lab/$variant/." "$out/"; cp "$lab"/*test.sh "$out/"
 build() {
-  [ ! -f "$out/Kbuild" ] || make -s -C "$KBUILD" M="$out" modules
+  [ ! -f "$out/Kbuild" ] || make -s -C "$KBUILD" M="$out" modules || return 1
   for c in "$out"/user/*.c; do
     [ -f "$c" ] || continue
-    "${CROSS_COMPILE}gcc" -static -O2 -Wall -pthread -I"$out" -o "${c%.c}" "$c"
+    "${CROSS_COMPILE}gcc" -static -O2 -Wall -pthread -I"$out" -o "${c%.c}" "$c" || return 1
   done
 }
 # A lab with host-test.sh is tested on your computer: it starts the VM (or GDB) itself.

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">该用哪一种等法</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">从上往下问自己；前两行是内核内部怎么等，后四行是用户程序怎么等</text>
+<text x="250" y="108" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" xml:space="preserve">你的情况</text>
+<text x="650" y="108" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" xml:space="preserve">用什么</text>
+<text x="990" y="108" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" xml:space="preserve">例子</text>
+<circle cx="56" cy="146" r="15" fill="#7C3AED"/>
+<text x="56" y="151.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<rect x="86" y="124" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="151.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">内核里要等「某个条件」成立</text>
+<polyline points="420,146 486,146" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="492" y="124" width="320" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="652" y="151.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">wait_event_interruptible()</text>
+<text x="990" y="151" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据到了、有空位了</text>
+<circle cx="56" cy="204" r="15" fill="#7C3AED"/>
+<text x="56" y="209.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<rect x="86" y="182" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="209.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">内核里只等「一件事做完」一次</text>
+<polyline points="420,204 486,204" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="492" y="182" width="320" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="652" y="209.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">completion</text>
+<text x="990" y="209" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">固件下载完、线程结束</text>
+<circle cx="56" cy="262" r="15" fill="#0E9F6E"/>
+<text x="56" y="267.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<rect x="86" y="240" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="267.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">用户只等一个设备</text>
+<polyline points="420,262 486,262" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="492" y="240" width="320" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="652" y="267.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">阻塞 read() / write()</text>
+<text x="990" y="267" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">cat、大多数小程序</text>
+<circle cx="56" cy="320" r="15" fill="#0E9F6E"/>
+<text x="56" y="325.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<rect x="86" y="298" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="325.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">用户同时等很多个 fd</text>
+<polyline points="420,320 486,320" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="492" y="298" width="320" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="652" y="325.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">epoll（少量可用 poll）</text>
+<text x="990" y="325" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">服务器、事件循环</text>
+<circle cx="56" cy="378" r="15" fill="#B7860B"/>
+<text x="56" y="383.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<rect x="86" y="356" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="383.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">用户在忙别的，想被打断一下</text>
+<polyline points="420,378 486,378" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="492" y="356" width="320" height="44" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="652" y="383.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">fasync + SIGIO</text>
+<text x="990" y="383" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">老程序；现在少用</text>
+<circle cx="56" cy="436" r="15" fill="#64748B"/>
+<text x="56" y="441.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<rect x="86" y="414" width="330" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="251" y="441.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">要批量提交大量 I/O</text>
+<polyline points="420,436 486,436" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="492" y="414" width="320" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="652" y="441.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">io_uring</text>
+<text x="990" y="441" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">高性能存储与网络</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">驱动实现阻塞、O_NONBLOCK、.poll 三样，poll / select / epoll 全部能用</text>
+</svg>
