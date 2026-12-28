@@ -294,7 +294,7 @@ spin_unlock(&lock);
 | `spinlock_t` | 自旋 | 能 | 变成可睡眠的锁（基于 rtmutex） |
 | `mutex` | 睡眠 | 不能 | 睡眠 |
 
-**PREEMPT_RT** 是实时内核配置，6.18 主线自带。它让大部分中断处理跑在线程里，`spinlock_t` 的临界区可以被抢占。驱动照常用 `spinlock_t`；只有调度器、中断控制器这类最底层代码才用 `raw_spinlock_t`。
+**PREEMPT_RT** 是实时内核配置，6.18 主线自带。它让大部分中断处理跑在线程里，`spinlock_t` 的临界区可以被抢占。驱动照常用 `spinlock_t`；只有调度器、中断控制器这类最底层代码才用 `raw_spinlock_t`。一个例外：在 RT 上不会被线程化的硬中断处理函数（例如自己写了硬部分、又带 `IRQF_ONESHOT`）里只能用 `raw_spinlock_t`，见[第 22 章](../ch22_interrupts/README.md)。
 
 自旋锁还是 mutex？临界区只有几十条指令、或在中断里：自旋锁。临界区里要睡、或很长：mutex（第 21 章）。
 

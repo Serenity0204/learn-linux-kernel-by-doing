@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一次中断走过的台阶</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">从左到右是时间；越往下，离硬件越远、离你的代码越近</text>
+<rect x="32" y="100" width="230" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="44" y="122" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">向量表</text>
+<text x="44" y="144" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1h_64_irq</text>
+<text x="252" y="122" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">保存寄存器</text>
+<rect x="150" y="162" width="230" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="162" y="184" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">进硬中断</text>
+<text x="162" y="206" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">irq_enter_rcu</text>
+<text x="370" y="184" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">换到中断栈</text>
+<polyline points="110,156 110,190 148,190" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="268" y="224" width="230" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="280" y="246" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">问 GIC</text>
+<text x="280" y="268" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">gic_handle_irq</text>
+<text x="488" y="246" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">读 ICC_IAR1 → 33</text>
+<polyline points="228,218 228,252 266,252" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="386" y="286" width="250" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="398" y="308" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">查号</text>
+<text x="398" y="330" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">generic_handle_domain_irq</text>
+<text x="626" y="308" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">33 → irq_desc</text>
+<polyline points="346,280 346,314 384,314" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="504" y="348" width="230" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="516" y="370" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">流控</text>
+<text x="516" y="392" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">handle_fasteoi_irq</text>
+<text x="724" y="370" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">锁 desc、记数</text>
+<polyline points="464,342 464,376 502,376" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="622" y="410" width="230" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="634" y="432" font-size="14" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">你的代码</text>
+<text x="634" y="454" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">action-&gt;handler()</text>
+<text x="842" y="432" font-size="12" fill="#5B6B82" text-anchor="end" xml:space="preserve">应答设备</text>
+<polyline points="582,404 582,438 620,438" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="800" y="122" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">回去的路</text>
+<rect x="800" y="140" width="360" height="42" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="980" y="166.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">① 写 ICC_EOIR1：这个号处理完了</text>
+<rect x="800" y="196" width="360" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="980" y="222.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">② irq_exit_rcu：有 softirq 就先做</text>
+<polyline points="980,182 980,195" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="800" y="252" width="360" height="42" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="980" y="278.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ 需要换任务吗？这里可以抢占</text>
+<polyline points="980,238 980,251" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="800" y="308" width="360" height="42" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="980" y="334.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ 恢复寄存器，eret</text>
+<polyline points="980,294 980,307" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="854,438 920,438 920,352" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="930" y="412" font-size="13" fill="#0E9F6E" text-anchor="start" xml:space="preserve">处理函数返回</text>
+<polyline points="40,504 1150,504" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<rect x="40" y="514" width="150" height="24" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="115" y="531" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">原来的任务</text>
+<rect x="190" y="514" width="640" height="24" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="510" y="531" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">本 CPU 中断一直关着（硬中断上下文）：不能睡</text>
+<rect x="830" y="514" width="160" height="24" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="910" y="531" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">softirq（开中断）</text>
+<rect x="990" y="514" width="150" height="24" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1065" y="531" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">原任务或别人</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">处理函数每多花 1 µs，本 CPU 上别的中断就晚 1 µs</text>
+</svg>

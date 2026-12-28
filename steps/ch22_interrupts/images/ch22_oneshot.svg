@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="648" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">电平中断＋线程：为什么要 IRQF_ONESHOT</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">设备只在线程里才被安抚下来时，线一直是高的</text>
+<text x="32" y="120" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">没有 ONESHOT（假设内核放行）</text>
+<text x="40" y="176" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">中断线</text>
+<polyline points="150,190 220,190 220,150 1130,150" fill="none" stroke="#EA8A0B" stroke-width="3"/>
+<text x="40" y="230" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">CPU</text>
+<rect x="220" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="237" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="264" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="281" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="308" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="325" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="352" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="369" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="396" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="413" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="440" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="457" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="484" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="501" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="528" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="545" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="572" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="589" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="616" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="633" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="660" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="677" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="704" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="721" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="748" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="765" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="792" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="809" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="836" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="853" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="880" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="897" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="924" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="941" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="968" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="985" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="1012" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1029" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="1056" y="210" width="34" height="30" rx="3" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1073" y="230" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<text x="660" y="268" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">硬处理只唤醒线程就返回 → 线还是高的 → 立刻又进来。线程永远排不上。</text>
+<polyline points="32,290 1168,290" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="32" y="326" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">有 ONESHOT</text>
+<text x="40" y="382" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">中断线</text>
+<polyline points="150,396 220,396 220,356 800,356 800,396 1130,396" fill="none" stroke="#EA8A0B" stroke-width="3"/>
+<text x="40" y="436" font-size="14" fill="#B7860B" text-anchor="start" xml:space="preserve">屏蔽位</text>
+<rect x="262" y="418" width="620" height="26" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="572" y="436" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">GIC 里这一号被 mask：线再高也不送</text>
+<text x="40" y="488" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">CPU</text>
+<rect x="222" y="468" width="40" height="30" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="242" y="488" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬</text>
+<rect x="266" y="468" width="130" height="30" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="331" y="488" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">别的任务</text>
+<rect x="400" y="468" width="478" height="30" rx="3" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="639" y="488" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">irq/N-xxx 线程：可以睡，慢慢读设备、应答</text>
+<rect x="882" y="468" width="248" height="30" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1006" y="488" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">别的任务</text>
+<polyline points="800,360 800,466" fill="none" stroke="#0E9F6E" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="812" y="366" font-size="13" fill="#0E9F6E" text-anchor="start" xml:space="preserve">应答设备，线落下</text>
+<polyline points="880,446 880,516" fill="none" stroke="#B7860B" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="880" y="534" font-size="13" fill="#B7860B" text-anchor="middle" xml:space="preserve">thread_fn 返回后才 unmask</text>
+<rect x="32" y="580" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="608" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">ONESHOT＝硬处理返回后先别开这一号，等线程做完；共享这条线的其他设备也一起等</text>
+</svg>

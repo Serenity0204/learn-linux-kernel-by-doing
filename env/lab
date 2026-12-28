@@ -22,7 +22,10 @@ if [ -f "$lab/vm.conf" ]; then set -a; source "$lab/vm.conf"; set +a; fi
 if [ "$action" = reset ]; then rm -rf "$lab/my"; cp -r "$lab/starter" "$lab/my"; echo "fresh copy in ${lab#"$ROOT"/}/my"; exit; fi
 if [ $variant = my ] && [ ! -d "$lab/my" ]; then cp -r "$lab/starter" "$lab/my"; echo "copied starter/ to ${lab#"$ROOT"/}/my"; fi
 
-out=$WORK/labs/$CONFIG/${name/\//-}-$variant; rm -rf "$out"; mkdir -p "$out"   # never build inside the repository
+out=$WORK/labs/$CONFIG/${name/\//-}-$variant; mkdir -p "$WORK/labs/$CONFIG"   # never build inside the repository
+exec 9> "$out.lock"   # one run at a time: a second one would delete the files of the first
+flock -n 9 || { echo "waiting for another env/lab on $name to finish" >&2; flock 9; }
+rm -rf "$out"; mkdir -p "$out"
 cp -r "$lab/$variant/." "$out/"; cp "$lab"/*test.sh "$out/"
 build() {
   [ ! -f "$out/Kbuild" ] || make -s -C "$KBUILD" M="$out" modules || return 1
