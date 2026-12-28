@@ -1,0 +1,5 @@
+_site/
+__pycache__/
+steps/*/labs/*/my/
+.vm-run
+.vm-exit

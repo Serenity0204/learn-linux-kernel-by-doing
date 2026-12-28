@@ -1,0 +1,33 @@
+#!/bin/bash
+# Builds and tests a lab.
+#   env/lab build ch07/1              builds your code
+#   env/lab shell ch07/1              builds, then opens a VM with your code in /mnt
+#   env/lab test  ch07/1 [step]       builds, then runs the tests in a VM (all steps, or up to one)
+#   env/lab reset ch07/1              throws your code away and starts again from starter/
+# Your code is in the lab's my/ folder, copied from starter/ the first time. --solution uses solution/.
+set -euo pipefail
+here=$(dirname "$0"); source "$here/common.sh"
+usage() { sed -n '2,8s/^# \?//p' "$0"; exit 2; }
+[ $# -ge 2 ] || usage
+action=$1; name=$2; shift 2; variant=my; step=
+for a in "$@"; do case $a in --solution) variant=solution ;; --starter) variant=starter ;; *) step=$a ;; esac; done
+lab=$(ls -d "$ROOT"/steps/"${name%%/*}"_*/labs/lab"${name##*/}"_* 2>/dev/null) || { echo "no lab $name" >&2; exit 2; }
+if [ "$action" = reset ]; then rm -rf "$lab/my"; cp -r "$lab/starter" "$lab/my"; echo "fresh copy in ${lab#"$ROOT"/}/my"; exit; fi
+if [ $variant = my ] && [ ! -d "$lab/my" ]; then cp -r "$lab/starter" "$lab/my"; echo "copied starter/ to ${lab#"$ROOT"/}/my"; fi
+
+out=$WORK/labs/$CONFIG/${name/\//-}-$variant; rm -rf "$out"; mkdir -p "$out"   # never build inside the repository
+cp -r "$lab/$variant/." "$out/"; cp "$lab/test.sh" "$out/"
+build() {
+  [ ! -f "$out/Kbuild" ] || make -s -C "$KBUILD" M="$out" modules
+  for c in "$out"/user/*.c; do
+    [ -f "$c" ] || continue
+    "${CROSS_COMPILE}gcc" -static -O2 -Wall -pthread -I"$out" -o "${c%.c}" "$c"
+  done
+}
+build || { echo "build failed" >&2; exit 1; }
+case $action in
+build) echo "built in $out" ;;
+shell) "$here/vm" shell "$out" ;;
+test)  "$here/vm" run -d "$out" "sh test.sh $step" ;;
+*)     usage ;;
+esac

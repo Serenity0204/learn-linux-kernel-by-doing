@@ -1,0 +1,17 @@
+#!/bin/sh
+# PID 1 inside the VM.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root
+mount -t proc proc /proc; mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm; mount -t devpts devpts /dev/pts
+mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
+mount -t tracefs tracefs /sys/kernel/tracing 2>/dev/null
+mount -t tmpfs tmpfs /tmp
+hostname lkd
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=131072 lab /mnt && cd /mnt
+if [ -f /mnt/.vm-run ]; then
+  sh /mnt/.vm-run; code=$?
+  echo $code > /mnt/.vm-exit; sync; poweroff -f
+fi
+echo; echo "Linux $(uname -r) on $(uname -m). Your folder is /mnt. Leave with: poweroff -f (or Ctrl-A X)"
+while :; do setsid cttyhack sh; done
