@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">迁移类型和内存规整：能搬的页才收得拢</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每个大框是一个 pageblock（示意：8 页；我们的虚拟机里是 1024 页）</text>
+<text x="40" y="134" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">规整之前</text>
+<rect x="182" y="104" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="192" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="208" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="228" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="264" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="280" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="300" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="336" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="352" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="372" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="408" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="424" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="444" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="334" y="180" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">MOVABLE 块</text>
+<rect x="512" y="104" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="522" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="538" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="558" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="594" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="610" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="630" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="666" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="682" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="702" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="738" y="112" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="754" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="774" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="664" y="180" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">MOVABLE 块</text>
+<rect x="842" y="104" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="852" y="112" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="868" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="888" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="924" y="112" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="940" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="960" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="996" y="112" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1012" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="1032" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="1068" y="112" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1084" y="138" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="1104" y="112" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="994" y="180" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">UNMOVABLE 块</text>
+<text x="40" y="156" font-size="13" fill="#DC2F45" text-anchor="start" xml:space="preserve">空闲 12 页</text>
+<text x="40" y="176" font-size="13" fill="#DC2F45" text-anchor="start" xml:space="preserve">最大连续 1 页</text>
+<text x="40" y="250" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">规整进行</text>
+<polyline points="208,196 208,232 574,262 574,298" fill="none" stroke="#0284C7" stroke-width="1.6" marker-end="url(#m0284C7)"/>
+<polyline points="280,196 280,232 646,262 646,298" fill="none" stroke="#0284C7" stroke-width="1.6" marker-end="url(#m0284C7)"/>
+<polyline points="352,196 352,232 718,262 718,298" fill="none" stroke="#0284C7" stroke-width="1.6" marker-end="url(#m0284C7)"/>
+<polyline points="424,196 424,232 790,262 790,298" fill="none" stroke="#0284C7" stroke-width="1.6" marker-end="url(#m0284C7)"/>
+<text x="850" y="246" font-size="14" fill="#0284C7" text-anchor="start" xml:space="preserve">迁移扫描器从低地址找能搬的页，</text>
+<text x="850" y="270" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">空闲扫描器从高地址找落脚点</text>
+<text x="40" y="334" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">规整之后</text>
+<rect x="182" y="304" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="192" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="228" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="264" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="300" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="336" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="372" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="408" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="444" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="334" y="380" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">MOVABLE 块</text>
+<rect x="512" y="304" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="522" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="538" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="558" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="574" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="594" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="610" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="630" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="646" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="666" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="682" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="702" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="718" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="738" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="754" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<rect x="774" y="312" width="32" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="790" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">用</text>
+<text x="664" y="380" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">MOVABLE 块</text>
+<rect x="842" y="304" width="304" height="56" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="852" y="312" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="868" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="888" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="924" y="312" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="940" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="960" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="996" y="312" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1012" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="1032" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<rect x="1068" y="312" width="32" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1084" y="338" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">核</text>
+<rect x="1104" y="312" width="32" height="40" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="994" y="380" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">UNMOVABLE 块</text>
+<text x="40" y="414" font-size="13" fill="#0E9F6E" text-anchor="start" xml:space="preserve">得到一个连续 8 页的块</text>
+<rect x="190" y="420" width="470" height="100" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="425" y="450" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">用户页（蓝）能搬</text>
+<text x="425" y="478" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">进程只用虚拟地址：改页表项，指向新页即可</text>
+<text x="425" y="502" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">页的内容和虚拟地址都不变</text>
+<rect x="690" y="420" width="478" height="100" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="929" y="450" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">内核页（红）搬不动</text>
+<text x="929" y="478" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">指针直接指向线性映射地址，它和物理地址绑定</text>
+<text x="929" y="502" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">内核不知道谁存了这个指针</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">所以内核按“能不能搬”给 pageblock 分类：不让搬不动的页散落到每一个角落</text>
+</svg>

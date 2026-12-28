@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="648" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">水位线：空闲页少到什么程度，谁出手</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">空闲页像水箱里的水；数字来自 512 MiB 虚拟机的 /proc/zoneinfo（单位：页）</text>
+<rect x="90" y="100" width="300" height="430" rx="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+<rect x="93" y="160" width="294" height="367" rx="10" fill="#D3EEFC"/>
+<text x="240" y="190" font-size="14" fill="#0284C7" text-anchor="middle" xml:space="preserve">空闲页很多（开机时 120697）</text>
+<polyline points="110,134 370,134" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3 5"/>
+<polyline points="76,230 436,230" fill="none" stroke="#0E9F6E" stroke-width="2.5"/>
+<text x="106" y="222" font-size="15" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">high</text>
+<text x="374" y="222" font-size="15" fill="#0E9F6E" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1056</text>
+<polyline points="76,318 436,318" fill="none" stroke="#B7860B" stroke-width="2.5"/>
+<text x="106" y="310" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">low</text>
+<text x="374" y="310" font-size="15" fill="#B7860B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">880</text>
+<polyline points="76,406 436,406" fill="none" stroke="#EA8A0B" stroke-width="2.5"/>
+<text x="106" y="398" font-size="15" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">min</text>
+<text x="374" y="398" font-size="15" fill="#EA8A0B" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">704</text>
+<polyline points="76,480 436,480" fill="none" stroke="#DC2F45" stroke-width="2.5"/>
+<text x="106" y="472" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">原子分配的底线</text>
+<text x="374" y="472" font-size="15" fill="#DC2F45" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">264</text>
+<rect x="470" y="108" width="690" height="74" rx="10" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="490" y="132" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">low 之上：快速路径</text>
+<text x="490" y="154" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">直接从空闲链表拿，谁也不惊动。</text>
+<polyline points="468,145 442,145" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="470" y="194" width="690" height="74" rx="10" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="490" y="218" font-size="15" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">回到 high：kswapd 睡下</text>
+<text x="490" y="240" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">后台回收到这里为止。</text>
+<polyline points="468,231 442,231" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="470" y="278" width="690" height="80" rx="10" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="490" y="302" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">跌破 low：唤醒 kswapd</text>
+<text x="490" y="324" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">本次分配照常进行（可以用到 min），回收在后台做。</text>
+<polyline points="468,318 442,318" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="470" y="368" width="690" height="80" rx="10" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="490" y="392" font-size="15" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">跌破 min：分配者自己动手（慢速路径）</text>
+<text x="490" y="414" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">能睡的分配：直接回收、内存规整；还不行才轮到 OOM。</text>
+<polyline points="468,408 442,408" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="470" y="458" width="690" height="72" rx="10" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="490" y="482" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">保留区：只给不能等的人</text>
+<text x="490" y="504" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">GFP_ATOMIC 可以把 min 打到 3/8：704 → 264。</text>
+<polyline points="468,494 442,494" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<circle cx="1110" cy="214" r="9.1" fill="#F8C9A0" stroke="#0E9F6E" stroke-width="1.8"/>
+<path d="M1096 246.2 q0 -19.6 14 -19.6 q14 0 14 19.6 z" fill="#0E9F6E"/>
+<circle cx="1110" cy="298" r="9.1" fill="#F8C9A0" stroke="#B7860B" stroke-width="1.8"/>
+<path d="M1096 330.2 q0 -19.6 14 -19.6 q14 0 14 19.6 z" fill="#B7860B"/>
+<circle cx="1110" cy="390" r="9.1" fill="#F8C9A0" stroke="#EA8A0B" stroke-width="1.8"/>
+<path d="M1096 422.2 q0 -19.6 14 -19.6 q14 0 14 19.6 z" fill="#EA8A0B"/>
+<rect x="32" y="580" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="608" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">水位不是上限，是触发器：low 叫后台的人，min 让分配者自己干活</text>
+</svg>

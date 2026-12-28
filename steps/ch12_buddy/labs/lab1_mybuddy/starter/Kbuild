@@ -1,0 +1,2 @@
+obj-m += buddylab.o
+buddylab-y := harness.o mybuddy.o
