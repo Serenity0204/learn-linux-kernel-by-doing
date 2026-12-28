@@ -58,3 +58,5 @@ labs/lab1_name/
 - **starter 必须失败，solution 必须全过。** solution 还要通过 `checkpatch.pl --no-tree --strict`（可忽略的写明原因）。
 - 内核代码照内核风格：Tab 缩进，`pr_info`／`dev_info`，错误路径用 `goto` 反向清理，注释写英文。
 - 要在主机上测试的 lab（编译内核、GDB）用 `host-test.sh` 代替 `test.sh`，可用变量 `ROOT WORK KBUILD LINUX IMAGE INITRD`。
+- 需要 debug 内核（KASAN、lockdep、kmemleak）的 lab：在 lab 目录放一个文件 `config`，内容是 `debug`；README 的「准备」要写 `env/build-kernel.sh debug`。
+- 需要特别硬件或更多 CPU 的 lab：在 lab 目录放 `vm.conf`（shell 语法），例如 `QEMU_ARGS='-device edu'`、`SMP=${SMP:-4}`；`env/lab shell` 和 `env/lab test` 都会用它。README 里写明这台虚拟机多了什么。

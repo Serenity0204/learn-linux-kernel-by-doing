@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">AB-BA：没撞上，lockdep 也能看出来</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">左：真的撞上时的样子；右：lockdep 只记“拿着谁的时候又拿了谁”</text>
+<rect x="32" y="92" width="556" height="392" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="310" y="122" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">撞上了：两边都转圈</text>
+<circle cx="110" cy="232" r="13" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M90 278 q0 -28 20 -28 q20 0 20 28 z" fill="#0284C7"/>
+<text x="110" y="300" font-size="15" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">CPU0</text>
+<circle cx="510" cy="232" r="13" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M490 278 q0 -28 20 -28 q20 0 20 28 z" fill="#7C3AED"/>
+<text x="510" y="300" font-size="15" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CPU1</text>
+<path d="M292 170 v-16 a18 18 0 0 1 36 0 v16" fill="none" stroke="#0284C7" stroke-width="7"/>
+<rect x="278" y="168" width="64" height="50" rx="8" fill="#0284C7"/>
+<text x="310" y="200" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">A</text>
+<path d="M292 350 v-16 a18 18 0 0 1 36 0 v16" fill="none" stroke="#7C3AED" stroke-width="7"/>
+<rect x="278" y="348" width="64" height="50" rx="8" fill="#7C3AED"/>
+<text x="310" y="380" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">B</text>
+<polyline points="136,224 272,190" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="190" y="188" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">① 拿着</text>
+<polyline points="484,270 348,372" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="456" y="344" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">② 拿着</text>
+<polyline points="136,270 272,372" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mDC2F45)"/>
+<text x="176" y="344" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">③ 等</text>
+<polyline points="484,224 348,190" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mDC2F45)"/>
+<text x="428" y="188" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">④ 等</text>
+<text x="310" y="452" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">要时机刚好才发生，测试常常碰不到</text>
+<rect x="612" y="92" width="556" height="392" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="890" y="122" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">lockdep 的依赖图：出现环就报</text>
+<path d="M722 260 v-16 a18 18 0 0 1 36 0 v16" fill="none" stroke="#0284C7" stroke-width="7"/>
+<rect x="708" y="258" width="64" height="50" rx="8" fill="#0284C7"/>
+<text x="740" y="290" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">A</text>
+<path d="M1022 260 v-16 a18 18 0 0 1 36 0 v16" fill="none" stroke="#7C3AED" stroke-width="7"/>
+<rect x="1008" y="258" width="64" height="50" rx="8" fill="#7C3AED"/>
+<text x="1040" y="290" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">B</text>
+<polyline points="770,244 830,190 950,190 1010,244" fill="none" stroke="#0E9F6E" stroke-width="3" marker-end="url(#m0E9F6E)"/>
+<text x="890" y="176" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">周一早上：拿着 A 拿 B</text>
+<polyline points="1010,312 950,366 830,366 770,312" fill="none" stroke="#DC2F45" stroke-width="3" marker-end="url(#mDC2F45)"/>
+<text x="890" y="394" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">一小时后：拿着 B 拿 A</text>
+<text x="890" y="282" font-size="18" fill="#DC2F45" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A → B → A</text>
+<text x="890" y="452" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">两条路径先后各走一次就够了</text>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">规矩：所有代码按同一个顺序拿锁；节点是锁类（lock class），不是某一把锁</text>
+</svg>

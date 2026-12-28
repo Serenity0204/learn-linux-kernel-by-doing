@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">放一次锁，要惊动几个 CPU？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">CPU0 放锁，CPU1～3 在等；方框里是各 CPU 缓存中正在盯着的缓存行（cache line）</text>
+<text x="40" y="112" font-size="17" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">ticket：大家盯同一行</text>
+<rect x="420" y="130" width="360" height="50" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="600" y="160.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lock：owner | next</text>
+<rect x="250" y="224" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="306" y="248" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU0</text>
+<polyline points="242,250 250,250" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,266 250,266" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,282 250,282" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,298 250,298" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,314 250,314" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="258" y="262" width="96" height="36" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="306" y="284.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">owner++</text>
+<text x="306" y="322" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">写：放锁</text>
+<polyline points="306,222 530,182" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="450" y="224" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="506" y="248" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU1</text>
+<polyline points="442,250 450,250" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,266 450,266" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,282 450,282" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,298 450,298" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,314 450,314" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="458" y="262" width="96" height="36" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="506" y="284.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">作废</text>
+<text x="506" y="322" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">重新读取</text>
+<polyline points="600,182 506,220" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="650" y="224" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="706" y="248" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU2</text>
+<polyline points="642,250 650,250" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,266 650,266" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,282 650,282" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,298 650,298" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,314 650,314" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="658" y="262" width="96" height="36" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="706" y="284.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">作废</text>
+<text x="706" y="322" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">重新读取</text>
+<polyline points="600,182 706,220" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="850" y="224" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="906" y="248" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU3</text>
+<polyline points="842,250 850,250" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,266 850,266" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,282 850,282" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,298 850,298" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,314 850,314" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="858" y="262" width="96" height="36" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="906" y="284.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">作废</text>
+<text x="906" y="322" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">重新读取</text>
+<polyline points="600,182 906,220" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<text x="1130" y="270" font-size="15" fill="#DC2F45" text-anchor="end" font-weight="700" xml:space="preserve">3 个都失效</text>
+<text x="1130" y="296" font-size="14" fill="#5B6B82" text-anchor="end" xml:space="preserve">只有 1 个能进</text>
+<polyline points="32,362 1168,362" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="40" y="394" font-size="17" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">MCS：各盯自己的节点</text>
+<rect x="250" y="418" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="306" y="442" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU0</text>
+<polyline points="242,444 250,444" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,460 250,460" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,476 250,476" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,492 250,492" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="242,508 250,508" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="258" y="456" width="96" height="36" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="306" y="478.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">写 node1</text>
+<text x="306" y="516" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">放锁</text>
+<rect x="450" y="418" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="506" y="442" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU1</text>
+<polyline points="442,444 450,444" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,460 450,460" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,476 450,476" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,492 450,492" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="442,508 450,508" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="458" y="456" width="96" height="36" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="506" y="478.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">node1</text>
+<text x="506" y="516" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">被叫到</text>
+<rect x="650" y="418" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="706" y="442" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU2</text>
+<polyline points="642,444 650,444" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,460 650,460" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,476 650,476" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,492 650,492" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="642,508 650,508" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="658" y="456" width="96" height="36" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="706" y="478.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">node2</text>
+<text x="706" y="516" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">缓存没动</text>
+<rect x="850" y="418" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="906" y="442" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU3</text>
+<polyline points="842,444 850,444" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,460 850,460" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,476 850,476" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,492 850,492" fill="none" stroke="#64748B" stroke-width="3"/>
+<polyline points="842,508 850,508" fill="none" stroke="#64748B" stroke-width="3"/>
+<rect x="858" y="456" width="96" height="36" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="906" y="478.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">node3</text>
+<text x="906" y="516" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">缓存没动</text>
+<polyline points="306,416 306,398 506,398 506,416" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="406" y="392" font-size="13" fill="#7C3AED" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">locked = 1</text>
+<text x="1130" y="464" font-size="15" fill="#0E9F6E" text-anchor="end" font-weight="700" xml:space="preserve">只有 1 个失效</text>
+<text x="1130" y="490" font-size="14" fill="#5B6B82" text-anchor="end" xml:space="preserve">别人照旧转圈</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">等待者为 N 时，ticket 每次交接要让 N 个缓存各取一次新行；MCS 只让下一个取一次</text>
+</svg>

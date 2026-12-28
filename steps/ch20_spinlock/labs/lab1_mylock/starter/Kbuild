@@ -1,0 +1,2 @@
+obj-m += locktest.o
+locktest-y := harness.o mylock.o
