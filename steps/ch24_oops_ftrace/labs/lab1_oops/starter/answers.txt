@@ -1,0 +1,39 @@
+# Fill in after the "=". Line numbers are those of starter/faulty.c.
+# Report N is saved as report N when you run: env/lab test ch24/1 N
+
+# 1: "reading a channel's status kills the shell"
+q1_function=
+q1_line=
+# the register that held the bad pointer, for example x19
+q1_register=
+# the struct member the code tried to access
+q1_member=
+
+# 2: "renaming a channel crashes inside a kernel library function"
+# the function of faulty.c that made the call, and the line of the call
+q2_function=
+q2_line=
+# the value of the bad argument that call received, 16 hex digits
+q2_value=
+
+# 3: "closing a session crashes on a very strange address"
+q3_function=
+q3_line=
+# the value of the register that held the bad pointer, 16 hex digits
+q3_value=
+# the struct member that pointer was read from
+q3_member=
+
+# 4: "flushing the queue crashes on another strange address"
+q4_function=
+q4_line=
+# the faulting virtual address, 16 hex digits
+q4_address=
+
+# 5: "one calibration failed, and since then cat /proc/faulty never returns"
+q5_function=
+q5_line=
+# the name of the lock that was left locked
+q5_lock=
+# the one-letter state of the stuck cat (see /proc/<pid>/status)
+q5_state=

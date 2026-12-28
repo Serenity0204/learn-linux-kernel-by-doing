@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">从 pc 走到源码的那一行</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">符号 + 偏移 → 指令 → 源码行；指令里的 #24 再指出是哪个结构体成员</text>
+<rect x="32" y="100" width="420" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="242" y="133.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">pc : demo_store.constprop.0+0xc/0x20</text>
+<text x="470" y="124" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">函数开头往后 0xc 字节；整个函数 0x20 字节</text>
+<text x="470" y="148" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">arm64 每条指令 4 字节，所以是第 4 条</text>
+<text x="32" y="196" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">模块里这个函数的指令（objdump -d oopsdemo.ko）</text>
+<text x="84" y="235" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x0</text>
+<rect x="96" y="212" width="250" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="221" y="234.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nop</text>
+<text x="84" y="275" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x4</text>
+<rect x="96" y="252" width="250" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="221" y="274.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nop</text>
+<text x="84" y="315" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x8</text>
+<rect x="96" y="292" width="250" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="221" y="314.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mov  w1, #0x2a</text>
+<text x="84" y="355" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0xc</text>
+<rect x="96" y="332" width="250" height="34" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="221" y="354.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">str  w1, [x0, #24]</text>
+<text x="84" y="395" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x10</text>
+<rect x="96" y="372" width="250" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="221" y="394.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ret</text>
+<polyline points="346,349 440,349" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="346" y="440" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">faddr2line 或 gdb 的 list *</text>
+<rect x="444" y="320" width="330" height="96" rx="8" fill="#0F172A"/>
+<text x="460" y="345" font-size="13" fill="#94A3B8" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">oopsdemo.c:27  demo_store(d, val)</text>
+<text x="460" y="373" font-size="15" fill="#FFFFFF" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">29:  d-&gt;last = val;</text>
+<text x="460" y="400" font-size="13" fill="#94A3B8" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">    ^ 需要 -g 的调试信息</text>
+<text x="830" y="196" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">struct demo_dev（gdb: ptype /o）</text>
+<text x="878" y="228" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="890" y="212" width="220" height="70" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1000" y="252.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">name[16]</text>
+<text x="878" y="298" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">16</text>
+<rect x="890" y="282" width="220" height="46" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1000" y="310.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hits</text>
+<text x="878" y="344" font-size="14" fill="#DC2F45" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">24</text>
+<rect x="890" y="328" width="220" height="46" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1000" y="356.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">last</text>
+<text x="878" y="390" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">28</text>
+<rect x="890" y="374" width="220" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1000" y="396.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">（填充）</text>
+<polyline points="774,373 884,365" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="96" y="456" width="320" height="50" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="256" y="486.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x0 = 0000000000000000</text>
+<text x="440" y="488" font-size="24" fill="#1E293B" text-anchor="middle" xml:space="preserve">+</text>
+<rect x="466" y="456" width="200" height="50" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="566" y="486.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">24 = 0x18</text>
+<text x="692" y="488" font-size="24" fill="#1E293B" text-anchor="middle" xml:space="preserve">=</text>
+<rect x="720" y="456" width="390" height="50" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="915" y="486.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">出错地址 0000000000000018</text>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">手算能对上（基址寄存器 + 偏移 = 出错地址），才算找对了坏指针</text>
+</svg>

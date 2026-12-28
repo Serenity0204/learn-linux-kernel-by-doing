@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">函数入口的两个 NOP：开跟踪时原地改写</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">arm64 用 -fpatchable-function-entry=2 编译，每个可跟踪函数开头预留两条空指令</text>
+<rect x="32" y="96" width="350" height="330" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="207" y="126" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">编译出来的样子</text>
+<rect x="72" y="144" width="270" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="207" y="170.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nop</text>
+<rect x="72" y="196" width="270" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="207" y="222.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nop</text>
+<rect x="72" y="248" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="207" y="274.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">函数原来的指令</text>
+<rect x="72" y="300" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="207" y="326.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">...</text>
+<rect x="72" y="352" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="207" y="378.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ret</text>
+<text x="207" y="411" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">demo_work()</text>
+<rect x="425" y="96" width="350" height="330" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="600" y="126" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">启动/加载后，跟踪关着</text>
+<rect x="465" y="144" width="270" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="600" y="170.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mov x9, x30</text>
+<rect x="465" y="196" width="270" height="42" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="600" y="222.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nop</text>
+<rect x="465" y="248" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="600" y="274.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">函数原来的指令</text>
+<rect x="465" y="300" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="600" y="326.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">...</text>
+<rect x="465" y="352" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="600" y="378.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ret</text>
+<text x="600" y="411" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">demo_work()</text>
+<rect x="818" y="96" width="350" height="330" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="993" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">开了跟踪</text>
+<rect x="858" y="144" width="270" height="42" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="993" y="170.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mov x9, x30</text>
+<rect x="858" y="196" width="270" height="42" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="993" y="222.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">bl ftrace_caller</text>
+<rect x="858" y="248" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="993" y="274.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">函数原来的指令</text>
+<rect x="858" y="300" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="993" y="326.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">...</text>
+<rect x="858" y="352" width="270" height="42" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="993" y="378.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ret</text>
+<text x="993" y="411" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">demo_work()</text>
+<polyline points="384,240 422,240" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<polyline points="777,216 815,216" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)" marker-start="url(#m7C3AED)"/>
+<text x="600" y="452" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">几乎零开销：只多执行一条 mov 和一条 nop</text>
+<text x="993" y="452" font-size="14" fill="#7C3AED" text-anchor="middle" xml:space="preserve">记下「谁调用了我」，写进环形缓冲区</text>
+<text x="207" y="452" font-size="14" fill="#B7860B" text-anchor="middle" xml:space="preserve">两个空位</text>
+<text x="600" y="484" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">x30 是返回地址：bl 会覆盖它，所以先存进 x9</text>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">跟踪开关改的是机器码本身，关掉时不需要任何 if 判断</text>
+</svg>

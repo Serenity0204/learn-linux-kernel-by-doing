@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">kprobe 与 tracepoint：时间轴上发生了什么</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">kprobe 靠异常半路拦下来；tracepoint 是作者事先留好的岔道</text>
+<text x="32" y="108" font-size="16" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">kprobe + kretprobe（任何函数都能临时装，除了黑名单）</text>
+<polyline points="32,214 1166,214" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#m64748B)"/>
+<text x="1166" y="236" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">时间</text>
+<rect x="32" y="130" width="130" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="97" y="163.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">调用者 bl</text>
+<circle cx="97" cy="214" r="5" fill="#64748B"/>
+<rect x="170" y="130" width="190" height="56" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="265" y="153.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 1 条是 BRK</text>
+<text x="265" y="174.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">进异常</text>
+<circle cx="265" cy="214" r="5" fill="#DC2F45"/>
+<rect x="368" y="130" width="180" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="458" y="153.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">pre_handler</text>
+<text x="458" y="174.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读参数</text>
+<circle cx="458" cy="214" r="5" fill="#0E9F6E"/>
+<rect x="556" y="130" width="180" height="56" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="646" y="153.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">执行原指令</text>
+<text x="646" y="174.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">单步或模拟</text>
+<circle cx="646" cy="214" r="5" fill="#B7860B"/>
+<rect x="744" y="130" width="200" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="844" y="153.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">函数正常运行</text>
+<text x="844" y="174.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">返回地址已换</text>
+<circle cx="844" cy="214" r="5" fill="#64748B"/>
+<rect x="952" y="130" width="200" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1052" y="153.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">蹦床 → handler</text>
+<text x="1052" y="174.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读返回值，回到调用者</text>
+<circle cx="1052" cy="214" r="5" fill="#0E9F6E"/>
+<text x="265" y="252" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">原来的指令被挪到旁边保存</text>
+<text x="32" y="312" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">tracepoint（TRACE_EVENT）：关着的时候</text>
+<rect x="32" y="328" width="300" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="182" y="361.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">函数前半段</text>
+<rect x="340" y="328" width="190" height="56" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="435" y="351.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">nop</text>
+<text x="435" y="372.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">static key = 关</text>
+<rect x="538" y="328" width="300" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="688" y="361.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">函数后半段</text>
+<text x="862" y="362" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">开销约等于一条 nop</text>
+<text x="32" y="432" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">tracepoint：打开后，同一个位置变成跳转</text>
+<rect x="32" y="448" width="300" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="182" y="481.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">函数前半段</text>
+<rect x="340" y="448" width="190" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="435" y="471.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">b 到旁路</text>
+<text x="435" y="492.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">static key = 开</text>
+<rect x="748" y="448" width="300" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="898" y="481.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">函数后半段</text>
+<rect x="520" y="522" width="230" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="635" y="545.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">填字段、写缓冲区</text>
+<text x="635" y="566.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">TP_fast_assign</text>
+<polyline points="435,504 435,550 516,550" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="752,550 898,550 898,508" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">能用 tracepoint 就用它：名字和字段稳定、开销小；没有现成的点，才上 kprobe</text>
+</svg>

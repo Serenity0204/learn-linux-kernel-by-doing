@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="688" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一份 oops，从上往下读六块</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">左边是本章虚拟机里的真实输出（有删节），右边是每一块回答的问题</text>
+<rect x="32" y="88" width="724" height="58" rx="8" fill="#0F172A"/>
+<rect x="32" y="88" width="8" height="58" rx="3" fill="#DC2F45"/>
+<text x="56" y="112" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Unable to handle kernel access to user memory outside</text>
+<text x="56" y="133" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">uaccess routines at virtual address 0000000000000018</text>
+<polyline points="760,117 796,117" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="802" y="88" width="366" height="58" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="818" y="113" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">① 标题</text>
+<text x="818" y="136" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">出了什么事、访问哪个地址</text>
+<rect x="32" y="154" width="724" height="98" rx="8" fill="#0F172A"/>
+<rect x="32" y="154" width="8" height="98" rx="3" fill="#EA8A0B"/>
+<text x="56" y="178" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ESR = 0x0000000096000044</text>
+<text x="56" y="199" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  FSC = 0x04: level 0 translation fault</text>
+<text x="56" y="220" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  CM = 0, WnR = 1, ...</text>
+<text x="56" y="241" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[0000000000000018] pgd=..., pmd=0000000000000000</text>
+<polyline points="760,203 796,203" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="802" y="154" width="366" height="98" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="818" y="199" font-size="16" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">② 异常原因</text>
+<text x="818" y="222" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">硬件怎么说：读还是写、哪种缺页</text>
+<rect x="32" y="260" width="724" height="58" rx="8" fill="#0F172A"/>
+<rect x="32" y="260" width="8" height="58" rx="3" fill="#64748B"/>
+<text x="56" y="284" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Internal error: Oops: 0000000096000044 [#1]  SMP</text>
+<text x="56" y="305" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CPU: 1 UID: 0 PID: 82 Comm: sh Tainted: G  O  6.18.71</text>
+<polyline points="760,289 796,289" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="802" y="260" width="366" height="58" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="818" y="285" font-size="16" fill="#64748B" text-anchor="start" font-weight="700" xml:space="preserve">③ 现场</text>
+<text x="818" y="308" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">第几次事故、哪个 CPU、哪个进程、污染标记</text>
+<rect x="32" y="326" width="724" height="77" rx="8" fill="#0F172A"/>
+<rect x="32" y="326" width="8" height="77" rx="3" fill="#7C3AED"/>
+<text x="56" y="350" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">pc : demo_store.constprop.0+0xc/0x20 [oopsdemo]</text>
+<text x="56" y="371" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lr : crash_write+0x44/0x90 [oopsdemo]</text>
+<text x="56" y="392" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x2 : ffff800081fdbc38 x1 : 000000000000002a x0 : 0000000000000000</text>
+<polyline points="760,364.5 796,364.5" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="802" y="326" width="366" height="77" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="818" y="360.5" font-size="16" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">④ 寄存器</text>
+<text x="818" y="383.5" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">停在哪条指令、手里拿着什么值</text>
+<rect x="32" y="411" width="724" height="77" rx="8" fill="#0F172A"/>
+<rect x="32" y="411" width="8" height="77" rx="3" fill="#0284C7"/>
+<text x="56" y="435" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">demo_store.constprop.0+0xc/0x20 [oopsdemo] (P)</text>
+<text x="56" y="456" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">full_proxy_write+0x70/0xb0</text>
+<text x="56" y="477" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">vfs_write+0xc8/0x2c0</text>
+<polyline points="760,449.5 796,449.5" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="802" y="411" width="366" height="77" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="818" y="445.5" font-size="16" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">⑤ 调用链</text>
+<text x="818" y="468.5" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">怎么走到这里的（叶子函数的调用者看 lr）</text>
+<rect x="32" y="496" width="724" height="58" rx="8" fill="#0F172A"/>
+<rect x="32" y="496" width="8" height="58" rx="3" fill="#0E9F6E"/>
+<text x="56" y="520" font-size="13" fill="#E2E8F0" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Code: ffff8000 aa1e03e9 d503201f 52800541 (b9001801)</text>
+<polyline points="760,525 796,525" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="802" y="496" width="366" height="58" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="818" y="521" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">⑥ 机器码</text>
+<text x="818" y="544" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">括号里是出错的那条指令</text>
+<rect x="32" y="620" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="648" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">地址 0x18 + x0 = 0：一个空指针，加上结构体里偏移 24 的成员</text>
+</svg>
