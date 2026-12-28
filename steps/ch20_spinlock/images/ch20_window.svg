@@ -48,7 +48,7 @@
 <text x="960" y="276.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10</text>
 <polyline points="960,199 840,180" fill="none" stroke="#B7860B" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#mB7860B)"/>
 <text x="960" y="160" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">先到先办</text>
-<text x="890" y="308" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">号一变，所有人都抬头看屏</text>
+<text x="796" y="303" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">号一变，所有人都抬头看屏</text>
 <rect x="32" y="328" width="556" height="220" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
 <text x="310" y="358" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">MCS：排成一队，只看前面那个人</text>
 <rect x="66" y="390" width="90" height="70" rx="6" fill="#EEF2F7" stroke="#64748B" stroke-width="1.8"/>

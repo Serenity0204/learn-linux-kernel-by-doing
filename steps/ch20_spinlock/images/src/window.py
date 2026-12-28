@@ -33,7 +33,7 @@ for i, n in enumerate((8, 9, 10)):
     f.box(px - 18, 260, 36, 24, str(n), GOLD, size=13, mono=True)
     f.line([(px, 199), (828 + i * 6, 180)], GOLD, 1.5, dash="4 4", head=True)
 f.text(960, 160, "先到先办", 14, GREEN)
-f.text(890, 308, "号一变，所有人都抬头看屏", 14, RED)
+f.text(796, 303, "号一变，所有人都抬头看屏", 14, RED)
 
 card(32, 328, "MCS：排成一队，只看前面那个人", GREEN)
 window(66, 390)
