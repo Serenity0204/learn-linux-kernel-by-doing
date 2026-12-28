@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 572" width="1200" height="572" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="570" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">同一个驱动，四扇门</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">先问“这是什么东西”，再决定从哪扇门递出去</text>
+<rect x="40" y="96" width="262" height="374" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="171" y="130" font-size="20" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/dev</text>
+<text x="171" y="156" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据流</text>
+<rect x="56" y="174" width="230" height="180" rx="10" fill="#D3EEFC"/>
+<circle cx="66" cy="384" r="3.5" fill="#0284C7"/>
+<text x="78" y="389" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">传很多数据</text>
+<circle cx="66" cy="414" r="3.5" fill="#0284C7"/>
+<text x="78" y="419" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">二进制、读写、ioctl、mmap</text>
+<circle cx="66" cy="444" r="3.5" fill="#0284C7"/>
+<text x="78" y="449" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">程序依赖它，不能乱改</text>
+<rect x="326" y="96" width="262" height="374" rx="14" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="457" y="130" font-size="20" fill="#0E9F6E" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/sys</text>
+<text x="457" y="156" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一个文件一个值</text>
+<rect x="342" y="174" width="230" height="180" rx="10" fill="#CFF3E3"/>
+<circle cx="352" cy="384" r="3.5" fill="#0E9F6E"/>
+<text x="364" y="389" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">设备的属性和开关</text>
+<circle cx="352" cy="414" r="3.5" fill="#0E9F6E"/>
+<text x="364" y="419" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">cat 读、echo 写</text>
+<circle cx="352" cy="444" r="3.5" fill="#0E9F6E"/>
+<text x="364" y="449" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">是稳定的 ABI</text>
+<rect x="612" y="96" width="262" height="374" rx="14" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="743" y="130" font-size="20" fill="#B7860B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/proc</text>
+<text x="743" y="156" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">状态报告</text>
+<rect x="628" y="174" width="230" height="180" rx="10" fill="#FBF0C9"/>
+<circle cx="638" cy="384" r="3.5" fill="#B7860B"/>
+<text x="650" y="389" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">进程信息和老接口</text>
+<circle cx="638" cy="414" r="3.5" fill="#B7860B"/>
+<text x="650" y="419" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">一页给人看的文字</text>
+<circle cx="638" cy="444" r="3.5" fill="#B7860B"/>
+<text x="650" y="449" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">驱动新接口尽量别放这里</text>
+<rect x="898" y="96" width="262" height="374" rx="14" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1029" y="130" font-size="20" fill="#64748B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">debugfs</text>
+<text x="1029" y="156" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">后门工具箱</text>
+<rect x="914" y="174" width="230" height="180" rx="10" fill="#E2E8F0"/>
+<circle cx="924" cy="384" r="3.5" fill="#64748B"/>
+<text x="936" y="389" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">只给开发者调试</text>
+<circle cx="924" cy="414" r="3.5" fill="#64748B"/>
+<text x="936" y="419" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">格式随便、随时可改</text>
+<circle cx="924" cy="444" r="3.5" fill="#64748B"/>
+<text x="936" y="449" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">正式功能不能依赖它</text>
+<rect x="62" y="232" width="218" height="64" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
+<rect x="52" y="222" width="16" height="84" rx="4" fill="#0284C7"/>
+<rect x="274" y="222" width="16" height="84" rx="4" fill="#0284C7"/>
+<rect x="80" y="248" width="36" height="32" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="98" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">68</text>
+<rect x="128" y="248" width="36" height="32" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="146" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">65</text>
+<rect x="176" y="248" width="36" height="32" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="194" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6c</text>
+<rect x="224" y="248" width="36" height="32" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="242" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6c</text>
+<polyline points="96,326 246,326" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<circle cx="420" cy="262" r="46" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8"/>
+<polyline points="374.967,288 368.038,292" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="368,262 360,262" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="374.967,236 368.038,232" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="394,216.967 390,210.038" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="420,210 420,202" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="446,216.967 450,210.038" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="465.033,236 471.962,232" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="472,262 480,262" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="465.033,288 471.962,292" fill="none" stroke="#0E9F6E" stroke-width="2"/>
+<polyline points="420,262 444,232" fill="none" stroke="#0E9F6E" stroke-width="6"/>
+<circle cx="420" cy="262" r="8" fill="#0E9F6E"/>
+<rect x="500" y="232" width="40" height="66" rx="20" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8"/>
+<circle cx="520" cy="252" r="15" fill="#0E9F6E"/>
+<text x="420" y="340" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">times = 3</text>
+<text x="520" y="340" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">on/off</text>
+<path d="M688 190 h92 l26 26 v122 h-118 z" fill="#FFFFFF" stroke="#B7860B" stroke-width="2"/>
+<path d="M780 190 v26 h26 z" fill="#FBF0C9" stroke="#B7860B" stroke-width="2"/>
+<text x="699" y="248" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">minor: 257</text>
+<text x="699" y="276" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">times: 3</text>
+<text x="699" y="304" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">reads: 4</text>
+<rect x="942" y="214" width="120" height="54" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="1002" y="248" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">reads 4</text>
+<polyline points="1096,310 1128,342" fill="none" stroke="#1E293B" stroke-width="10"/>
+<circle cx="1070" cy="284" r="38" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+<text x="1070" y="290" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">?</text>
+<rect x="32" y="502" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="530" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据走 /dev，设置走 /sys，调试走 debugfs；/proc 留给进程信息和历史接口</text>
+</svg>

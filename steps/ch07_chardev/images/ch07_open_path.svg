@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">open() 负责接线，之后每次 read() 直达你的函数</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">以 cdev 为例：从 /dev 里的节点走到驱动，一共经过四个结构体</text>
+<rect x="40" y="148" width="212" height="148" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<path d="M222 148 L252 178 L222 178 z" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="56" y="176" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/dev/xxx</text>
+<text x="56" y="208" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">类型: c（字符设备）</text>
+<text x="56" y="236" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">设备号: 主 : 次</text>
+<text x="56" y="264" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">没有任何数据内容</text>
+<text x="146" y="320" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">磁盘或 devtmpfs 上的节点</text>
+<rect x="330" y="148" width="230" height="126" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="330" y="148" width="230" height="34" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="445" y="171" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct inode</text>
+<text x="344" y="204" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i_rdev  设备号</text>
+<text x="344" y="234" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i_fop = def_chr_fops</text>
+<text x="344" y="264" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i_cdev  （缓存）</text>
+<rect x="664" y="148" width="190" height="96" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="664" y="148" width="190" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="759" y="171" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cdev_map</text>
+<text x="678" y="204" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">设备号 → cdev</text>
+<text x="678" y="234" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">由 cdev_add() 登记</text>
+<rect x="952" y="148" width="206" height="96" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="952" y="148" width="206" height="34" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1055" y="171" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct cdev</text>
+<text x="966" y="204" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ops</text>
+<text x="966" y="234" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">owner</text>
+<polyline points="252,222 326,222" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<circle cx="289" cy="200" r="13" fill="#0284C7"/>
+<text x="289" y="204.68" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<polyline points="560,199 660,199" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<circle cx="610" cy="177" r="13" fill="#7C3AED"/>
+<text x="610" y="181.68" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<polyline points="854,199 948,199" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<circle cx="901" cy="177" r="13" fill="#7C3AED"/>
+<text x="901" y="181.68" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<rect x="330" y="374" width="230" height="126" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="330" y="374" width="230" height="34" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="445" y="397" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct file</text>
+<text x="344" y="430" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f_op</text>
+<text x="344" y="460" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f_pos</text>
+<text x="344" y="490" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">private_data</text>
+<rect x="952" y="374" width="206" height="126" rx="8" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="952" y="374" width="206" height="34" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1055" y="397" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">file_operations</text>
+<text x="966" y="430" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.open</text>
+<text x="966" y="460" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.read</text>
+<text x="966" y="490" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.write</text>
+<polyline points="1055,244 1055,370" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="1068" y="314" font-size="13" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ops</text>
+<polyline points="560,425 760,425 760,425 948,425" fill="none" stroke="#0E9F6E" stroke-width="3" marker-end="url(#m0E9F6E)"/>
+<circle cx="760" cy="354" r="13" fill="#0E9F6E"/>
+<text x="760" y="358.68" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<text x="782" y="350" font-size="13" fill="#0E9F6E" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">replace_fops()</text>
+<text x="782" y="372" font-size="13" fill="#0E9F6E" text-anchor="start" xml:space="preserve">f_op 换成驱动的表</text>
+<rect x="40" y="392" width="212" height="100" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="146" y="420" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">用户程序</text>
+<text x="146" y="448" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fd = 3</text>
+<text x="146" y="476" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">read(fd, buf, n)</text>
+<polyline points="252,440 326,440" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="290" y="430" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fd</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">①②③④ 只在 open() 时走一遍；以后 read() 只做：fd → file → f_op-&gt;read</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">KFIFO：in 和 out 只增不减，用的时候才取余数</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">容量 8 的环。下标 = 计数器 &amp; 7；已用 = in − out；空位 = 8 − 已用</text>
+<text x="212" y="110" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">① 写入 ABCDE</text>
+<path d="M163.0 201.7 A128 128 0 0 1 261.0 201.7 L238.8 255.3 A70 70 0 0 0 185.2 255.3 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="212" y="227" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">A</text>
+<text x="212" y="268" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<path d="M261.0 201.7 A128 128 0 0 1 330.3 271.0 L276.7 293.2 A70 70 0 0 0 238.8 255.3 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="282.004" y="255.996" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">B</text>
+<text x="251.598" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<path d="M330.3 271.0 A128 128 0 0 1 330.3 369.0 L276.7 346.8 A70 70 0 0 0 276.7 293.2 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="311" y="326" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">C</text>
+<text x="268" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<path d="M330.3 369.0 A128 128 0 0 1 261.0 438.3 L238.8 384.7 A70 70 0 0 0 276.7 346.8 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="282.004" y="396.004" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D</text>
+<text x="251.598" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<path d="M261.0 438.3 A128 128 0 0 1 163.0 438.3 L185.2 384.7 A70 70 0 0 0 238.8 384.7 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="212" y="425" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">E</text>
+<text x="212" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<path d="M163.0 438.3 A128 128 0 0 1 93.7 369.0 L147.3 346.8 A70 70 0 0 0 185.2 384.7 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="172.402" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<path d="M93.7 369.0 A128 128 0 0 1 93.7 271.0 L147.3 293.2 A70 70 0 0 0 147.3 346.8 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="156" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<path d="M93.7 271.0 A128 128 0 0 1 163.0 201.7 L185.2 255.3 A70 70 0 0 0 147.3 293.2 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="172.402" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<polyline points="90.3776,441.622 117.955,414.045" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="77.6497" y="459.35" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in</text>
+<polyline points="212,148 212,187" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="212" y="135" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out</text>
+<rect x="72" y="506" width="280" height="62" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+<text x="212" y="531" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in = 5　out = 0</text>
+<text x="212" y="555" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已用 5，空位 3</text>
+<text x="600" y="110" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">② 读走 3 个</text>
+<path d="M551.0 201.7 A128 128 0 0 1 649.0 201.7 L626.8 255.3 A70 70 0 0 0 573.2 255.3 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="600" y="268" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<path d="M649.0 201.7 A128 128 0 0 1 718.3 271.0 L664.7 293.2 A70 70 0 0 0 626.8 255.3 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="639.598" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<path d="M718.3 271.0 A128 128 0 0 1 718.3 369.0 L664.7 346.8 A70 70 0 0 0 664.7 293.2 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="656" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<path d="M718.3 369.0 A128 128 0 0 1 649.0 438.3 L626.8 384.7 A70 70 0 0 0 664.7 346.8 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="670.004" y="396.004" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D</text>
+<text x="639.598" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<path d="M649.0 438.3 A128 128 0 0 1 551.0 438.3 L573.2 384.7 A70 70 0 0 0 626.8 384.7 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="600" y="425" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">E</text>
+<text x="600" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<path d="M551.0 438.3 A128 128 0 0 1 481.7 369.0 L535.3 346.8 A70 70 0 0 0 573.2 384.7 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="560.402" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<path d="M481.7 369.0 A128 128 0 0 1 481.7 271.0 L535.3 293.2 A70 70 0 0 0 535.3 346.8 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="544" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<path d="M481.7 271.0 A128 128 0 0 1 551.0 201.7 L573.2 255.3 A70 70 0 0 0 535.3 293.2 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="560.402" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<polyline points="478.378,441.622 505.955,414.045" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="465.65" y="459.35" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in</text>
+<polyline points="721.622,441.622 694.045,414.045" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="734.35" y="459.35" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out</text>
+<rect x="460" y="506" width="280" height="62" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+<text x="600" y="531" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in = 5　out = 3</text>
+<text x="600" y="555" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已用 2，空位 6</text>
+<text x="988" y="110" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">③ 再写 FGHIJ</text>
+<path d="M939.0 201.7 A128 128 0 0 1 1037.0 201.7 L1014.8 255.3 A70 70 0 0 0 961.2 255.3 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="988" y="227" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">I</text>
+<text x="988" y="268" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<path d="M1037.0 201.7 A128 128 0 0 1 1106.3 271.0 L1052.7 293.2 A70 70 0 0 0 1014.8 255.3 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1058" y="255.996" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">J</text>
+<text x="1027.6" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<path d="M1106.3 271.0 A128 128 0 0 1 1106.3 369.0 L1052.7 346.8 A70 70 0 0 0 1052.7 293.2 z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="1044" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<path d="M1106.3 369.0 A128 128 0 0 1 1037.0 438.3 L1014.8 384.7 A70 70 0 0 0 1052.7 346.8 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="1058" y="396.004" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">D</text>
+<text x="1027.6" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<path d="M1037.0 438.3 A128 128 0 0 1 939.0 438.3 L961.2 384.7 A70 70 0 0 0 1014.8 384.7 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="988" y="425" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">E</text>
+<text x="988" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<path d="M939.0 438.3 A128 128 0 0 1 869.7 369.0 L923.3 346.8 A70 70 0 0 0 961.2 384.7 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="917.996" y="396.004" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">F</text>
+<text x="948.402" y="363.598" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<path d="M869.7 369.0 A128 128 0 0 1 869.7 271.0 L923.3 293.2 A70 70 0 0 0 923.3 346.8 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="889" y="326" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">G</text>
+<text x="932" y="324" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<path d="M869.7 271.0 A128 128 0 0 1 939.0 201.7 L961.2 255.3 A70 70 0 0 0 923.3 293.2 z" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.6"/>
+<text x="917.996" y="255.996" font-size="18" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">H</text>
+<text x="948.402" y="284.402" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<polyline points="1160,320 1121,320" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="1178" y="325" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in</text>
+<polyline points="1109.62,441.622 1082.05,414.045" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="1122.35" y="459.35" font-size="14" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out</text>
+<rect x="848" y="506" width="280" height="62" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+<text x="988" y="531" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in = 10　out = 3</text>
+<text x="988" y="555" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已用 7，下一个写 10 &amp; 7 = 2</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">大小是 2 的幂，所以“取余数”只要一次 &amp;；in − out 用无符号减法，计数器溢出也照样正确</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">驱动就像一个服务窗口</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">用户程序只能排在窗外；东西要经过递物口，由办事员亲手搬进搬出</text>
+<rect x="32" y="96" width="470" height="424" rx="14" fill="#D3EEFC"/>
+<rect x="560" y="96" width="608" height="424" rx="14" fill="#E9DDFE"/>
+<text x="54" y="126" font-size="16" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">大厅 = 用户态</text>
+<text x="1146" y="126" font-size="16" fill="#7C3AED" text-anchor="end" font-weight="700" xml:space="preserve">柜台里面 = 内核态</text>
+<rect x="502" y="96" width="58" height="250" rx="4" fill="#EAF6FB" stroke="#64748B" stroke-width="1.8"/>
+<rect x="502" y="414" width="58" height="106" rx="4" fill="#EAF6FB" stroke="#64748B" stroke-width="1.8"/>
+<polyline points="514,164 546,130" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<polyline points="514,224 546,190" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<polyline points="514,284 546,250" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="444" y="160" width="176" height="66" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="532" y="186" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">窗口号 = 设备号</text>
+<text x="532" y="214" font-size="22" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10 : 257</text>
+<rect x="452" y="396" width="158" height="16" rx="6" fill="#94A3B8"/>
+<rect x="500" y="366" width="62" height="30" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="531,366 531,396" fill="none" stroke="#B7860B" stroke-width="2"/>
+<rect x="464" y="424" width="134" height="66" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="531" y="445" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">递物口</text>
+<text x="531" y="464" font-size="12" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">copy_to_user</text>
+<text x="531" y="480" font-size="12" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">copy_from_user</text>
+<circle cx="360" cy="300" r="22.1" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M326 378.2 q0 -47.6 34 -47.6 q34 0 34 47.6 z" fill="#0284C7"/>
+<circle cx="190" cy="318" r="16.9" fill="#F8C9A0" stroke="#64748B" stroke-width="1.8"/>
+<path d="M164 377.8 q0 -36.4 26 -36.4 q26 0 26 36.4 z" fill="#64748B"/>
+<circle cx="96" cy="318" r="16.9" fill="#F8C9A0" stroke="#64748B" stroke-width="1.8"/>
+<path d="M70 377.8 q0 -36.4 26 -36.4 q26 0 26 36.4 z" fill="#64748B"/>
+<text x="360" y="408" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">顾客 = 用户程序</text>
+<text x="143" y="408" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">排队的其他进程</text>
+<rect x="196" y="156" width="214" height="68" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M330 222 L350 256 L360 222 z" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+<polyline points="332,222 358,222" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<text x="303" y="184" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">“给我 100 个字节”</text>
+<text x="303" y="208" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">read(fd, buf, 100)</text>
+<circle cx="690" cy="290" r="23.4" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M654 372.8 q0 -50.4 36 -50.4 q36 0 36 50.4 z" fill="#7C3AED"/>
+<text x="690" y="400" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">办事员 = 驱动</text>
+<text x="690" y="422" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">只按规定的几种业务办事</text>
+<rect x="792" y="146" width="176" height="212" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="880" y="174" font-size="15" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">业务清单</text>
+<text x="880" y="194" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">file_operations</text>
+<polyline points="808,208 952,208" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="814" y="228" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">open      挂号</text>
+<polyline points="808,237 952,237" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="814" y="257" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">read      取件</text>
+<polyline points="808,266 952,266" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="814" y="286" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">write     寄件</text>
+<polyline points="808,295 952,295" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="814" y="315" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">ioctl     特殊业务</text>
+<polyline points="808,324 952,324" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="814" y="344" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">release   销号</text>
+<text x="1070" y="162" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">仓库 = 内核缓冲区</text>
+<rect x="994" y="176" width="152" height="236" rx="6" fill="#F8F5FF" stroke="#7C3AED" stroke-width="1.8"/>
+<polyline points="1000,244 1140,244" fill="none" stroke="#7C3AED" stroke-width="4"/>
+<rect x="1008" y="208" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1025,208 1025,240" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<rect x="1053" y="208" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1070,208 1070,240" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<polyline points="1000,320 1140,320" fill="none" stroke="#7C3AED" stroke-width="4"/>
+<rect x="1008" y="284" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1025,284 1025,316" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<rect x="1053" y="284" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1070,284 1070,316" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<rect x="1098" y="284" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1115,284 1115,316" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<polyline points="1000,396 1140,396" fill="none" stroke="#7C3AED" stroke-width="4"/>
+<rect x="1008" y="360" width="34" height="32" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<polyline points="1025,360 1025,392" fill="none" stroke="#B7860B" stroke-width="1.5"/>
+<polyline points="652,381 578,381" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="490,381 404,362" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">顾客永远进不了仓库；办事员也绝不照着顾客给的地址直接伸手，一律走递物口</text>
+</svg>
