@@ -16,7 +16,7 @@ if [ "$action" = reset ]; then rm -rf "$lab/my"; cp -r "$lab/starter" "$lab/my";
 if [ $variant = my ] && [ ! -d "$lab/my" ]; then cp -r "$lab/starter" "$lab/my"; echo "copied starter/ to ${lab#"$ROOT"/}/my"; fi
 
 out=$WORK/labs/$CONFIG/${name/\//-}-$variant; rm -rf "$out"; mkdir -p "$out"   # never build inside the repository
-cp -r "$lab/$variant/." "$out/"; cp "$lab/test.sh" "$out/"
+cp -r "$lab/$variant/." "$out/"; cp "$lab"/*test.sh "$out/"
 build() {
   [ ! -f "$out/Kbuild" ] || make -s -C "$KBUILD" M="$out" modules
   for c in "$out"/user/*.c; do
@@ -24,6 +24,12 @@ build() {
     "${CROSS_COMPILE}gcc" -static -O2 -Wall -pthread -I"$out" -o "${c%.c}" "$c"
   done
 }
+# A lab with host-test.sh is tested on your computer: it starts the VM (or GDB) itself.
+if [ -f "$out/host-test.sh" ]; then
+  [ "$action" = test ] || { echo "this lab has only: env/lab test $name [step]"; exit 2; }
+  export ROOT WORK KBUILD LINUX INITRD IMAGE=$KBUILD/arch/arm64/boot/Image
+  cd "$out" && exec bash host-test.sh $step
+fi
 build || { echo "build failed" >&2; exit 1; }
 case $action in
 build) echo "built in $out" ;;

@@ -20,7 +20,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
 REPO = "https://github.com/Serenity0204/linux-kernel-by-doing"
 BLOB = REPO + "/blob/main/"
 NAME, TAGLINE = "Linux 内核", "动手学内核：每章都有 lab"
-LANG = {".c": "c", ".h": "c", ".S": "gas", ".py": "python", ".sh": "bash", ".dts": "c"}
+LANG = {".gdb": "bash", ".config": "bash", ".c": "c", ".h": "c", ".S": "gas", ".py": "python", ".sh": "bash", ".dts": "c"}
 PARTS = [("开始", 0, 2), ("认识处理器", 3, 5), ("模块与驱动", 6, 11), ("内存", 12, 17), ("进程", 18, 19),
          ("并发与中断", 20, 23), ("调试与性能", 24, 26), ("I/O 与云", 27, 29)]
 
@@ -176,7 +176,7 @@ def main():
         else:
             home = next(c for c in chapters if p in c.labs)
             body = f'<p class="crumb">第 {home.number} 章的 lab：<a href="{p.up}{home.path}/">{html.escape(home.title)}</a></p>' + body
-            extra = (f'<section class="sources">{code(p, [f for f in files if f.startswith("starter/")] + ["test.sh"], "起始代码与测试")}</section>'
+            extra = (f'<section class="sources">{code(p, [f for f in files if f.startswith("starter/")] + [f for f in files if f in ("test.sh", "host-test.sh")], "起始代码与测试")}</section>'
                      f'<details class="solution"><summary>参考答案（先自己做完再看）</summary>{code(p, [f for f in files if f.startswith("solution/")], "参考答案")}</details>')
         write(os.path.join(OUT, p.path, "index.html"),
               html_page(f"{p.number} {p.title} - {NAME}", sidebar(chapters, p, p.up), f"<article>{body}</article>{pager(p, pages)}{extra}", p.up))

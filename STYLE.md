@@ -57,3 +57,4 @@ labs/lab1_name/
   任何失败都以非 0 结束。测试不能靠运气（不能依赖睡多久）。
 - **starter 必须失败，solution 必须全过。** solution 还要通过 `checkpatch.pl --no-tree --strict`（可忽略的写明原因）。
 - 内核代码照内核风格：Tab 缩进，`pr_info`／`dev_info`，错误路径用 `goto` 反向清理，注释写英文。
+- 要在主机上测试的 lab（编译内核、GDB）用 `host-test.sh` 代替 `test.sh`，可用变量 `ROOT WORK KBUILD LINUX IMAGE INITRD`。

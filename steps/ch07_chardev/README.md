@@ -218,7 +218,11 @@ memcpy(buf, text, count);		/* wrong: never do this */
 
 `copy_to_user()` 和 `copy_from_user()` 会检查范围，也能从缺页里正确地回来。
 
-危险的是：直接解引用有时候**碰巧能用**。本书的虚拟机就没开 ARM64 的用户访问保护（PAN），测试可能全过，换一台机器就崩。
+危险的是：在没有保护的机器上，直接解引用**碰巧能用**，测试全过，漏洞却留了下来。本书的内核打开了 ARM64 的用户访问保护（PAN，`CONFIG_ARM64_SW_TTBR0_PAN`），一碰就 oops：
+
+```
+Unable to handle kernel access to user memory outside uaccess routines at virtual address 0000ffffb7da4000
+```
 
 这两个函数的返回值是**还没复制成功的字节数**，不是错误码。0 表示全部成功。
 
