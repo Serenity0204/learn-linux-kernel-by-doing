@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 545" width="1200" height="545" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="543" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">从按下回车到出现命令行，不到一秒</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">刻度是客户机内核日志的时间戳（本环境一次实测；时钟初始化前的日志都记为 0）</text>
+<rect x="40" y="250" width="170" height="70" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="125" y="280" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">QEMU 装载</text>
+<text x="125" y="303" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Image/initrd/DTB</text>
+<polyline points="212,285 246,285" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="250" y="250" width="837" height="70" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="505" y="292" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">内核初始化（内核态）</text>
+<rect x="1087" y="250" width="70" height="70" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1122" y="292" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/init</text>
+<polyline points="250,320 250,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="250" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.0 s</text>
+<polyline points="400,320 400,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="400" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.1 s</text>
+<polyline points="550,320 550,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="550" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.2 s</text>
+<polyline points="700,320 700,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="700" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.3 s</text>
+<polyline points="850,320 850,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="850" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.4 s</text>
+<polyline points="1000,320 1000,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="1000" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.5 s</text>
+<polyline points="1150,320 1150,330" fill="none" stroke="#64748B" stroke-width="2"/>
+<text x="1150" y="350" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0.6 s</text>
+<circle cx="250" cy="250" r="6" fill="#7C3AED"/>
+<polyline points="250,250 250,236 300,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="300" y="150" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Booting Linux</text>
+<text x="300" y="170" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">head.S 进了 start_kernel</text>
+<circle cx="370" cy="250" r="6" fill="#7C3AED"/>
+<polyline points="370,250 370,236 480,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="480" y="150" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SMP: 2 processors</text>
+<text x="480" y="170" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">第二个 CPU 上线</text>
+<circle cx="644.5" cy="250" r="6" fill="#7C3AED"/>
+<polyline points="644.5,250 644.5,236 660,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="660" y="150" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">console enabled</text>
+<text x="660" y="170" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">串口控制台就位</text>
+<circle cx="754" cy="320" r="6" fill="#7C3AED"/>
+<polyline points="754,320 754,372 640,390" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="640" y="420" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Unpacking initramfs</text>
+<text x="640" y="442" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">开始解包根文件系统</text>
+<circle cx="911.5" cy="250" r="6" fill="#7C3AED"/>
+<polyline points="911.5,250 911.5,236 880,200" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="880" y="150" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Freeing initrd memory</text>
+<text x="880" y="170" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">解包完，压缩包可以扔了</text>
+<circle cx="1087" cy="320" r="6" fill="#7C3AED"/>
+<polyline points="1087,320 1087,372 1040,390" fill="none" stroke="#64748B" stroke-width="1.5"/>
+<text x="1040" y="420" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Run /init</text>
+<text x="1040" y="442" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">内核线程变成用户进程</text>
+<rect x="32" y="475" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="503" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">出问题时先看日志停在哪一段：没有任何输出、panic、还是停在 Run /init 之后</text>
+</svg>

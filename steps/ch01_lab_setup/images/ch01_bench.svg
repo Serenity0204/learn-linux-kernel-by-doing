@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">在试车台上玩发动机，而不是拿上班开的车</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">QEMU 是试车台：发动机怎么炸，炸的都只是台架上的这一台</text>
+<rect x="32" y="100" width="300" height="400" rx="14" fill="#E2E8F0"/>
+<text x="182" y="130" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">你的电脑 = 上班开的车</text>
+<path d="M70 330 q4 -40 40 -46 l36 -50 h80 l40 50 q36 4 40 46 z" fill="#D3EEFC" stroke="#0284C7" stroke-width="2"/>
+<circle cx="115" cy="335" r="24" fill="#334155"/>
+<circle cx="115" cy="335" r="9" fill="#CBD5E1"/>
+<circle cx="255" cy="335" r="24" fill="#334155"/>
+<circle cx="255" cy="335" r="9" fill="#CBD5E1"/>
+<text x="182" y="400" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">里面的东西不能坏</text>
+<text x="182" y="424" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">内核一崩，整台机器停摆</text>
+<rect x="360" y="100" width="808" height="400" rx="14" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="764" y="130" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">试车台 = QEMU（用软件假装出油路、仪表、开关）</text>
+<rect x="392" y="392" width="500" height="22" rx="4" fill="#94A3B8"/>
+<rect x="420" y="414" width="18" height="58" rx="3" fill="#94A3B8"/>
+<rect x="850" y="414" width="18" height="58" rx="3" fill="#94A3B8"/>
+<rect x="520" y="262" width="230" height="130" rx="14" fill="#E9DDFE" stroke="#7C3AED" stroke-width="2.4"/>
+<rect x="538" y="224" width="38" height="40" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<rect x="590" y="224" width="38" height="40" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<rect x="642" y="224" width="38" height="40" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<rect x="694" y="224" width="38" height="40" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<circle cx="750" cy="330" r="30" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<circle cx="750" cy="330" r="8" fill="#7C3AED"/>
+<text x="628" y="320" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">发动机 = 内核</text>
+<text x="628" y="346" font-size="14" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Image</text>
+<circle cx="436" cy="206" r="34" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8"/>
+<polyline points="436,206 454,188" fill="none" stroke="#DC2F45" stroke-width="3"/>
+<text x="436" y="262" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">假串口</text>
+<circle cx="436" cy="306" r="34" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8"/>
+<polyline points="436,306 454,288" fill="none" stroke="#DC2F45" stroke-width="3"/>
+<text x="436" y="362" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">假磁盘</text>
+<polyline points="472,206 520,272" fill="none" stroke="#EA8A0B" stroke-width="3"/>
+<polyline points="472,306 520,330" fill="none" stroke="#EA8A0B" stroke-width="3"/>
+<rect x="930" y="306" width="200" height="130" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="2.2"/>
+<path d="M990 306 v-20 h80 v20" fill="none" stroke="#0284C7" stroke-width="6"/>
+<text x="1030" y="346" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">随车工具箱</text>
+<text x="1030" y="370" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">= initramfs</text>
+<rect x="948" y="386" width="164" height="36" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1030" y="409" font-size="13" fill="#0284C7" text-anchor="middle" xml:space="preserve">第一个接手的：/init</text>
+<rect x="930" y="156" width="200" height="96" rx="10" fill="#1E293B"/>
+<text x="1030" y="186" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">诊断仪 = GDB</text>
+<polyline points="950,224 972,224 984,204 1000,240 1014,218 1110,218" fill="none" stroke="#4ADE80" stroke-width="2.4"/>
+<polyline points="930,236 760,280" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#m0E9F6E)"/>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">三样东西缺一不可：内核 Image、根文件系统、QEMU。弄坏了，关掉重来只要几秒</text>
+</svg>

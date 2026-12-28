@@ -21,8 +21,8 @@ boot() {  # boot <shared dir> <extra kernel arguments> [qemu arguments]
 
 case ${1:-} in
 shell) boot "$(realpath "${2:-.}")" "" ;;
-gdb)   echo "In another terminal: gdb-multiarch $KBUILD/vmlinux -ex 'target remote :1234'"
-       boot "$(realpath "${2:-.}")" "" -s -S ;;
+gdb)   echo "In another terminal: gdb-multiarch $KBUILD/vmlinux -ex 'target remote :${GDBPORT:-1234}'"
+       boot "$(realpath "${2:-.}")" "" -gdb "tcp::${GDBPORT:-1234}" -S ;;
 run)   shift; dir=.; [ "$1" = -d ] && { dir=$2; shift 2; }
        dir=$(realpath "$dir"); rm -f "$dir/.vm-exit"
        printf '%s\n' "$*" > "$dir/.vm-run"; trap 'rm -f "$dir/.vm-run" "$dir/.vm-exit"' EXIT

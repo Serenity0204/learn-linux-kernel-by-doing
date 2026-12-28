@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">配置选项决定哪些代码被编进去</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">开关拨好了，.config 记下结果，Makefile 照着挑文件</text>
+<rect x="32" y="96" width="340" height="420" rx="12" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="202" y="126" font-size="16" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">配置片段（你想要的）</text>
+<text x="52" y="180" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_PRINTK</text>
+<rect x="270" y="160" width="74" height="30" rx="15" fill="#0E9F6E"/>
+<circle cx="329" cy="175" r="12" fill="#FFFFFF"/>
+<text x="52" y="250" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_NET</text>
+<rect x="270" y="230" width="74" height="30" rx="15" fill="#0E9F6E"/>
+<circle cx="329" cy="245" r="12" fill="#FFFFFF"/>
+<text x="52" y="320" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_NET_9P</text>
+<rect x="270" y="300" width="74" height="30" rx="15" fill="#CBD5E1"/>
+<circle cx="285" cy="315" r="12" fill="#FFFFFF"/>
+<text x="52" y="390" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_9P_FS</text>
+<rect x="270" y="370" width="74" height="30" rx="15" fill="#0E9F6E"/>
+<circle cx="329" cy="385" r="12" fill="#FFFFFF"/>
+<text x="52" y="470" font-size="13" fill="#DC2F45" text-anchor="start" xml:space="preserve">9P_FS 依赖 NET_9P（depends on）</text>
+<text x="52" y="494" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">这里故意没开 NET_9P</text>
+<path d="M430 120 h300 l40 40 v356 h-340 z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#shadow)"/>
+<path d="M730 120 v40 h40" fill="#E9DDFE" stroke="#7C3AED" stroke-width="2"/>
+<text x="452" y="152" font-size="16" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">.config（实际得到的）</text>
+<text x="452" y="206" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_PRINTK=y</text>
+<text x="452" y="276" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CONFIG_NET=y</text>
+<text x="452" y="346" font-size="14" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"># CONFIG_NET_9P is not set</text>
+<rect x="446" y="392" width="308" height="46" rx="6" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="600" y="421" font-size="14" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">CONFIG_9P_FS 整行消失</text>
+<text x="988" y="116" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">编译出的目标文件</text>
+<rect x="850" y="184" width="276" height="44" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="988" y="211" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">kernel/printk/nbcon.o</text>
+<polyline points="774,206 846,206" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="372,175 428,201" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="850" y="254" width="276" height="44" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="988" y="281" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">net/socket.o</text>
+<polyline points="774,276 846,276" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="372,245 428,271" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="850" y="324" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="988" y="351" font-size="14" fill="#DC2F45" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">net/9p/*.o  不编</text>
+<polyline points="774,346 846,346" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<polyline points="372,315 428,341" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="850" y="394" width="276" height="44" rx="6" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="988" y="421" font-size="14" fill="#DC2F45" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fs/9p/*.o  不编</text>
+<polyline points="774,416 846,416" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<polyline points="372,385 428,411" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">依赖不满足的选项会被悄悄丢掉，不报错。改完配置一定要回 .config 里确认</text>
+</svg>
