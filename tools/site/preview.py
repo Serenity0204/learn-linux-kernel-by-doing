@@ -68,7 +68,7 @@ for p in paths:
         step = re.match(r"\S+ 第 (\d+) 步 (.*)", full)
         number, title = f"步{step[1]}", [None, step[2]]
     if p.startswith("projects/") and p.count("/") == 1:
-        side += '<li><h2>Project</h2></li>'
+        side += '<li><h2>项目</h2></li>'
     side += f'<li><a href="#{ids[p]}" data-v="{ids[p]}"><b>{number}</b>{title[1]}</a></li>'
 side = f'<a class="brand" href="#home">Linux 内核</a><p class="tagline">动手学内核（写作中的预览）</p><ol>{side}</ol>'
 page = f"""<!DOCTYPE html>

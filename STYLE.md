@@ -25,6 +25,8 @@
 ## 2. 文字
 
 - 简体，短句，直接对读者说话。术语第一次出现写英文：主设备号（major number）。
+- 中文页里不放英文段落和英文标题（`Labs` 除外），图的标题用中文。英文只出现在 `projects/<name>/README.md`、
+  代码注释、程序输出、标识符、提交说明里。关卡会查繁体字和英文段落。
 - 先说结论再解释。不写「众所周知」「显而易见」「接下来我们将」。
 - 解释「为什么这样设计」，不要只列函数。
 - 自己写。不抄书、LKMPG、SO2 的句子、代码或图。
@@ -65,8 +67,9 @@ labs/lab1_name/
 
 ```
 projects/<name>/
-  README.md              英文，给面试官看；第一行 `# <name>: …`，有架构图，链接到每一步
-  images/  images/src/
+  README.md              英文，给 GitHub 和面试官看；第一行 `# <name>: …`，有架构图，链接到每一步和 README.zh.md
+  README.zh.md           简体，网站上的项目首页，写给学的人；第一行 `# <name>：…`
+  images/  images/src/   图里有英文时做两份：`x.svg` 给 README.md，`x_zh.svg` 给中文页（同一个脚本生成）
   src/step00/            骨架：能编译、能加载
   src/stepNN/            做完第 NN 步的代码；第 NN 步从 src/step(NN-1) 开始
   tests/test.sh          参数 N：跑第 1 到 N 步；规则同 lab 的 test.sh
@@ -80,7 +83,9 @@ projects/<name>/
 - 每一步的起点必须测试失败（打印 `✗`，不是编译失败），所以 `tests/` 里的程序要能对着任何一步的代码编译。
 - `vm.conf` 在构建目录 `$OUT` 建好之后才读，可以在里面建磁盘：
   `truncate -s 64M "$OUT/disk.img"; QEMU_ARGS="-drive file=$OUT/disk.img,if=none,id=d0,format=raw -device nvme,drive=d0,serial=lkd"`。
-- 收尾固定有：架构图、实测结果、英文简历条目（只写量到的数字）、面试问答、延伸题。
+- `README.zh.md` 依次讲：做出什么、为什么值得做、架构图、10 步和各自的状态、怎么开始、测试查什么、局限。
+  按中文读者重新写，不逐句翻译；两份 README 的事实和步骤状态保持一致。
+- 收尾固定有：架构图、实测结果、面试问答、延伸题；英文简历条目（只写量到的数字）放在 `README.md`。
 
 ## 6. 关卡
 

@@ -51,8 +51,13 @@ def sources(folder):
 PAGES = {}   # folder in the repository -> folder of the page on the site
 
 
+def front(path):
+    """The file a page is made of. A project's README.md is English, for GitHub; the site shows its Chinese twin."""
+    return "README.zh.md" if path.startswith("projects/") and path.count("/") == 1 else "README.md"
+
+
 class Page:
-    """One README.md.
+    """One README.md (README.zh.md for the front page of a project).
 
     `path` is its folder on the site: ch07_chardev/labs/lab1_fifo (in the repository below steps/),
     or projects/mynvme and projects/mynvme/docs/step01 (the same in the repository).
@@ -65,7 +70,7 @@ class Page:
         self.base = self.repo                     # where the sources shown on the page are
         self.depth = path.count("/") + 1
         self.up = "../" * self.depth
-        self.text = read(ROOT, self.repo, "README.md")
+        self.text = read(ROOT, self.repo, front(path))
         self.chapter = "/".join(path.split("/")[:2]) if project else path.split("/")[0]
         self.labs = []                            # of a chapter; a project keeps its steps here
         self.step = None
@@ -112,8 +117,9 @@ class Page:
         target = os.path.normpath(os.path.join(self.repo, url))
         if not os.path.exists(os.path.join(ROOT, target)):
             sys.exit(f"{self.repo}: broken link {url}")
-        if target.endswith("README.md") and os.path.dirname(target) in PAGES:
-            return self.up + PAGES[os.path.dirname(target)] + "/"
+        folder = os.path.dirname(target)
+        if folder in PAGES and os.path.basename(target) == front(PAGES[folder]):
+            return self.up + PAGES[folder] + "/"
         inside = [k for k in self.embedded if k.startswith(target + "/")]
         if os.path.isdir(os.path.join(ROOT, target)) and inside:
             return "#code-" + self.embedded[inside[0]]
@@ -175,7 +181,7 @@ def sidebar(chapters, projects, current, up):
                 entry(lab, "lab" + lab.number.split("/")[1])
         out.append("</ol>")
     if projects:
-        out.append("<h2>Project</h2><ol>")
+        out.append("<h2>项目</h2><ol>")
         for i, project in enumerate(projects, 1):
             entry(project, f"P{i}", project.number)
             for s in project.labs if current and current.chapter == project.chapter else []:
@@ -216,7 +222,7 @@ def load_projects():
     top = os.path.join(ROOT, "projects")
     found = []
     for name in sorted(os.listdir(top)) if os.path.isdir(top) else []:
-        if os.path.exists(os.path.join(top, name, "README.md")):
+        if os.path.exists(os.path.join(top, name, "README.zh.md")):
             project = Page(f"projects/{name}")
             docs = os.path.join(top, name, "docs")
             project.labs = [Page(f"projects/{name}/docs/{d}") for d in sorted(os.listdir(docs) if os.path.isdir(docs) else [])
@@ -246,7 +252,7 @@ def main():
             body = body.replace("<!-- labs -->", lab_cards(p, p.up))
         elif p.step:
             home = next(x for x in projects if p in x.labs)
-            body = f'<p class="crumb">Project <a href="{p.up}{home.path}/">{home.number}</a> 的第 {p.step} 步</p>' + body
+            body = f'<p class="crumb">项目 <a href="{p.up}{home.path}/">{home.number}</a> 的第 {p.step} 步</p>' + body
             extra = f'<section class="sources">{code(p, p.start, "起始代码与测试")}</section>{solution(p, p.answer)}'
         elif p in projects:
             extra = f'<section class="sources">{code(p, p.shown, "源代码与测试（最新完成的一步）")}</section>'
@@ -272,7 +278,7 @@ def main():
         cards += f'<section><h2>{part}</h2><ol class="chapters">{rows}</ol></section>' if rows else ""
     if projects:
         rows = "".join(card(x, f"P{i}", f"{x.number} · {len(x.labs)} 步") for i, x in enumerate(projects, 1))
-        cards += f'<section><h2>Project</h2><ol class="chapters">{rows}</ol></section>'
+        cards += f'<section><h2>项目</h2><ol class="chapters">{rows}</ol></section>'
     start = f'<a class="button" href="{chapters[0].path}/">从第 {chapters[0].number} 章开始</a>' if chapters else ""
     home = f"""<div class="home"><h1>动手学 Linux 内核</h1>
 <p class="lead">在 QEMU 里跑一个自己编译的 Linux 6.18，一步步写驱动、看内存、追调度。每章都有插图、真实输出和可以自动检查的 lab。</p>

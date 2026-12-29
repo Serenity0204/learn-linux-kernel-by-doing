@@ -68,6 +68,69 @@ def check_links(path, text):
         bad(path, "mermaid is not allowed")
 
 
+CJK = re.compile("[\u4e00-\u9fff]")
+
+
+def traditional(c):
+    """GB2312 holds the simplified characters; a Chinese character outside it is traditional (or too rare to use)."""
+    try:
+        c.encode("gb2312")
+        return False
+    except UnicodeEncodeError:
+        return True
+
+
+def english_prose(text):
+    """(line, what) of the headings and paragraphs of a Chinese page that are English."""
+    plain = no_code(text)
+    plain = re.sub(r"<!--.*?-->|`[^`\n]*`|\]\([^()\s]*\)|</?[a-zA-Z][^>\n]*>",
+                   lambda m: "\n" * m[0].count("\n"), plain, flags=re.S)
+    units = []   # [first line, text]: a heading, list item or table row alone, other lines by paragraph
+    joined = False
+    for n, line in enumerate(plain.split("\n"), 1):
+        line = re.sub(r"^\s*(>\s*)+", "", line).strip()
+        alone = re.match(r"#{1,6} |\||([-*+]|\d+\.) ", line)
+        if line and joined and not alone:
+            units[-1][1] += " " + line
+        elif line:
+            units.append([n, line])
+        joined = bool(line) and not line.startswith(("#", "|"))
+    for n, unit in units:
+        if CJK.search(unit):
+            continue
+        # A sentence is four English words in a row. A heading such as "Build and run" is shorter, but starts
+        # with a capitalised word; "### 11.3 debugfs" or a list of terms is not prose.
+        heading = re.match(r"#{1,6} +([\d.]+ +)?", unit)
+        title = heading and re.match(r"[A-Z][a-z]+\b", unit[heading.end():]) and unit[heading.end():] != "Labs"
+        if title or re.search(r"(?:\b[A-Za-z][A-Za-z'’-]*[ ,;:.]+){3}[A-Za-z]{2,}", unit):
+            yield n, unit
+
+
+def check_language(folder, english=()):
+    """Simplified characters in every text file; no English pages or figure titles (except the files in `english`)."""
+    for base, dirs, names in os.walk(folder):
+        dirs[:] = [d for d in dirs if d != "my"]
+        for name in sorted(names):
+            path = os.path.join(base, name)
+            try:
+                text = read(path)
+            except UnicodeDecodeError:
+                continue
+            found = sorted({c for c in CJK.findall(text) if traditional(c)})
+            if found:
+                line = next(n for n, t in enumerate(text.split("\n"), 1) if any(c in t for c in found))
+                bad(path, f"traditional (or very rare) characters: {''.join(found[:20])}", line)
+            if not name.endswith(".md") or path in english:
+                continue
+            for line, unit in english_prose(text):
+                bad(path, f"English in a Chinese page: {unit[:60]!r}", line)
+            for image in re.findall(r"!\[[^\]]*\]\(([^)\s]+\.svg)\)", no_code(text)):
+                svg = os.path.join(base, image)
+                title = re.search(r"<text [^>]*>([^<]*)</text>", read(svg)) if os.path.exists(svg) else None
+                if title and not CJK.search(title[1]):
+                    bad(path, f"{image}: the title of the figure is not Chinese: {title[1][:60]!r}")
+
+
 def quote_keys(path, text, keys):
     for key in keys:
         if not re.search(rf"^> \*\*{key}\*\*：\S", text, re.M):
@@ -205,6 +268,19 @@ def check_project(name, last):
         bad(path, "the first line must be '# title'", 1)
     figures(path, text, 1, 99)
     check_links(path, text)
+    # the Chinese twin of the English README is the home of the project on the website
+    home = os.path.join(folder, "README.zh.md")
+    zh = read(home) if os.path.exists(home) else ""
+    if not zh:
+        bad(home, "missing")
+    else:
+        if not zh.startswith(f"# {name}："):
+            bad(home, f"the first line must be '# {name}：title'", 1)
+        figures(home, zh, 1, 99)
+        check_links(home, zh)
+        if "(README.zh.md)" not in text:
+            bad(path, "no link to README.zh.md")
+    check_language(folder, english=[path])
     for n in range(0, last + 1):
         if not os.path.isdir(os.path.join(folder, "src", f"step{n:02d}")):
             bad(path, f"no src/step{n:02d}")
@@ -212,8 +288,9 @@ def check_project(name, last):
         bad(path, "no tests/test.sh")
     for n in range(1, last + 1):
         doc = os.path.join(folder, "docs", f"step{n:02d}", "README.md")
-        if f"(docs/step{n:02d}/README.md)" not in text:
-            bad(path, f"no link to docs/step{n:02d}/README.md")
+        for page, content in ((path, text), (home, zh)):
+            if f"(docs/step{n:02d}/README.md)" not in content:
+                bad(page, f"no link to docs/step{n:02d}/README.md")
         if not os.path.exists(doc):
             bad(doc, "missing")
             continue
@@ -242,6 +319,8 @@ def main(args):
         labs = sorted(glob.glob(os.path.join(folders[0], "labs", f"lab{lab or '*'}_*")))
         if lab and not labs:
             sys.exit(f"no lab {args[0]}")
+        for folder in [folders[0]] if not lab else labs:
+            check_language(folder)
         if not lab:
             check_chapter(folders[0])
         for folder in labs:

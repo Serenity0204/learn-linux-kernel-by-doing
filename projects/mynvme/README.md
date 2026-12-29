@@ -1,6 +1,6 @@
 # mynvme: an NVMe driver written from scratch
 
-`mynvme` is a Linux PCI driver for an NVMe controller, built one testable step at a time on Linux 6.18 (arm64). The goal is a block device that a file system can be mounted on: blk-mq, one queue pair per CPU with MSI-X, timeouts and controller reset. Every step comes with code that builds on its own, a test that runs in a virtual machine, and a tutorial page.
+`mynvme` is a Linux PCI driver for an NVMe controller, built one testable step at a time on Linux 6.18 (arm64). The goal is a block device that a file system can be mounted on: blk-mq, one queue pair per CPU with MSI-X, timeouts and controller reset. Every step comes with code that builds on its own, a test that runs in a virtual machine, and a tutorial page. ([中文首页](README.zh.md))
 
 **Where it stands: steps 1 to 3 of 10 are done.** The driver brings the controller up and exchanges admin commands with it. It does not read or write the disk yet.
 
