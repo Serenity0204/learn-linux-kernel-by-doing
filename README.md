@@ -71,7 +71,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 24 | printk、oops、ftrace | [完成](steps/ch24_oops_ftrace/README.md) |
 | 25 | perf 与 eBPF | 写作中 |
 | 26 | kdump 与 crash | 写作中 |
-| 27 | VFS、文件系统、块层 | 写作中 |
+| 27 | VFS、文件系统、块层 | [完成](steps/ch27_vfs_block/README.md) |
 | 28 | 网络 | 写作中 |
 | 29 | 容器与虚拟化 | 写作中 |
 <!-- /chapters -->

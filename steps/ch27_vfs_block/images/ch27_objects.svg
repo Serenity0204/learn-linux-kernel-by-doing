@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">从 fd 到数据：指针一路指过去</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">例子：进程打开 /d/a 两次，又 dup 一次；/d/b 是 a 的硬链接</text>
+<text x="105" y="106" font-size="15" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">进程的 fd 表</text>
+<rect x="50" y="130" width="110" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="105" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fd 3</text>
+<rect x="50" y="210" width="110" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="105" y="238.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fd 4</text>
+<rect x="50" y="290" width="110" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="105" y="318.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fd 5</text>
+<text x="340" y="106" font-size="15" fill="#0284C7" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct file</text>
+<rect x="250" y="130" width="180" height="70" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="340" y="160.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f_pos = 4096</text>
+<text x="340" y="181.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">O_RDONLY</text>
+<rect x="250" y="280" width="180" height="70" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="340" y="310.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f_pos = 0</text>
+<text x="340" y="331.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">O_RDWR</text>
+<polyline points="160,153 248,160" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="160,233 248,185" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="204" y="222" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">dup</text>
+<polyline points="160,313 248,315" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="585" y="106" font-size="15" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct dentry</text>
+<rect x="510" y="130" width="150" height="60" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="585" y="155.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">&quot;a&quot;</text>
+<text x="585" y="176.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">父目录 d</text>
+<rect x="510" y="280" width="150" height="60" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="585" y="305.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">&quot;b&quot;</text>
+<text x="585" y="326.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">父目录 d</text>
+<polyline points="430,165 508,155" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="430,305 508,172" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="585" y="372" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">（b 还没有人打开）</text>
+<text x="830" y="106" font-size="15" fill="#0E9F6E" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">struct inode</text>
+<rect x="750" y="190" width="160" height="100" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="830" y="235.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ino 18</text>
+<text x="830" y="256.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">i_nlink = 2</text>
+<polyline points="660,160 748,215" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="660,310 748,265" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="1070" y="106" font-size="15" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">address_space</text>
+<rect x="990" y="130" width="160" height="240" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="1010" y="152" width="120" height="46" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1070" y="180.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">folio 0</text>
+<rect x="1010" y="216" width="120" height="46" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1070" y="244.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">folio 1</text>
+<rect x="1010" y="280" width="120" height="46" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1070" y="308.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">folio 4</text>
+<polyline points="910,240 988,240" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="949" y="232" font-size="12" fill="#7C3AED" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i_mapping</text>
+<text x="1070" y="396" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">按文件内偏移索引</text>
+<rect x="250" y="420" width="660" height="110" rx="12" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="580" y="450" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">super_block：这一次挂载（块大小、根 dentry、super_operations）</text>
+<text x="580" y="482" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">每个 inode 的 i_sb、每个 dentry 的 d_sb 都指向它</text>
+<text x="580" y="510" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">磁盘文件系统还在这里挂上自己的信息：s_fs_info</text>
+<polyline points="830,290 830,418" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<text x="840" y="359" font-size="13" fill="#B7860B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i_sb</text>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">偏移在 file 里，权限和大小在 inode 里，名字在 dentry 里，缓存的数据挂在 inode 上</text>
+</svg>
