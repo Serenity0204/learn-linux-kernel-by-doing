@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="718" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一条命令走六步</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">两个环都在主内存里；画的是 8 项（实际 32 项）</text>
+<text x="330" y="294" font-size="18" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">SQ</text>
+<rect x="303" y="169" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="330" y="193" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="382.196" y="201.804" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="409.196" y="225.804" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="415" y="281" width="54" height="38" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="442" y="305" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cmd</text>
+<rect x="382.196" y="360.196" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="409.196" y="384.196" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="303" y="393" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="330" y="417" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="223.804" y="360.196" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="250.804" y="384.196" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<rect x="191" y="281" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="218" y="305" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<rect x="223.804" y="201.804" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="250.804" y="225.804" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<text x="330" y="318" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">提交队列</text>
+<text x="870" y="294" font-size="18" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">CQ</text>
+<rect x="843" y="169" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="870" y="193" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="922.196" y="201.804" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="949.196" y="225.804" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<rect x="955" y="281" width="54" height="38" rx="6" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="982" y="305" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cqe</text>
+<rect x="922.196" y="360.196" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="949.196" y="384.196" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="843" y="393" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="870" y="417" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="763.804" y="360.196" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="790.804" y="384.196" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<rect x="731" y="281" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="758" y="305" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<rect x="763.804" y="201.804" width="54" height="38" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="790.804" y="225.804" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<text x="870" y="318" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">完成队列</text>
+<polyline points="545,252 474,290" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="500" y="222" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">① 驱动在 tail 处</text>
+<text x="500" y="242" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">写命令</text>
+<polyline points="330,462 330,432" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="330" y="482" font-size="14" fill="#7C3AED" text-anchor="middle" xml:space="preserve">② 驱动把新 tail（3）写进 SQ doorbell</text>
+<polyline points="474,312 545,350" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="500" y="372" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">③ 设备从 head 处</text>
+<text x="500" y="392" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">取走这条命令</text>
+<polyline points="1085,252 1014,290" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="1040" y="222" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">④ 设备写完成项，</text>
+<text x="1040" y="242" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">带上 phase 位</text>
+<polyline points="1014,312 1085,350" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="1030" y="372" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">⑤ 驱动在 head 处</text>
+<text x="1030" y="392" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">看到新的 phase</text>
+<polyline points="870,462 870,432" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="870" y="482" font-size="14" fill="#7C3AED" text-anchor="middle" xml:space="preserve">⑥ 驱动把新 head（3）写进 CQ doorbell</text>
+<rect x="240" y="508" width="232" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<rect x="480" y="508" width="232" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="596" y="530.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">SQ（提交）</text>
+<rect x="720" y="508" width="232" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="836" y="530.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">CQ（完成）</text>
+<rect x="240" y="548" width="232" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="356" y="570.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">tail：往里放的人推</text>
+<rect x="480" y="548" width="232" height="34" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="596" y="570.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">驱动</text>
+<rect x="720" y="548" width="232" height="34" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="836" y="570.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">设备</text>
+<rect x="240" y="588" width="232" height="34" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="356" y="610.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">head：往外取的人推</text>
+<rect x="480" y="588" width="232" height="34" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="596" y="610.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">设备</text>
+<rect x="720" y="588" width="232" height="34" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="836" y="610.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">驱动</text>
+<rect x="32" y="650" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="678" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">驱动只写自己推的那一端到 doorbell；它看不到设备内部，只能从主内存里读结果</text>
+</svg>

@@ -29,8 +29,8 @@ def view_id(path):
 ids = {p: view_id(p) for p in paths}
 
 
-def view(path):
-    vid = ids[path]
+def view(path, vid=None):
+    vid = vid or ids[path]
     text = re.search(r'<main id="main">(.*)</main>', read(path + "/index.html"), re.S).group(1)
 
     def figure(m):
@@ -49,7 +49,14 @@ def view(path):
     return f'<div class="view" id="view-{vid}" hidden>{text}</div>'
 
 
-side = ""
+def home():
+    """The start page of the site: the first view of the preview."""
+    text = view(".", "home")
+    text = re.sub(r'<a class="button" href="[^"]*">', f'<a class="button" href="#{ids[paths[0]]}">', text)
+    return text
+
+
+side = '<li><a href="#home" data-v="home">首页</a></li>'
 for p in paths:
     full = re.search(r"<title>(.*?) - ", read(p + "/index.html"))[1]
     title = full.split(" ", 1)
@@ -60,8 +67,10 @@ for p in paths:
     else:
         step = re.match(r"\S+ 第 (\d+) 步 (.*)", full)
         number, title = f"步{step[1]}", [None, step[2]]
+    if p.startswith("projects/") and p.count("/") == 1:
+        side += '<li><h2>Project</h2></li>'
     side += f'<li><a href="#{ids[p]}" data-v="{ids[p]}"><b>{number}</b>{title[1]}</a></li>'
-side = f'<a class="brand" href="#{ids[paths[0]]}">Linux 内核</a><p class="tagline">动手学内核（写作中的预览）</p><ol>{side}</ol>'
+side = f'<a class="brand" href="#home">Linux 内核</a><p class="tagline">动手学内核（写作中的预览）</p><ol>{side}</ol>'
 page = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>动手学 Linux 内核</title>
@@ -69,7 +78,7 @@ page = f"""<!DOCTYPE html>
 <style>:root{{color-scheme:light}}{read("style.css")}
 .view[hidden]{{display:none}}div.figure{{margin:1.6em 0}}div.figure img{{width:100%;height:auto;display:block}}</style></head>
 <body><details class="menu"><summary>目录</summary><nav aria-label="章节">{side}</nav></details><aside><nav aria-label="章节">{side}</nav></aside>
-<main id="main">{"".join(view(p) for p in paths)}</main>
+<main id="main">{home()}{"".join(view(p) for p in paths)}</main>
 <script>{{const all=[...document.querySelectorAll('.view')];
 function show(){{const h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h),box=(el&&el.closest('.view'))||document.getElementById('view-'+h)||all[0];
 for(const v of all)v.hidden=v!==box;

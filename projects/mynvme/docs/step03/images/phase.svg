@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">phase 位：CQ 没有 tail 寄存器，怎么知道哪项是新的</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">画一个只有 4 项的 CQ。设备每绕一圈，写进去的 P 就翻转一次</text>
+<text x="432" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">槽 0</text>
+<text x="582" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">槽 1</text>
+<text x="732" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">槽 2</text>
+<text x="882" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">槽 3</text>
+<text x="1060" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">驱动期待的 phase</text>
+<text x="40" y="154" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">刚初始化</text>
+<text x="40" y="176" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">内存全 0，phase=1</text>
+<rect x="362" y="130" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="432" y="161.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<rect x="512" y="130" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="582" y="161.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<rect x="662" y="130" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="732" y="161.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<rect x="812" y="130" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="882" y="161.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<polyline points="432,210 432,186" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="442" y="204" font-size="12" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">head</text>
+<rect x="1000" y="130" width="120" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1060" y="163.2" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="40" y="256" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">来了 2 项</text>
+<text x="40" y="278" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">P 等于期待值 = 新的</text>
+<rect x="362" y="232" width="140" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="432" y="263.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid0</text>
+<rect x="512" y="232" width="140" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="582" y="263.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid1</text>
+<rect x="662" y="232" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="732" y="263.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<rect x="812" y="232" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="882" y="263.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 空</text>
+<polyline points="432,312 432,288" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="442" y="306" font-size="12" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">head</text>
+<rect x="1000" y="232" width="120" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1060" y="265.2" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="40" y="358" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">读走，又来 2 项</text>
+<text x="40" y="380" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">读完一圈后期待值变 0</text>
+<rect x="362" y="334" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="432" y="365.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid0</text>
+<rect x="512" y="334" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="582" y="365.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid1</text>
+<rect x="662" y="334" width="140" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="732" y="365.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid2</text>
+<rect x="812" y="334" width="140" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="882" y="365.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid3</text>
+<polyline points="732,414 732,390" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="742" y="408" font-size="12" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">head</text>
+<rect x="1000" y="334" width="120" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1060" y="367.2" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="40" y="460" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第二圈</text>
+<text x="40" y="482" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">设备现在写 P=0</text>
+<rect x="362" y="436" width="140" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="432" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0 cid4</text>
+<rect x="512" y="436" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="582" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid1</text>
+<rect x="662" y="436" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="732" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid2</text>
+<rect x="812" y="436" width="140" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="882" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1 cid3</text>
+<polyline points="432,516 432,492" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="442" y="510" font-size="12" fill="#7C3AED" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">head</text>
+<rect x="1000" y="436" width="120" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1060" y="469.2" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">读一项之前只问一句：它的 P 和我期待的一样吗？不一样，就是还没写（或是上一圈的旧货）</text>
+</svg>

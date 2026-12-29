@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">启用控制器：写一位，然后等它回话</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间从左到右。CC.EN 是我们写的，CSTS.RDY 是控制器回的</text>
+<text x="150" y="160" font-size="16" fill="#7C3AED" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CC.EN</text>
+<text x="150" y="180" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">我们写</text>
+<polyline points="170,130 300,130 300,180 640,180 640,130 1000,130" fill="none" stroke="#7C3AED" stroke-width="3"/>
+<text x="150" y="280" font-size="16" fill="#EA8A0B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CSTS.RDY</text>
+<text x="150" y="300" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">设备回</text>
+<polyline points="170,250 370,250 370,300 770,300 770,250 1000,250" fill="none" stroke="#EA8A0B" stroke-width="3"/>
+<text x="1010" y="135" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">1</text>
+<text x="1010" y="255" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">1</text>
+<text x="1010" y="305" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">0</text>
+<polyline points="300,110 300,330" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="370,110 370,330" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="640,110 640,330" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="770,110 770,330" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="235" y="112" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">别人留下的状态</text>
+<text x="300" y="350" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">① 写 EN=0</text>
+<text x="378" y="374" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">② 等 RDY=0</text>
+<text x="505" y="215" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">③ 写 AQA、ASQ、ACQ</text>
+<text x="505" y="235" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">（要在 EN=1 之前）</text>
+<text x="640" y="350" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">④ 写 CC，含 EN=1</text>
+<text x="782" y="374" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">⑤ 等 RDY=1</text>
+<rect x="60" y="410" width="340" height="76" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="230" y="443.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">成功：CSTS = 0x1</text>
+<text x="230" y="464.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">可以发命令了</text>
+<rect x="430" y="410" width="340" height="76" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="600" y="443.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CSTS.CFS = 1（值 0x2）</text>
+<text x="600" y="464.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">配置它不接受：立刻放弃，返回 -EIO</text>
+<rect x="800" y="410" width="340" height="76" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="970" y="443.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">超过 CAP.TO 还没动静</text>
+<text x="970" y="464.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">返回 -ETIMEDOUT</text>
+<text x="600" y="508" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">⑤ 之后只有这三种结局，驱动三种都要处理</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">CAP.TO = 15：最多等 15 × 500 ms，我们再加 500 ms 余量，共 8 s</text>
+</svg>

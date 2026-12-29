@@ -96,6 +96,10 @@ class Page:
             names = self.start + self.answer
         else:
             names = [] if project else sources(self.repo)
+            if project:                           # the front page shows the last finished step
+                done = [d for d in sorted(os.listdir(os.path.join(ROOT, self.repo, "docs"))) if d.startswith("step")]
+                names = self.files(f"src/{done[-1]}") + self.files("tests") if done else []
+        self.shown = names
         self.embedded = {f"{self.base}/{n}": n for n in names}
 
     def files(self, folder):
@@ -110,6 +114,9 @@ class Page:
             sys.exit(f"{self.repo}: broken link {url}")
         if target.endswith("README.md") and os.path.dirname(target) in PAGES:
             return self.up + PAGES[os.path.dirname(target)] + "/"
+        inside = [k for k in self.embedded if k.startswith(target + "/")]
+        if os.path.isdir(os.path.join(ROOT, target)) and inside:
+            return "#code-" + self.embedded[inside[0]]
         if target in self.embedded:
             return "#code-" + self.embedded[target]
         return BLOB + target
@@ -241,7 +248,9 @@ def main():
             home = next(x for x in projects if p in x.labs)
             body = f'<p class="crumb">Project <a href="{p.up}{home.path}/">{home.number}</a> 的第 {p.step} 步</p>' + body
             extra = f'<section class="sources">{code(p, p.start, "起始代码与测试")}</section>{solution(p, p.answer)}'
-        elif p not in projects:
+        elif p in projects:
+            extra = f'<section class="sources">{code(p, p.shown, "源代码与测试（最新完成的一步）")}</section>'
+        else:
             home = next(c for c in chapters if p in c.labs)
             files = sources(p.repo)
             body = f'<p class="crumb">第 {home.number} 章的 lab：<a href="{p.up}{home.path}/">{html.escape(home.title)}</a></p>' + body
