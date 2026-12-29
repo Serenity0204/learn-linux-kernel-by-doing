@@ -1,6 +1,6 @@
 """Builds the tutorial website from the README.md files and sources in steps/.
 
-Usage: pip install markdown pygments && python tools/site/build.py [output folder]
+Usage: pip install -r tools/site/requirements.txt && python tools/site/build.py [output folder]
 """
 import html
 import os
@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 STEPS = os.path.join(ROOT, "steps")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
-REPO = "https://github.com/Serenity0204/linux-kernel-by-doing"
-BLOB = REPO + "/blob/main/"
+REPO = "https://github.com/Serenity0204/learn-linux-kernel-by-doing"
+BLOB = REPO + "/blob/master/"
 NAME, TAGLINE = "Linux 内核", "动手学内核：每章都有 lab"
 LANG = {".gdb": "bash", ".config": "bash", ".c": "c", ".h": "c", ".S": "gas", ".py": "python", ".sh": "bash", ".dts": "c"}
 PARTS = [("开始", 0, 2), ("认识处理器", 3, 5), ("模块与驱动", 6, 11), ("内存", 12, 17), ("进程", 18, 19),
@@ -282,7 +282,8 @@ def main():
     start = f'<a class="button" href="{chapters[0].path}/">从第 {chapters[0].number} 章开始</a>' if chapters else ""
     home = f"""<div class="home"><h1>动手学 Linux 内核</h1>
 <p class="lead">在 QEMU 里跑一个自己编译的 Linux 6.18，一步步写驱动、看内存、追调度。每章都有插图、真实输出和可以自动检查的 lab。</p>
-<p class="actions">{start}<a href="{REPO}">GitHub 上的源代码</a></p>{cards}</div>"""
+<p class="actions">{start}<a href="{REPO}">GitHub 上的源代码</a></p>{cards}
+<p><small>代码按 <a href="{BLOB}LICENSE">GPL-2.0</a> 发布，文字与插图按 <a href="{BLOB}LICENSE-docs">CC BY-SA 4.0</a> 发布。</small></p></div>"""
     write(os.path.join(OUT, "index.html"), html_page(f"动手学 {NAME}", sidebar(chapters, projects, None, ""), home, ""))
     write(os.path.join(OUT, "style.css"), read(HERE, "style.css") + HtmlFormatter(style="default").get_style_defs(".codehilite").replace("background: #f8f8f8;", ""))
     write(os.path.join(OUT, ".nojekyll"), "")

@@ -1,1 +1,99 @@
-# learn-linux-kernel-by-doing
+# 动手学 Linux 内核
+
+一套简体中文的 Linux 内核教程：在 QEMU 里跑一个自己编译的内核，一章一章地读原理、看源码、写代码。
+
+**在线阅读**：<https://serenity0204.github.io/learn-linux-kernel-by-doing/>
+
+本书还在写作中。下面两张表列出哪些部分已经可以用。
+
+## 写给谁
+
+会一点 C、想找下面这些方向工作的人：系统软件、基础设施（infra）、嵌入式、固件。章节里有面试题和练习；项目做完后，可以写进简历、在面试里讲清楚。
+
+## 有什么特点
+
+- **新内核**：Linux 6.18（长期支持版本），源码讲解以它为准。
+- **ARM64**：内核跑在 QEMU 的 ARM64 虚拟机里，不需要开发板，也不会弄坏自己的系统。
+- **lab 先失败、后通过**：每个 lab 都带自动测试。拿到的起始代码过不了测试，你把它写到通过为止；做不出来还有参考答案。
+- **配图和真实输出**：插图、内核源码片段、在本书环境里实际跑出来的终端输出；没有验证过的地方会标明。
+
+## 怎么开始
+
+需要：Ubuntu 24.04、能联网、能用 sudo。不需要 KVM（本书就是在纯模拟下验证的）。
+
+```bash
+sudo apt-get install -y git
+git clone https://github.com/Serenity0204/learn-linux-kernel-by-doing
+cd learn-linux-kernel-by-doing
+
+env/setup.sh                      # install the tools (needs sudo)
+env/build-kernel.sh               # download Linux 6.18 and build it
+env/make-rootfs.sh                # build the small root file system
+env/lab test ch01/1               # first lab: fails until you have written the code
+env/lab test ch01/1 --solution    # the same tests with the reference solution
+```
+
+第一次运行 lab 时，起始代码会复制到该 lab 的 `my/` 目录，你在里面改。然后从[第 01 章](steps/ch01_lab_setup/README.md)读起。
+
+**磁盘**：内核源码、编译结果等默认放在 `~/lkd-work`（可用环境变量 `LKD_WORK` 改）。实测源码约 2.0 GB，基本内核的编译目录约 1.6 GB；部分 lab 还需要调试内核（`env/build-kernel.sh debug`），再加约 2.0 GB。建议留出 10 GB 以上（这个余量是估计值）。
+
+**时间**：4 核上从头编译基本内核约 6 分钟（实测，不含下载）。安装工具和下载源码的时间取决于网速，未计时。
+
+## 章节
+
+<!-- chapters -->
+| 章 | 主题 | 状态 |
+|---|---|---|
+| 00 | 全书地图 | 写作中 |
+| 01 | 搭实验室 | [完成](steps/ch01_lab_setup/README.md) |
+| 02 | C 技巧、链表、哈希表、红黑树、git 与补丁 | 写作中 |
+| 03 | ARM64 汇编 | 写作中 |
+| 04 | 异常、MMU、页表、TLB、线性映射 | 写作中 |
+| 05 | Cache、伪共享、内存屏障 | 写作中 |
+| 06 | 内核模块与 Kbuild | [完成](steps/ch06_modules/README.md) |
+| 07 | 字符设备、proc/sysfs/debugfs | [完成](steps/ch07_chardev/README.md) |
+| 08 | 等待：阻塞、poll、异步通知 | [完成](steps/ch08_waiting/README.md) |
+| 09 | 系统调用 | 写作中 |
+| 10 | 设备模型、设备树、platform 驱动 | [完成](steps/ch10_device_model/README.md) |
+| 11 | MMIO、DMA、PCI 驱动 | [完成](steps/ch11_pci_dma/README.md) |
+| 12 | 物理内存与伙伴系统 | [完成](steps/ch12_buddy/README.md) |
+| 13 | slab、kmalloc、vmalloc | 写作中 |
+| 14 | 地址空间：VMA、mmap | 写作中 |
+| 15 | 缺页与写时复制 | 写作中 |
+| 16 | folio、LRU、回收、OOM | 写作中 |
+| 17 | 内存诊断：KASAN、kmemleak、slub_debug、lockdep | 写作中 |
+| 18 | fork、exec、exit、信号 | 写作中 |
+| 19 | 调度器、实时 | 写作中 |
+| 20 | 原子操作与自旋锁 | [完成](steps/ch20_spinlock/README.md) |
+| 21 | mutex、rwsem、RCU | [完成](steps/ch21_mutex_rcu/README.md) |
+| 22 | 中断 | [完成](steps/ch22_interrupts/README.md) |
+| 23 | softirq、tasklet、workqueue、定时器 | [完成](steps/ch23_bottom_half/README.md) |
+| 24 | printk、oops、ftrace | [完成](steps/ch24_oops_ftrace/README.md) |
+| 25 | perf 与 eBPF | 写作中 |
+| 26 | kdump 与 crash | 写作中 |
+| 27 | VFS、文件系统、块层 | 写作中 |
+| 28 | 网络 | 写作中 |
+| 29 | 容器与虚拟化 | 写作中 |
+<!-- /chapters -->
+
+## 项目
+
+每个项目分成约 10 步，每步有讲解、代码和测试。
+
+<!-- projects -->
+| 项目 | 内容 | 状态 |
+|---|---|---|
+| mynvme | 从零写 NVMe 驱动 | 写作中，[已有 3/10 步](projects/mynvme/README.zh.md) |
+| tnpu-drv | AI 加速器驱动（QEMU 里的虚拟 NPU） | 写作中 |
+| kscope | 基于 eBPF 的诊断工具 | 写作中 |
+| safeboot | 嵌入式 A/B 安全更新：U-Boot、签名镜像、回滚 | 写作中 |
+| agentbox | 容器与 AI 代码沙箱 | 写作中 |
+| tinyvmm | 基于 KVM 的小型虚拟机 | 写作中 |
+| jfs-lite | 带日志的文件系统 | 写作中 |
+| xlb | 基于 XDP 的负载均衡器 | 写作中 |
+<!-- /projects -->
+
+## 许可证
+
+- 代码（含脚本，以及书中引用的 Linux 内核源码片段）：GPL-2.0，见 [LICENSE](LICENSE)。
+- 文字和插图：CC BY-SA 4.0，见 [LICENSE-docs](LICENSE-docs)。

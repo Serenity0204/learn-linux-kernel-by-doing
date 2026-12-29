@@ -49,8 +49,8 @@
 
 ```bash
 sudo apt-get install -y git
-git clone https://github.com/Serenity0204/linux-kernel-by-doing
-cd linux-kernel-by-doing
+git clone https://github.com/Serenity0204/learn-linux-kernel-by-doing
+cd learn-linux-kernel-by-doing
 export LKD_WORK=$HOME/lkd-work    # where the source and the builds go
 env/setup.sh                      # install the tools (needs sudo)
 env/build-kernel.sh               # download and build the kernel
