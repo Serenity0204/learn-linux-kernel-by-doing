@@ -1,0 +1,1 @@
+USLEEP_RANGE  udelay() is the point: the thread must stay running so that it can be preempted

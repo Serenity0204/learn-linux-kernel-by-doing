@@ -507,4 +507,4 @@ locked = 1，pending = 0，tail_idx = 0，tail_cpu+1 = 0x100000 >> 18 = 4，即�
 
 ---
 
-上一章：第 19 章　｜　下一章：[第 21 章](../ch21_mutex_rcu/README.md)
+上一章：[第 19 章](../ch19_scheduler/README.md)　｜　下一章：[第 21 章](../ch21_mutex_rcu/README.md)

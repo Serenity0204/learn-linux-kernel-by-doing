@@ -63,7 +63,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 16 | folio、LRU、回收、OOM | [完成](steps/ch16_reclaim_oom/README.md) |
 | 17 | 内存诊断：KASAN、kmemleak、slub_debug、lockdep | [完成](steps/ch17_memory_debug/README.md) |
 | 18 | fork、exec、exit、信号 | 写作中 |
-| 19 | 调度器、实时 | 写作中 |
+| 19 | 调度器、实时 | [完成](steps/ch19_scheduler/README.md) |
 | 20 | 原子操作与自旋锁 | [完成](steps/ch20_spinlock/README.md) |
 | 21 | mutex、rwsem、RCU | [完成](steps/ch21_mutex_rcu/README.md) |
 | 22 | 中断 | [完成](steps/ch22_interrupts/README.md) |

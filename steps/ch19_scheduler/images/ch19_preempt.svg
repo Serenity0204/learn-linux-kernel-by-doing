@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">标志立好了，什么时候真的换人？</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">唤醒只是置位 need_resched；真正调用 schedule() 要等下一个抢占点。四种抢占模型差在哪里允许换</text>
+<rect x="270" y="96" width="174" height="56" rx="8" fill="#E9DDFE"/>
+<text x="357" y="120" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cond_resched()</text>
+<text x="357" y="141" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">显式让出点</text>
+<rect x="452" y="96" width="174" height="56" rx="8" fill="#E9DDFE"/>
+<text x="539" y="120" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">中断返回</text>
+<text x="539" y="141" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">回到内核代码时</text>
+<rect x="634" y="96" width="174" height="56" rx="8" fill="#E9DDFE"/>
+<text x="721" y="120" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">preempt_enable()</text>
+<text x="721" y="141" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">放掉锁时</text>
+<rect x="816" y="96" width="174" height="56" rx="8" fill="#E9DDFE"/>
+<text x="903" y="120" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">返回用户态</text>
+<text x="903" y="141" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">系统调用、中断之后</text>
+<text x="1006" y="130" font-size="12" fill="#1E293B" text-anchor="start" xml:space="preserve"></text>
+<text x="36" y="191" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">PREEMPT_NONE</text>
+<text x="36" y="212" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">吞吐优先</text>
+<rect x="270" y="166" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="357" y="197.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有</text>
+<rect x="452" y="166" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="539" y="197.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">—</text>
+<rect x="634" y="166" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="721" y="197.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">—</text>
+<rect x="816" y="166" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="903" y="197.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有</text>
+<text x="36" y="253" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">PREEMPT_VOLUNTARY</text>
+<text x="36" y="274" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">桌面旧选择</text>
+<rect x="270" y="228" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="357" y="259.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">更多</text>
+<rect x="452" y="228" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="539" y="259.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">—</text>
+<rect x="634" y="228" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="721" y="259.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">—</text>
+<rect x="816" y="228" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="903" y="259.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有</text>
+<text x="36" y="315" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">PREEMPT（full）</text>
+<text x="36" y="336" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">本书内核</text>
+<rect x="270" y="290" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="357" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">用不着</text>
+<rect x="452" y="290" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="539" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">立刻</text>
+<rect x="634" y="290" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="721" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">立刻</text>
+<rect x="816" y="290" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="903" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有</text>
+<text x="36" y="377" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">PREEMPT_LAZY</text>
+<text x="36" y="398" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">实时任务照旧立刻</text>
+<rect x="270" y="352" width="174" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="357" y="383.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">用不着</text>
+<rect x="452" y="352" width="174" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="539" y="383.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">只认紧急的</text>
+<rect x="634" y="352" width="174" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="721" y="383.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">只认紧急的</text>
+<rect x="816" y="352" width="174" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="903" y="383.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">有</text>
+<text x="36" y="440" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">“只认紧急的”：普通任务之间只置 TIF_NEED_RESCHED_LAZY，内核代码里不打断；下一个时钟节拍还没换，就升级成紧急。</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">抢占模型不改变调度器挑谁，只改变“挑好之后多快换上去”。</text>
+</svg>
