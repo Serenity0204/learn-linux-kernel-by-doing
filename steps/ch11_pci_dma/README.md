@@ -2,7 +2,7 @@
 
 > **这一章你会得到**：知道一张 PCI 卡怎样被内核认出来、寄存器怎样变成一个指针；能分清虚拟地址、物理地址和 DMA 地址；会用 coherent 和 streaming 两种映射，并知道漏了 sync 为什么平时看不出来。  
 > **内核源码**：`drivers/pci/{probe.c,pci-driver.c,devres.c}`、`kernel/dma/{mapping.c,direct.h,swiotlb.c,debug.c}`、`include/linux/{pci.h,dma-mapping.h,io.h}`、`drivers/nvme/host/pci.c`  
-> **Labs**：[Lab 11/1　edu 卡：BAR 与 DMA](labs/lab1_edu_dma/README.md)
+> **Labs**：[Lab 11/1　edu 卡：BAR 与 DMA](labs/lab1_edu_dma/README.md)、[Lab 11/2　edu 卡：mmap 给用户，MSI 报完成](labs/lab2_edu_mmap/README.md)
 
 ---
 
@@ -462,6 +462,7 @@ world
 | Lab | 内容 |
 |---|---|
 | [Lab 11/1](labs/lab1_edu_dma/README.md) | 给 `edu` 卡写驱动：认卡、映射 BAR、coherent 和 streaming 两种 DMA、边界与互斥 |
+| [Lab 11/2](labs/lab2_edu_mmap/README.md) | 同一张卡交给用户态：只读映射寄存器、映射 coherent 缓冲区、DMA 完成走 MSI、`poll`、有映射时安全拆除 |
 
 <!-- labs -->
 
