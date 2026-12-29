@@ -22,3 +22,8 @@ int mynvme_ctrl_enable(struct mynvme_ctrl *ctrl)
 	/* TODO(2): write AQA, ASQ (with mynvme_write_asq), ACQ, then CC */
 	return mynvme_wait_ready(ctrl, true);
 }
+
+/*
+ * TODO(5): mynvme_ctrl_kill(), moved here from mynvme_admin_sync(): the I/O
+ * commands have to give up on the controller in the same way.
+ */

@@ -80,6 +80,8 @@ projects/<name>/
 - 步骤页：第一行 `# mynvme 第 1 步　标题`；引用方块 `> **你会做出**：…`；依次有 `## 背景`（含图）、`## 动手`、
   `## 测试`（写 `env/project test <name> N`）、`## 你应该看到` 四节（中间可以插别的节）。
 - `./env/project build|shell|test|reset <name> [N] [--solution|--starter]`，读者的代码在 `my/`。
+  第 N 步要发给读者的给定文件和 `TODO(N)` stub 放在 `src/startNN/`（`env/project start <name> N` 叠加到 `my/` 上，读者已有的
+  同名 stub 文件不覆盖；`REMOVE` 列出要删的文件）。改读者已有文件的地方，在更早的代码里预先留 `TODO(N)` 注释。
 - 每一步的起点必须测试失败（打印 `✗`，不是编译失败），所以 `tests/` 里的程序要能对着任何一步的代码编译。
 - `vm.conf` 在构建目录 `$OUT` 建好之后才读，可以在里面建磁盘：
   `truncate -s 64M "$OUT/disk.img"; QEMU_ARGS="-drive file=$OUT/disk.img,if=none,id=d0,format=raw -device nvme,drive=d0,serial=lkd"`。

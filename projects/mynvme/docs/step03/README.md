@@ -204,4 +204,4 @@ pci_nvme_mmio_doorbell_cq cqid 0 new_head 1
 返回错误后调用者会释放或复用缓冲区。设备并不知道你放弃了，仍可能在以后写它。在不能取消这条命令时，停用控制器能让它放弃手里所有的命令；清掉 bus master 则是在总线这一侧拦住它。
 </details>
 
-下一步：第 4 步 Identify（计划中，尚未写）。
+下一步：[第 4 步](../step04/README.md) Identify。

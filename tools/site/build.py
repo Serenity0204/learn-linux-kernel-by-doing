@@ -96,7 +96,15 @@ class Page:
         PAGES[self.repo] = path
         # Source files that are printed on this page, so that links to them stay on it.
         if self.step:
-            self.start = self.files(f"src/step{self.step - 1:02d}") + self.files("tests")
+            start = self.files(f"src/step{self.step - 1:02d}")
+            given = f"src/start{self.step:02d}"       # what env/project adds on top, if anything
+            if os.path.isdir(os.path.join(ROOT, self.base, given)):
+                extra = self.files(given)
+                gone = os.path.join(ROOT, self.base, given, "REMOVE")
+                drop = {os.path.basename(n) for n in extra}
+                drop.update(read(gone).split() if os.path.exists(gone) else [])
+                start = [n for n in start if os.path.basename(n) not in drop] + extra
+            self.start = start + self.files("tests")
             self.answer = self.files(f"src/step{self.step:02d}")
             names = self.start + self.answer
         else:

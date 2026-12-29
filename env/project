@@ -3,34 +3,57 @@
 #   env/project build mynvme [N]    builds your code
 #   env/project shell mynvme [N]    builds, then opens a VM with your code in /mnt
 #   env/project test  mynvme [N]    builds, then runs the tests of steps 1 to N (default: the last step)
+#   env/project start mynvme N      keeps your code and adds what step N hands you (given files, stubs with TODO(N))
 #   env/project reset mynvme [N]    throws your code away and starts again where step N starts (default: 1)
-# Your code is in projects/<name>/my/. Step N starts from src/step(N-1) and ends as src/stepN.
-# --solution uses src/stepN, --starter uses src/step(N-1).
+# Your code is in projects/<name>/my/. Step N starts from src/step(N-1) plus src/startN, if there is one,
+# and ends as src/stepN. --solution uses src/stepN, --starter uses the start of step N.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"; source "$ROOT/env/unit.sh"
-usage() { sed -n '2,8s/^# \?//p' "$0"; exit 2; }
+usage() { sed -n '2,10s/^# \?//p' "$0"; exit 2; }
 [ $# -ge 2 ] || usage
 action=$1; name=$2; shift 2; variant=my; step=
 for a in "$@"; do case $a in --solution) variant=solution ;; --starter) variant=starter ;; *) step=$a ;; esac; done
-case $action in build|shell|test|reset) ;; *) usage ;; esac
+case $action in build|shell|test|reset|start) ;; *) usage ;; esac
 dir=$ROOT/projects/$name
 [ -d "$dir/src/step00" ] || { echo "no project $name" >&2; exit 2; }
 last=$(ls "$dir/src" | sed -n 's/^step0*\([0-9][0-9]*\)$/\1/p' | sort -n | tail -1)
+[ "$action" != start ] || [ -n "$step" ] || usage
 if [ -z "$step" ]; then [ "$action" = reset ] && step=1 || step=$last; fi
 [[ $step =~ ^[0-9]+$ ]] && step=$((10#$step)) && [ "$step" -ge 1 ] && [ "$step" -le "$last" ] \
   || { echo "$name has the steps 1 to $last" >&2; exit 2; }
 src() { printf '%s/src/step%02d' "$dir" "$1"; }
-fresh() { rm -rf "$dir/my"; cp -r "$(src $((step - 1)))" "$dir/my"; }
+start() { printf '%s/src/start%02d' "$dir" "$step"; }
+# overlay <folder>: the given files replace old copies; a stub (a file with TODO) never replaces your file
+overlay() {
+  local f name
+  [ -d "$(start)" ] || return 0
+  for f in "$(start)"/*; do
+    name=${f##*/}
+    if [ "$name" = REMOVE ]; then
+      while read -r name; do rm -f "$1/$name"; done < "$f"
+    elif [ -e "$1/$name" ] && grep -q 'TODO(' "$f"; then
+      echo "kept your $name"
+    else
+      cp "$f" "$1/$name"
+    fi
+  done
+}
+fresh() { rm -rf "$dir/my"; cp -r "$(src $((step - 1)))" "$dir/my"; overlay "$dir/my"; }
 if [ "$action" = reset ]; then fresh; echo "projects/$name/my is now where step $step starts"; exit; fi
+if [ "$action" = start ]; then
+  if [ -d "$dir/my" ]; then overlay "$dir/my"; else fresh; fi
+  echo "projects/$name/my is ready for step $step"; exit
+fi
 use_config "$dir"
 case $variant in
 solution) from=$(src "$step") ;;
 starter)  from=$(src $((step - 1))) ;;
-my)       [ -d "$dir/my" ] || { fresh; echo "copied src/step$(printf %02d $((step - 1))) to projects/$name/my"; }
+my)       [ -d "$dir/my" ] || { fresh; echo "projects/$name/my is new: the start of step $step"; }
           from=$dir/my ;;
 esac
 new_out "$WORK/projects/$CONFIG/$name-$variant-$step" "$name"
-cp -r "$from/." "$OUT/"; [ ! -d "$dir/tests" ] || cp -r "$dir/tests/." "$OUT/"
+cp -r "$from/." "$OUT/"; [ "$variant" != starter ] || overlay "$OUT"
+[ ! -d "$dir/tests" ] || cp -r "$dir/tests/." "$OUT/"
 [ "$action" != test ] || [ -f "$OUT/test.sh" ] || [ -f "$OUT/host-test.sh" ] || { echo "no tests in projects/$name/tests" >&2; exit 2; }
 use_vm_conf "$dir"
 run_out "$action" "$name" "$step"

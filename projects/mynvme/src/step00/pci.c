@@ -43,6 +43,12 @@ static int mynvme_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	 * pci_set_master() moves to just after the disable.
 	 */
 
+	/*
+	 * TODO(4): once the controller is enabled, mynvme_identify()
+	 * TODO(5): DMA limits and prp_pool early; I/O queues after Identify
+	 * TODO(6): number the disk; adding it is the very last step
+	 */
+
 	mynvme_debugfs_add(ctrl);
 	return 0;
 }
@@ -53,6 +59,10 @@ static void mynvme_remove(struct pci_dev *pdev)
 
 	/* waits for running reads and writes of our files */
 	mynvme_debugfs_remove(ctrl);
+	/*
+	 * TODO(5): delete the I/O queues while the controller still runs
+	 * TODO(6): the disk goes first; the tag set after free_irq()
+	 */
 	/* TODO(2): disable the controller */
 	/* TODO(1): undo what probe did and devres does not */
 }

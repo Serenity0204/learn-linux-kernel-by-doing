@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">Identify 交回的 4096 字节</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">控制器按固定偏移填好一整页；驱动照偏移取字段（图中的值是 QEMU 8.2.2 给的）</text>
+<rect x="32" y="90" width="560" height="380" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="312" y="120" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CNS = 1：Identify Controller（控制器是谁）</text>
+<rect x="52" y="134" width="90" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="97" y="157" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<rect x="142" y="134" width="100" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="192" y="157" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sn</text>
+<text x="258" y="157" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">&quot;lkd0001             &quot;</text>
+<text x="52" y="186" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">20 字节，空格补满，没有结尾的 NUL</text>
+<rect x="52" y="198" width="90" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="97" y="221" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">24</text>
+<rect x="142" y="198" width="100" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="192" y="221" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mn</text>
+<text x="258" y="221" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">&quot;QEMU NVMe Ctrl      …&quot;</text>
+<text x="52" y="250" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">40 字节，型号</text>
+<rect x="52" y="262" width="90" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="97" y="285" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">64</text>
+<rect x="142" y="262" width="100" height="36" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="192" y="285" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fr</text>
+<text x="258" y="285" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">&quot;8.2.2   &quot;</text>
+<text x="52" y="314" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">8 字节，固件版本</text>
+<rect x="52" y="326" width="90" height="36" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="97" y="349" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">77</text>
+<rect x="142" y="326" width="100" height="36" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="192" y="349" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mdts</text>
+<text x="258" y="349" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<text x="52" y="378" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">一条命令最多传 2^7 个最小页 = 512 KiB；0 表示不限</text>
+<rect x="52" y="390" width="90" height="36" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="97" y="413" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">525</text>
+<rect x="142" y="390" width="100" height="36" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="192" y="413" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">vwc</text>
+<text x="258" y="413" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">bit 0 = 1</text>
+<text x="52" y="442" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">有易失写缓存：掉电前要靠 flush 落盘</text>
+<rect x="608" y="90" width="560" height="380" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="888" y="120" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">CNS = 0：Identify Namespace（这块盘多大）</text>
+<rect x="628" y="134" width="90" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="673" y="157" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="718" y="134" width="100" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="768" y="157" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">nsze</text>
+<text x="834" y="157" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">262144</text>
+<text x="628" y="186" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">容量，单位是逻辑块（不是字节，也不一定是 512 字节扇区）</text>
+<rect x="628" y="198" width="90" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="673" y="221" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">26</text>
+<rect x="718" y="198" width="100" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="768" y="221" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">flbas</text>
+<text x="834" y="221" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">低 4 位 = 0</text>
+<text x="628" y="250" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">当前用第几种 LBA 格式</text>
+<rect x="628" y="262" width="90" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="673" y="285" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">128</text>
+<rect x="718" y="262" width="100" height="36" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="768" y="285" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lbaf[0]</text>
+<text x="834" y="285" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ms = 0, ds = 9</text>
+<rect x="628" y="302" width="90" height="36" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="673" y="325" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">132</text>
+<rect x="718" y="302" width="100" height="36" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="768" y="325" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lbaf[1]</text>
+<text x="834" y="325" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">……（其他可选格式）</text>
+<text x="628" y="356" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">ds 是块大小的以 2 为底对数：9 → 512 字节；ms 是每块附带的元数据字节数</text>
+<polyline points="848,234 900,234 900,258" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="912" y="250" font-size="13" fill="#0E9F6E" text-anchor="start" xml:space="preserve">flbas 选中 lbaf[0]</text>
+<text x="628" y="404" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">容量（字节） = nsze &lt;&lt; ds = 262144 × 512 = 128 MiB</text>
+<text x="628" y="434" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">正好是 vm.conf 里那个磁盘映像的大小</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一页缓冲区问两次：先问控制器（能做什么），再问 namespace（能放多少）</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="518" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">完成项怎么找回它的请求：tag 当命令号</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">提交时把 rq-&gt;tag 写进 command_id；设备原样带回</text>
+<text x="52" y="118" font-size="14" fill="#64748B" text-anchor="start" font-weight="700" xml:space="preserve">blk-mq 的 tag 表（每个硬件队列一张，这里画前 8 格，共 63 格）</text>
+<text x="100" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="196" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="292" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="388" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<text x="484" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<text x="580" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<text x="676" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<text x="772" y="142" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<rect x="52" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="100" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<rect x="148" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="196" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<rect x="244" y="150" width="96" height="42" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="292" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">读 A</text>
+<rect x="340" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="388" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<rect x="436" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="484" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<rect x="532" y="150" width="96" height="42" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="580" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">写 B</text>
+<rect x="628" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="676" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<rect x="724" y="150" width="96" height="42" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="772" y="176.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">空</text>
+<text x="52" y="252" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">SQ 里的命令</text>
+<rect x="52" y="266" width="260" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="182" y="291.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">read，command_id = 2</text>
+<rect x="322" y="266" width="260" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="452" y="291.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">write，command_id = 5</text>
+<polyline points="182,264 292,196" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="452,264 580,196" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="52" y="356" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">CQ 里的完成项（顺序可以和提交不同）</text>
+<rect x="52" y="370" width="260" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="182" y="395.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">command_id = 5，成功</text>
+<rect x="322" y="370" width="260" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="452" y="395.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">command_id = 2，成功</text>
+<rect x="690" y="262" width="470" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="925" y="289.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">rq = blk_mq_tag_to_rq(tags, cqe.command_id)</text>
+<rect x="690" y="326" width="470" height="84" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="706" y="354" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">设备给的数字不能直接信：</text>
+<text x="706" y="378" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">超出范围 → 返回 NULL；那一格没有在途请求 → 丢弃并报错</text>
+<text x="706" y="398" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">不检查就会结束一个不相干的请求，甚至访问已释放的内存</text>
+<polyline points="586,390 686,292" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="32" y="450" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="478" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">tag 在请求结束前不会分给别人，所以同一队列里的在途命令号不会重复</text>
+</svg>

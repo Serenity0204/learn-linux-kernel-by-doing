@@ -1,0 +1,2 @@
+obj-m := mynvme.o
+mynvme-y := pci.o ctrl.o queue.o admin.o identify.o ioq.o prp.o rw.o debugfs.o

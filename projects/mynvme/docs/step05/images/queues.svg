@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">建一对 I/O 队列要走的顺序</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">全部通过 admin 队列完成；红字是顺序颠倒的后果</text>
+<rect x="100" y="92" width="300" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="250" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">驱动</text>
+<rect x="800" y="92" width="300" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="950" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">控制器</text>
+<polyline points="250,136 250,500" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="4 5"/>
+<polyline points="950,136 950,500" fill="none" stroke="#EA8A0B" stroke-width="1.4" stroke-dasharray="4 5"/>
+<polyline points="252,178 946,178" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="600" y="169" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">① Set Features（Number of Queues）：我想要 N 对</text>
+<text x="600" y="197" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">回答是它实际给几对，可能和你要的不一样</text>
+<text x="60" y="232" font-size="13" fill="#7C3AED" text-anchor="start" xml:space="preserve">分配 SQ、CQ 内存</text>
+<polyline points="252,248 946,248" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="600" y="239" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">② Create I/O CQ（qid 1，CQ 的地址、大小）</text>
+<text x="600" y="267" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">结果要放到哪里</text>
+<polyline points="252,318 946,318" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="600" y="309" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ Create I/O SQ（qid 1，SQ 的地址、大小、cqid = 1）</text>
+<text x="600" y="337" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">命令从哪里取；完成项写到 cqid 指的那个 CQ</text>
+<text x="600" y="362" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">先建 SQ 的话，它引用的 CQ 还不存在：QEMU 回状态 0x4100（Completion Queue Invalid）</text>
+<rect x="300" y="378" width="600" height="36" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="600" y="401" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">可以读写了：命令写进 SQ 1，敲 SQ 1 的门铃</text>
+<polyline points="252,446 946,446" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="600" y="437" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ Delete I/O SQ（qid 1）</text>
+<text x="600" y="465" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">拆的时候反过来：先拆引用别人的</text>
+<polyline points="252,496 946,496" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="600" y="487" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ Delete I/O CQ（qid 1）</text>
+<text x="600" y="515" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">这时已经没有 SQ 指着它了</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">CQ 先建后删，SQ 后建先删：任何时刻都没有 SQ 指向一个不存在的 CQ</text>
+</svg>

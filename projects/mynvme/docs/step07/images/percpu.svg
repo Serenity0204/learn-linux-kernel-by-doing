@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">每个 CPU 一对队列：中断回到发命令的那个 CPU</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">4 个 CPU、4 对 I/O 队列（本项目虚拟机的配置）</text>
+<rect x="40" y="92" width="250" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="165" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 0</text>
+<polyline points="165,138 165,166" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="40" y="168" width="250" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="165" y="195.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">hctx 0（mq/0）</text>
+<polyline points="165,214 165,242" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="40" y="244" width="250" height="112" rx="10" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="165" y="268" font-size="13" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">主机内存里的队列对 1</text>
+<text x="54" y="298" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SQ</text>
+<rect x="86" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="118" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="150" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="182" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="214" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="246" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="54" y="338" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CQ</text>
+<rect x="86" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="118" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="150" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="182" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="214" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="246" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<polyline points="165,358 165,398" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="230,398 230,358" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="98" y="383" font-size="12" fill="#7C3AED" text-anchor="start" xml:space="preserve">门铃</text>
+<text x="238" y="383" font-size="12" fill="#EA8A0B" text-anchor="start" xml:space="preserve">DMA</text>
+<rect x="40" y="444" width="250" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="165" y="471.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">向量 1 → 只投给 CPU 0</text>
+<polyline points="40,466 30,466 30,114 38,114" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="310" y="92" width="250" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="435" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 1</text>
+<polyline points="435,138 435,166" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="310" y="168" width="250" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="435" y="195.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">hctx 1（mq/1）</text>
+<polyline points="435,214 435,242" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="310" y="244" width="250" height="112" rx="10" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="435" y="268" font-size="13" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">主机内存里的队列对 2</text>
+<text x="324" y="298" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SQ</text>
+<rect x="356" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="388" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="420" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="452" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="484" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="516" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="324" y="338" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CQ</text>
+<rect x="356" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="388" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="420" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="452" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="484" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="516" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<polyline points="435,358 435,398" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="500,398 500,358" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="368" y="383" font-size="12" fill="#7C3AED" text-anchor="start" xml:space="preserve">门铃</text>
+<text x="508" y="383" font-size="12" fill="#EA8A0B" text-anchor="start" xml:space="preserve">DMA</text>
+<rect x="310" y="444" width="250" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="435" y="471.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">向量 2 → 只投给 CPU 1</text>
+<polyline points="310,466 300,466 300,114 308,114" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="580" y="92" width="250" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="705" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 2</text>
+<polyline points="705,138 705,166" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="580" y="168" width="250" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="705" y="195.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">hctx 2（mq/2）</text>
+<polyline points="705,214 705,242" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="580" y="244" width="250" height="112" rx="10" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="705" y="268" font-size="13" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">主机内存里的队列对 3</text>
+<text x="594" y="298" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SQ</text>
+<rect x="626" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="658" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="690" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="722" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="754" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="786" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="594" y="338" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CQ</text>
+<rect x="626" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="658" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="690" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="722" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="754" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="786" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<polyline points="705,358 705,398" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="770,398 770,358" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="638" y="383" font-size="12" fill="#7C3AED" text-anchor="start" xml:space="preserve">门铃</text>
+<text x="778" y="383" font-size="12" fill="#EA8A0B" text-anchor="start" xml:space="preserve">DMA</text>
+<rect x="580" y="444" width="250" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="705" y="471.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">向量 3 → 只投给 CPU 2</text>
+<polyline points="580,466 570,466 570,114 578,114" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="850" y="92" width="250" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="975" y="119.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 3</text>
+<polyline points="975,138 975,166" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="850" y="168" width="250" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="975" y="195.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">hctx 3（mq/3）</text>
+<polyline points="975,214 975,242" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="850" y="244" width="250" height="112" rx="10" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="975" y="268" font-size="13" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">主机内存里的队列对 4</text>
+<text x="864" y="298" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SQ</text>
+<rect x="896" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="928" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="960" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="992" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1024" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1056" y="280" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="864" y="338" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CQ</text>
+<rect x="896" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="928" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="960" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="992" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1024" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1056" y="320" width="32" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<polyline points="975,358 975,398" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="1040,398 1040,358" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="908" y="383" font-size="12" fill="#7C3AED" text-anchor="start" xml:space="preserve">门铃</text>
+<text x="1048" y="383" font-size="12" fill="#EA8A0B" text-anchor="start" xml:space="preserve">DMA</text>
+<rect x="850" y="444" width="250" height="44" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="975" y="471.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">向量 4 → 只投给 CPU 3</text>
+<polyline points="850,466 840,466 840,114 848,114" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="40" y="400" width="1060" height="36" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="570" y="423.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">NVMe 控制器：哪个 CQ 用哪个向量，是 Create I/O CQ 时告诉它的</text>
+<rect x="40" y="508" width="1060" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="570" y="533.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">向量 0 留给 admin 队列（pre_vectors = 1）：不参与 CPU 分配；本驱动轮询 admin，不给它装处理函数</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">提交和完成在同一个 CPU：队列之间不抢锁，请求的数据还热在缓存里</text>
+</svg>

@@ -39,6 +39,7 @@ text() { python3 tools/check_chapter.py "$unit" $last > "$GATE_OUT/refs.txt"; }
 code_dirs() {
   if [ -n "$last" ]; then
     for ((n = 0; n <= last; n++)); do printf 'projects/%s/src/step%02d\n' "$unit" "$n"; done
+    for d in projects/"$unit"/src/start*; do [ ! -d "$d" ] || echo "$d"; done
     echo "projects/$unit/tests"
   else
     [[ $unit == */* ]] || echo "$chapter/demo"

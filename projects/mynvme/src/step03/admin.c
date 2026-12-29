@@ -6,6 +6,7 @@
 
 #define MYNVME_ADMIN_TIMEOUT_US	(5 * USEC_PER_SEC)
 
+/* TODO(5): after a timeout, stop the controller with mynvme_ctrl_kill() */
 int mynvme_admin_sync(struct mynvme_ctrl *ctrl, struct nvme_command *cmd,
 		      u32 *result)
 {
