@@ -59,7 +59,38 @@ labs/lab1_name/
 - 内核代码照内核风格：Tab 缩进，`pr_info`／`dev_info`，错误路径用 `goto` 反向清理，注释写英文。
 - 要在主机上测试的 lab（编译内核、GDB）用 `host-test.sh` 代替 `test.sh`，可用变量 `ROOT WORK KBUILD LINUX IMAGE INITRD`。
 - 需要 debug 内核（KASAN、lockdep、kmemleak）的 lab：在 lab 目录放一个文件 `config`，内容是 `debug`；README 的「准备」要写 `env/build-kernel.sh debug`。
-- 需要特别硬件或更多 CPU 的 lab：在 lab 目录放 `vm.conf`（shell 语法），例如 `QEMU_ARGS='-device edu'`、`SMP=${SMP:-4}`；`env/lab shell` 和 `env/lab test` 都会用它。README 里写明这台虚拟机多了什么。
+- 需要特别硬件或更多 CPU 的 lab：在 lab 目录放 `vm.conf`（shell 语法），例如 `QEMU_ARGS='-device edu'`、`SMP=${SMP:-4}`、`KARGS='swiotlb=force'`（追加内核启动参数）；`env/lab shell` 和 `env/lab test` 都会用它。README 里写明这台虚拟机多了什么。
+
+## 5. Project
+
+```
+projects/<name>/
+  README.md              英文，给面试官看；第一行 `# <name>: …`，有架构图，链接到每一步
+  images/  images/src/
+  src/step00/            骨架：能编译、能加载
+  src/stepNN/            做完第 NN 步的代码；第 NN 步从 src/step(NN-1) 开始
+  tests/test.sh          参数 N：跑第 1 到 N 步；规则同 lab 的 test.sh
+  docs/stepNN/README.md  简体教程；图放 docs/stepNN/images/（源文件在其中的 src/）
+  vm.conf  config        可选，写法同 lab
+```
+
+- 步骤页：第一行 `# mynvme 第 1 步　标题`；引用方块 `> **你会做出**：…`；依次有 `## 背景`（含图）、`## 动手`、
+  `## 测试`（写 `env/project test <name> N`）、`## 你应该看到` 四节（中间可以插别的节）。
+- `./env/project build|shell|test|reset <name> [N] [--solution|--starter]`，读者的代码在 `my/`。
+- 每一步的起点必须测试失败（打印 `✗`，不是编译失败），所以 `tests/` 里的程序要能对着任何一步的代码编译。
+- `vm.conf` 在构建目录 `$OUT` 建好之后才读，可以在里面建磁盘：
+  `truncate -s 64M "$OUT/disk.img"; QEMU_ARGS="-drive file=$OUT/disk.img,if=none,id=d0,format=raw -device nvme,drive=d0,serial=lkd"`。
+- 收尾固定有：架构图、实测结果、英文简历条目（只写量到的数字）、面试问答、延伸题。
+
+## 6. 关卡
+
+交稿前 `tools/gate.sh ch11`（或 `ch11/1`、`mynvme 3`）必须通过。写的途中可加 `--static`（不开虚拟机，不能代替交稿检查）。
+需要 `LKD_WORK`。它查结构和链接、checkpatch、图、网页宽度；lab 和 project 还要：起点失败、答案连过 3 次、
+每个 `--solution N` 通过，内核模块再在 debug 内核上跑一次，日志里不能有 KASAN、lockdep、WARN。
+
+- 故意触发这些报告的 lab：在 lab（或 project）目录放一个空文件 `expect-splats`。
+- checkpatch 有理由忽略的项：在 lab（或 project 的 `src/`）目录放 `checkpatch.ignore`，每行「类型 原因」。
+- 章节引用列在输出的 `refs.txt` 里，请人对照目录核对。图拼在 `figures.png` 里，一张张看过才算数。
 
 ## 全书目录（引用其他章节时以此为准）
 

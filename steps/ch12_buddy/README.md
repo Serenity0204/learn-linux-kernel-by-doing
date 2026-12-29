@@ -393,6 +393,18 @@ Node 0, zone      DMA
 
 </details>
 
+<details><summary>min、low、high 三条水位线各起什么作用？</summary>
+
+分配的快速路径按 `low` 检查。低于它就进慢速路径，唤醒 kswapd 在后台回收，回到 `high` 以上才停。`min` 以下是保留区：普通分配要先自己做直接回收，`GFP_ATOMIC` 这类不能睡的分配可以再往下吃一部分。
+
+</details>
+
+<details><summary>per-CPU 页缓存（pcp）解决什么问题？有什么副作用？</summary>
+
+单页分配和释放非常频繁，每次都抢 `zone->lock` 会让多个 CPU 排队。pcp 让每个 CPU 对每个 zone 预存一些小块，批量进货、批量退货，多数分配不用碰这把锁。副作用是缓存在 pcp 里的页不在 `free_area` 上，所以刚释放的单页在 `/proc/buddyinfo` 里可能看不到。
+
+</details>
+
 ---
 
 ## 15. 练习

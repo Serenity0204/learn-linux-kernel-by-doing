@@ -3,7 +3,8 @@
 #   env/vm shell [dir]          boots, shares dir (default: .) as /mnt, gives you a shell
 #   env/vm run [-d dir] 'cmd'   boots, runs cmd in /mnt, prints its output, returns its exit code
 #   env/vm gdb [dir]            like shell, but waits for a debugger on port 1234
-# Options come from the environment: CONFIG=debug, SMP=4, MEM=1G, QEMU_ARGS='-device ...', TIMEOUT=300
+# Options come from the environment: CONFIG=debug, SMP=4, MEM=1G, QEMU_ARGS='-device ...', TIMEOUT=300,
+# KARGS='swiotlb=force' (more kernel arguments; a lab's vm.conf may set it)
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 IMAGE=$KBUILD/arch/arm64/boot/Image
@@ -13,7 +14,7 @@ IMAGE=$KBUILD/arch/arm64/boot/Image
 boot() {  # boot <shared dir> <extra kernel arguments> [qemu arguments]
   local dir=$1 append=$2; shift 2
   exec qemu-system-aarch64 -M virt,gic-version=3 -cpu cortex-a72 -smp "${SMP:-2}" -m "${MEM:-512M}" \
-    -kernel "$IMAGE" -initrd "$INITRD" -append "console=ttyAMA0 nokaslr panic=-1 $append" \
+    -kernel "$IMAGE" -initrd "$INITRD" -append "console=ttyAMA0 nokaslr panic=-1 $append ${KARGS:-}" \
     -nographic -no-reboot -nic none \
     -fsdev local,id=lab,path="$dir",security_model=none -device virtio-9p-pci,fsdev=lab,mount_tag=lab \
     ${QEMU_ARGS:-} "$@"
@@ -26,9 +27,9 @@ gdb)   echo "In another terminal: gdb-multiarch $KBUILD/vmlinux -ex 'target remo
 run)   shift; dir=.; [ "$1" = -d ] && { dir=$2; shift 2; }
        dir=$(realpath "$dir"); rm -f "$dir/.vm-exit"
        printf '%s\n' "$*" > "$dir/.vm-run"; trap 'rm -f "$dir/.vm-run" "$dir/.vm-exit"' EXIT
-       export IMAGE INITRD QEMU_ARGS SMP MEM; export -f boot
+       export IMAGE INITRD QEMU_ARGS SMP MEM KARGS; export -f boot
        timeout --foreground "${TIMEOUT:-300}" bash -c 'boot "$0" "quiet loglevel=${LOGLEVEL:-4}"' "$dir" < /dev/null | tr -d '\r' | sed '/reboot: Power down/d' || true
        [ -f "$dir/.vm-exit" ] || { echo "the VM stopped before the command finished (panic or timeout)" >&2; exit 125; }
        exit "$(cat "$dir/.vm-exit")" ;;
-*)     sed -n '2,6s/^# \?//p' "$0"; exit 2 ;;
+*)     sed -n '2,7s/^# \?//p' "$0"; exit 2 ;;
 esac

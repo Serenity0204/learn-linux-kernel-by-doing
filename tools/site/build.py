@@ -41,44 +41,78 @@ def language(name):
 
 
 def sources(folder):
-    """All source files below a folder, as relative paths; headers first, user programs last."""
-    found = []
-    for base, _, names in os.walk(os.path.join(STEPS, folder)):
-        found += [os.path.relpath(os.path.join(base, n), os.path.join(STEPS, folder)) for n in names if language(n)]
+    """All source files below a folder of the repository, as relative paths; headers first, user programs last."""
+    top, found = os.path.join(ROOT, folder), []
+    for base, _, names in os.walk(top):
+        found += [os.path.relpath(os.path.join(base, n), top) for n in names if language(n)]
     return sorted(found, key=lambda n: ("/" in n, not n.endswith(".h"), n in ("Kbuild", "Makefile"), n))
 
 
+PAGES = {}   # folder in the repository -> folder of the page on the site
+
+
 class Page:
-    """One README.md. `path` is its folder below steps/, e.g. ch07_chardev/labs/lab1_fifo."""
+    """One README.md.
+
+    `path` is its folder on the site: ch07_chardev/labs/lab1_fifo (in the repository below steps/),
+    or projects/mynvme and projects/mynvme/docs/step01 (the same in the repository).
+    """
 
     def __init__(self, path):
         self.path = path
+        project = path.startswith("projects/")
+        self.repo = path if project else "steps/" + path
+        self.base = self.repo                     # where the sources shown on the page are
         self.depth = path.count("/") + 1
         self.up = "../" * self.depth
-        self.text = read(STEPS, path, "README.md")
-        self.chapter = path.split("/")[0]
+        self.text = read(ROOT, self.repo, "README.md")
+        self.chapter = "/".join(path.split("/")[:2]) if project else path.split("/")[0]
+        self.labs = []                            # of a chapter; a project keeps its steps here
+        self.step = None
         first = self.text.split("\n", 1)[0]
-        m = re.match(r"# 第 (\d\d) 章\s*(.*)", first) or re.match(r"# Lab (\d\d/\d)\s*(.*)", first)
-        if not m:
-            sys.exit(f"{path}/README.md: the first line must be '# 第 07 章　…' or '# Lab 07/1　…'")
-        self.number, self.title = m.groups()
         got = re.search(r"\*\*(?:这一章你会得到|你会做出)\*\*：(.*)", self.text)
-        self.summary = re.sub(r"[*`]", "", got.group(1).strip()) if got else sys.exit(f"{path}: no summary line")
-        self.labs = []
+        if project and path.count("/") == 1:      # the front page of a project, free in form
+            self.number = path.split("/")[1]
+            self.title = re.sub(rf"^# (?:{re.escape(self.number)}\b\s*[:：—-]*\s*)?", "", first) or self.number
+            got = got or re.search(r"^> (.+)$", self.text, re.M) or re.search(r"\n\n([^#!>\n<|`][^\n]*)", self.text)
+        elif project:
+            m = re.match(r"# (\S+) 第 (\d+) 步\s*(.*)", first)
+            if not m:
+                sys.exit(f"{self.repo}/README.md: the first line must be '# mynvme 第 1 步　…'")
+            self.step, self.title = int(m[2]), m[3]
+            self.number = f"{m[1]} 第 {m[2]} 步"
+            self.base = "/".join(path.split("/")[:2])
+        else:
+            m = re.match(r"# 第 (\d\d) 章\s*(.*)", first) or re.match(r"# Lab (\d\d/\d)\s*(.*)", first)
+            if not m:
+                sys.exit(f"{path}/README.md: the first line must be '# 第 07 章　…' or '# Lab 07/1　…'")
+            self.number, self.title = m.groups()
+        self.summary = re.sub(r"[*`]", "", got.group(1).strip()) if got else sys.exit(f"{self.repo}: no summary line")
+        PAGES[self.repo] = path
+        # Source files that are printed on this page, so that links to them stay on it.
+        if self.step:
+            self.start = self.files(f"src/step{self.step - 1:02d}") + self.files("tests")
+            self.answer = self.files(f"src/step{self.step:02d}")
+            names = self.start + self.answer
+        else:
+            names = [] if project else sources(self.repo)
+        self.embedded = {f"{self.base}/{n}": n for n in names}
+
+    def files(self, folder):
+        return [f"{folder}/{n}" for n in sources(f"{self.base}/{folder}")]
 
     def link(self, url):
         """Links work on GitHub as written; here they point to pages and embedded sources."""
         if "://" in url or url.startswith("#") or url.startswith("images/"):
             return url
-        target = os.path.normpath(os.path.join(self.path, url))
-        full = os.path.join(STEPS, target)
-        if not os.path.exists(full):
-            sys.exit(f"{self.path}: broken link {url}")
-        if target.endswith("README.md"):
-            return self.up + os.path.dirname(target) + "/"
-        if target.startswith(self.path + "/") and os.path.isfile(full) and language(os.path.basename(target)):
-            return "#code-" + target[len(self.path) + 1:]
-        return BLOB + "steps/" + target
+        target = os.path.normpath(os.path.join(self.repo, url))
+        if not os.path.exists(os.path.join(ROOT, target)):
+            sys.exit(f"{self.repo}: broken link {url}")
+        if target.endswith("README.md") and os.path.dirname(target) in PAGES:
+            return self.up + PAGES[os.path.dirname(target)] + "/"
+        if target in self.embedded:
+            return "#code-" + self.embedded[target]
+        return BLOB + target
 
     def body(self):
         text = self.text.replace("<details>", '<details markdown="1">')
@@ -98,12 +132,16 @@ def code(page, names, title, intro=""):
         return ""
     panels = []
     for n in names:
-        src = read(STEPS, page.path, n)
+        src = read(ROOT, page.base, n)
         pretty = highlight(src, get_lexer_by_name(language(os.path.basename(n))), HtmlFormatter(cssclass="codehilite"))
         panels.append(f'<section class="file" id="code-{n}"><header><strong>{n}</strong><span>{src.count(chr(10))} 行</span>'
-                      f'<a class="open" href="{BLOB}steps/{page.path}/{n}">在 GitHub 上打开</a></header>{pretty}</section>')
+                      f'<a class="open" href="{BLOB}{page.base}/{n}">在 GitHub 上打开</a></header>{pretty}</section>')
     tabs = "".join(f'<a href="#code-{n}">{n}</a>' for n in names)
     return f'<h2>{title}</h2>{intro}<nav class="tabs" aria-label="文件">{tabs}</nav>{"".join(panels)}'
+
+
+def solution(page, names):
+    return f'<details class="solution"><summary>参考答案（先自己做完再看）</summary>{code(page, names, "参考答案")}</details>'
 
 
 def lab_cards(page, prefix):
@@ -112,18 +150,29 @@ def lab_cards(page, prefix):
     return f'<ul class="labs">{rows}</ul>'
 
 
-def sidebar(chapters, current, up):
+def sidebar(chapters, projects, current, up):
     out = [f'<a class="brand" href="{up or "./"}">{NAME}</a><p class="tagline">{TAGLINE}</p>']
+
+    def entry(p, number, text=None):
+        here = ' aria-current="page"' if p is current else ""
+        out.append(f'<li><a href="{up}{p.path}/"{here}><b>{number}</b>{html.escape(text or p.title)}</a></li>')
+
     for part, first, last in PARTS:
         inside = [c for c in chapters if first <= int(c.number) <= last]
         if not inside:
             continue
         out.append(f"<h2>{part}</h2><ol>")
         for c in inside:
-            for p in [c] + (c.labs if current and current.chapter == c.chapter else []):
-                here = ' aria-current="page"' if p is current else ""
-                number = p.number if p is c else "lab" + p.number.split("/")[1]
-                out.append(f'<li><a href="{up}{p.path}/"{here}><b>{number}</b>{html.escape(p.title)}</a></li>')
+            entry(c, c.number)
+            for lab in c.labs if current and current.chapter == c.chapter else []:
+                entry(lab, "lab" + lab.number.split("/")[1])
+        out.append("</ol>")
+    if projects:
+        out.append("<h2>Project</h2><ol>")
+        for i, project in enumerate(projects, 1):
+            entry(project, f"P{i}", project.number)
+            for s in project.labs if current and current.chapter == project.chapter else []:
+                entry(s, f"步{s.step}")
         out.append("</ol>")
     return "".join(out) + f'<a class="repo" href="{REPO}">GitHub 上的源代码</a>'
 
@@ -156,6 +205,19 @@ def pager(page, pages):
     return f'<nav class="pager" aria-label="前后页">{"".join(links)}</nav>'
 
 
+def load_projects():
+    top = os.path.join(ROOT, "projects")
+    found = []
+    for name in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        if os.path.exists(os.path.join(top, name, "README.md")):
+            project = Page(f"projects/{name}")
+            docs = os.path.join(top, name, "docs")
+            project.labs = [Page(f"projects/{name}/docs/{d}") for d in sorted(os.listdir(docs) if os.path.isdir(docs) else [])
+                            if os.path.exists(os.path.join(docs, d, "README.md"))]
+            found.append(project)
+    return found
+
+
 def main():
     chapters = [Page(d) for d in sorted(os.listdir(STEPS)) if d.startswith("ch") and os.path.exists(os.path.join(STEPS, d, "README.md"))]
     pages = []
@@ -164,35 +226,49 @@ def main():
         if os.path.isdir(labs):
             c.labs = [Page(f"{c.path}/labs/{d}") for d in sorted(os.listdir(labs)) if os.path.exists(os.path.join(labs, d, "README.md"))]
         pages += [c] + c.labs
+    projects = load_projects()
+    for project in projects:
+        pages += [project] + project.labs
     shutil.rmtree(OUT, ignore_errors=True)
     for p in pages:
         body, extra = p.body(), ""
-        files = sources(p.path)
         if p in chapters:
-            demo = [f for f in files if f.startswith("demo/")]
+            demo = [f for f in sources(p.repo) if f.startswith("demo/")]
             if demo:
                 extra = f'<section class="sources">{code(p, demo, "本章 demo 的代码")}</section>'
             body = body.replace("<!-- labs -->", lab_cards(p, p.up))
-        else:
+        elif p.step:
+            home = next(x for x in projects if p in x.labs)
+            body = f'<p class="crumb">Project <a href="{p.up}{home.path}/">{home.number}</a> 的第 {p.step} 步</p>' + body
+            extra = f'<section class="sources">{code(p, p.start, "起始代码与测试")}</section>{solution(p, p.answer)}'
+        elif p not in projects:
             home = next(c for c in chapters if p in c.labs)
+            files = sources(p.repo)
             body = f'<p class="crumb">第 {home.number} 章的 lab：<a href="{p.up}{home.path}/">{html.escape(home.title)}</a></p>' + body
             extra = (f'<section class="sources">{code(p, [f for f in files if f.startswith("starter/")] + [f for f in files if f in ("test.sh", "host-test.sh")], "起始代码与测试")}</section>'
-                     f'<details class="solution"><summary>参考答案（先自己做完再看）</summary>{code(p, [f for f in files if f.startswith("solution/")], "参考答案")}</details>')
+                     + solution(p, [f for f in files if f.startswith("solution/")]))
         write(os.path.join(OUT, p.path, "index.html"),
-              html_page(f"{p.number} {p.title} - {NAME}", sidebar(chapters, p, p.up), f"<article>{body}</article>{pager(p, pages)}{extra}", p.up))
-        images = os.path.join(STEPS, p.path, "images")
+              html_page(f"{p.number} {p.title} - {NAME}", sidebar(chapters, projects, p, p.up), f"<article>{body}</article>{pager(p, pages)}{extra}", p.up))
+        images = os.path.join(ROOT, p.repo, "images")
         if os.path.isdir(images):
             shutil.copytree(images, os.path.join(OUT, p.path, "images"), ignore=lambda d, n: [x for x in n if not x.endswith(".svg") and x != d])
+
+    def card(page, number, note):
+        return (f'<li><a href="{page.path}/"><b>{number}</b><span><strong>{html.escape(page.title)}<small>{note}</small></strong>'
+                f'{html.escape(page.summary)}</span></a></li>')
+
     cards = ""
     for part, first, last in PARTS:
-        rows = "".join(f'<li><a href="{c.path}/"><b>{c.number}</b><span><strong>{html.escape(c.title)}<small>{len(c.labs)} 个 lab</small></strong>{html.escape(c.summary)}</span></a></li>'
-                       for c in chapters if first <= int(c.number) <= last)
+        rows = "".join(card(c, c.number, f"{len(c.labs)} 个 lab") for c in chapters if first <= int(c.number) <= last)
         cards += f'<section><h2>{part}</h2><ol class="chapters">{rows}</ol></section>' if rows else ""
+    if projects:
+        rows = "".join(card(x, f"P{i}", f"{x.number} · {len(x.labs)} 步") for i, x in enumerate(projects, 1))
+        cards += f'<section><h2>Project</h2><ol class="chapters">{rows}</ol></section>'
     start = f'<a class="button" href="{chapters[0].path}/">从第 {chapters[0].number} 章开始</a>' if chapters else ""
     home = f"""<div class="home"><h1>动手学 Linux 内核</h1>
 <p class="lead">在 QEMU 里跑一个自己编译的 Linux 6.18，一步步写驱动、看内存、追调度。每章都有插图、真实输出和可以自动检查的 lab。</p>
 <p class="actions">{start}<a href="{REPO}">GitHub 上的源代码</a></p>{cards}</div>"""
-    write(os.path.join(OUT, "index.html"), html_page(f"动手学 {NAME}", sidebar(chapters, None, ""), home, ""))
+    write(os.path.join(OUT, "index.html"), html_page(f"动手学 {NAME}", sidebar(chapters, projects, None, ""), home, ""))
     write(os.path.join(OUT, "style.css"), read(HERE, "style.css") + HtmlFormatter(style="default").get_style_defs(".codehilite").replace("background: #f8f8f8;", ""))
     write(os.path.join(OUT, ".nojekyll"), "")
     print(f"wrote {len(pages) + 1} pages to {OUT}")

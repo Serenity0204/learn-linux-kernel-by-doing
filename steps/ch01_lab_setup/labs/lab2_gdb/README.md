@@ -148,6 +148,12 @@ next task: pid=1 comm=swapper/0
 偏移：取「地址为 0 的 `task_struct`」的 `tasks` 成员的地址，转成 `unsigned long`。先 `print` 一下结果，它应该是一个几百到一两千的数。
 </details>
 
+**你应该看到**：`env/lab test ch01/2 5` 通过，最后一行是：
+
+```
+✓ step 5: read task_structs
+```
+
 ---
 
 ## 第 6 步　侦探题

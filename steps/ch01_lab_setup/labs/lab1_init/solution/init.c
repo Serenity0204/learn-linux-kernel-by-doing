@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0
 /* /init: the first user process (PID 1). There is no shell and no busybox here. */
 #include <errno.h>
 #include <stdio.h>

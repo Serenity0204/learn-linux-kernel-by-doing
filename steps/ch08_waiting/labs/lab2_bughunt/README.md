@@ -154,4 +154,9 @@ env/lab test ch08/2 1        # up to step 1
 
 连跑几次 `env/lab test ch08/2`。然后对照 `solution/buggy.c`，为每个 bug 用一句话写下「症状、原因、规矩」。面试时能直接讲。
 
+## 想更进一步
+
+- 把某一个修复撤销，重跑测试，看失败信息能不能让你直接想到原因。
+- 在 debug 内核上再跑一遍：`env/build-kernel.sh debug`，然后 `CONFIG=debug env/lab test ch08/2`。想一想：这几个 bug 里，有哪个是 lockdep 或 KASAN 能报出来的？
+
 回到：[第 08 章](../../README.md)

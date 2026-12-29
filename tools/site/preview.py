@@ -16,7 +16,17 @@ def read(path):
 
 
 paths = sorted(os.path.relpath(d, site) for d, _, files in os.walk(site) if "index.html" in files and d != site)
-ids = {p: re.sub(r"_.*", "", p.split("/")[0]) + ("-" + re.sub(r"_.*", "", p.split("/")[-1]) if "/" in p else "") for p in paths}
+
+
+def view_id(path):
+    """ch07, ch07-lab1; for projects mynvme, mynvme-step01."""
+    parts = path.split("/")
+    if parts[0] == "projects":
+        parts = parts[1:]
+    return re.sub(r"_.*", "", parts[0]) + ("-" + re.sub(r"_.*", "", parts[-1]) if len(parts) > 1 else "")
+
+
+ids = {p: view_id(p) for p in paths}
 
 
 def view(path):
@@ -41,8 +51,15 @@ def view(path):
 
 side = ""
 for p in paths:
-    title = re.search(r"<title>(.*?) - ", read(p + "/index.html"))[1].split(" ", 1)
-    number = title[0] if "/" not in p else "lab" + title[0].split("/")[1]
+    full = re.search(r"<title>(.*?) - ", read(p + "/index.html"))[1]
+    title = full.split(" ", 1)
+    if not p.startswith("projects/"):
+        number = title[0] if "/" not in p else "lab" + title[0].split("/")[1]
+    elif p.count("/") == 1:
+        number, title = "P", [None, title[0]]
+    else:
+        step = re.match(r"\S+ 第 (\d+) 步 (.*)", full)
+        number, title = f"步{step[1]}", [None, step[2]]
     side += f'<li><a href="#{ids[p]}" data-v="{ids[p]}"><b>{number}</b>{title[1]}</a></li>'
 side = f'<a class="brand" href="#{ids[paths[0]]}">Linux 内核</a><p class="tagline">动手学内核（写作中的预览）</p><ol>{side}</ol>'
 page = f"""<!DOCTYPE html>
