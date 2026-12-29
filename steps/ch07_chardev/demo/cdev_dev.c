@@ -5,7 +5,7 @@
 #include <linux/module.h>
 
 static dev_t devno;
-static struct cdev my_cdev;
+static struct cdev *my_cdev;	/* a pointer: see cdev_alloc() below */
 
 static ssize_t my_read(struct file *file, char __user *buf,
 		       size_t count, loff_t *ppos)
@@ -26,16 +26,27 @@ static int __init my_init(void)
 	if (ret)
 		return ret;
 
-	cdev_init(&my_cdev, &my_fops);				/* 2. object */
-	my_cdev.owner = THIS_MODULE;
-
-	ret = cdev_add(&my_cdev, devno, 1);			/* 3. go live */
-	if (ret)
+	/*
+	 * 2. object. On the heap, not a static struct cdev: its release may
+	 * run after cdev_del() has returned, when the module is gone.
+	 */
+	my_cdev = cdev_alloc();
+	if (!my_cdev) {
+		ret = -ENOMEM;
 		goto err_region;
+	}
+	my_cdev->ops = &my_fops;
+	my_cdev->owner = THIS_MODULE;
+
+	ret = cdev_add(my_cdev, devno, 1);			/* 3. go live */
+	if (ret)
+		goto err_cdev;
 
 	pr_info("cdev_demo: major %d, minor %d\n", MAJOR(devno), MINOR(devno));
 	return 0;
 
+err_cdev:
+	kobject_put(&my_cdev->kobj);	/* never added: just drop it */
 err_region:
 	unregister_chrdev_region(devno, 1);
 	return ret;
@@ -43,7 +54,7 @@ err_region:
 
 static void __exit my_exit(void)
 {
-	cdev_del(&my_cdev);
+	cdev_del(my_cdev);
 	unregister_chrdev_region(devno, 1);
 }
 

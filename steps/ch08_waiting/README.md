@@ -2,7 +2,7 @@
 
 > **这一章你会得到**：让你的驱动在没数据时睡觉、有数据时叫醒人，并支持 `poll`、`epoll` 和 `SIGIO`。  
 > **内核源码**：`include/linux/wait.h`、`kernel/sched/wait.c`、`fs/select.c`、`fs/eventpoll.c`、`fs/fcntl.c`、`include/linux/completion.h`  
-> **Labs**：[Lab 08/1　让 /dev/pipe0 会等人](labs/lab1_pipe/README.md)、[Lab 08/2　抓出五个等待的 bug](labs/lab2_bughunt/README.md)
+> **Labs**：[Lab 08/1　让 /dev/pipe0 会等人](labs/lab1_pipe/README.md)、[Lab 08/2　抓出五个等待的 bug](labs/lab2_bughunt/README.md)、[Lab 08/3　内核线程和 completion](labs/lab3_worker/README.md)
 
 ---
 
@@ -324,7 +324,9 @@ wait_for_completion(&done);		/* demo_worker() calls complete(&done) */
 
 它内部是一个计数加一个等待队列，所以 `complete()` 比 `wait_for_completion()` 先发生也不会丢。要反复等「缓冲区非空」这类状态，用等待队列；等「一件事做完」，用 completion。
 
-放在栈上时注意：函数返回前必须确定对方已经 `complete` 过。用了可中断或超时版本、提前返回，对方之后会写进一块已经作废的栈。
+放在栈上时注意：函数返回前必须确定对方已经 `complete` 过。用了可中断或超时版本、提前返回，对方之后会写进一块已经作废的栈。这时要把它和数据一起放到堆上，用引用计数决定谁释放。
+
+内核线程的停止是另一种等待：`kthread_stop(t)` 设置停止标志、叫醒线程，再等它退出。它不会强行杀掉线程，线程要自己在循环里和睡眠条件里检查 `kthread_should_stop()`。Lab 08/3 把这两件事放在一起练。
 
 想批量提交大量 I/O、连系统调用次数都省掉，现代的答案是 **io_uring**；它对没有专门支持的设备文件，同样靠 `.poll` 知道何时能读写。
 
@@ -404,6 +406,7 @@ blocking  CPU time: 0.00 s
 | 先 `wake_up`，后改条件 | 被叫醒的人看到旧条件，又睡回去 | 先改条件，再唤醒 |
 | 抱着 mutex 睡 | 能唤醒你的人拿不到锁，两边都卡住 | 解锁再睡，醒来重新加锁 |
 | 自己写「检查，然后 `schedule()`」 | 偶尔丢唤醒 | 用 `wait_event*` |
+| 内核线程的睡眠条件里没写 `kthread_should_stop()` | `kthread_stop()` 叫醒后又睡回去，`rmmod` 卡住 | 条件里同时写「该停了」和「有活干」 |
 | 被信号打断时返回 0 | 程序以为文件结束了 | 返回 `-ERESTARTSYS` |
 | 醒来用 `if` 而不是循环 | 多个读者时，读到 0 字节或旧数据 | 拿锁后 `while` 重查 |
 | `.poll` 只登记了读队列 | 等 `POLLOUT` 的人睡死 | 两个队列都 `poll_wait` |
@@ -421,6 +424,7 @@ blocking  CPU time: 0.00 s
 |---|---|
 | [Lab 08/1　让 /dev/pipe0 会等人](labs/lab1_pipe/README.md) | 非阻塞、阻塞读写、信号、`poll`、`SIGIO`，六步 |
 | [Lab 08/2　抓出五个等待的 bug](labs/lab2_bughunt/README.md) | 只给症状，自己找原因 |
+| [Lab 08/3　内核线程和 completion](labs/lab3_worker/README.md) | 每请求一个 completion、超时与信号、引用计数、`kthread_stop`，四步 |
 
 <!-- labs -->
 
@@ -488,5 +492,6 @@ blocking  CPU time: 0.00 s
 - `.poll` 只做登记和报告；`poll`、`select`、`epoll` 共用它。
 - `SIGIO` 靠 `fasync_helper` 和 `kill_fasync`，新程序多用 `epoll`。
 - 只等一件事用 completion。
+- `kthread_stop` 只是提出请求：线程要在睡眠条件里检查 `kthread_should_stop()`，自己返回。
 
 上一章：[第 07 章　字符设备](../ch07_chardev/README.md)　｜　下一章：第 09 章

@@ -2,7 +2,7 @@
 
 > **这一章你会得到**：自己写一个驱动，让 `cat`、`echo` 和你的 C 程序直接跟内核代码对话。  
 > **内核源码**：`fs/char_dev.c`、`fs/read_write.c`、`drivers/char/misc.c`、`include/linux/kfifo.h`  
-> **Labs**：[Lab 07/1　写一根自己的管道 /dev/fifo0](labs/lab1_fifo/README.md)
+> **Labs**：[Lab 07/1　写一根自己的管道 /dev/fifo0](labs/lab1_fifo/README.md)、[Lab 07/2　留言板：cdev、misc 和 seq_file](labs/lab2_seqfile/README.md)
 
 ---
 
@@ -244,14 +244,21 @@ ret = alloc_chrdev_region(&devno, 0, 1, "cdev_demo");	/* 1. number */
 if (ret)
 	return ret;
 
-cdev_init(&my_cdev, &my_fops);				/* 2. object */
-my_cdev.owner = THIS_MODULE;
-
-ret = cdev_add(&my_cdev, devno, 1);			/* 3. go live */
-if (ret)
+my_cdev = cdev_alloc();					/* 2. object */
+if (!my_cdev) {
+	ret = -ENOMEM;
 	goto err_region;
+}
+my_cdev->ops = &my_fops;
+my_cdev->owner = THIS_MODULE;
+
+ret = cdev_add(my_cdev, devno, 1);			/* 3. go live */
+if (ret)
+	goto err_cdev;
 return 0;
 
+err_cdev:
+	kobject_put(&my_cdev->kobj);	/* never added: just drop it */
 err_region:
 	unregister_chrdev_region(devno, 1);
 	return ret;
@@ -278,6 +285,18 @@ cat: can't open '/dev/cdev_demo': No such device or address
 ```
 
 号码登记好了（`/proc/devices` 里有），节点没有。手动 `mknod` 之后才能 `cat`。`rmmod` 之后，手动建的节点还在，背后已经没人，得到 `ENXIO`。
+
+**为什么用 `cdev_alloc()`，不用静态变量？** 很多书和现有驱动定义一个 `static struct cdev`，再用 `cdev_init()` 初始化。问题出在卸载时：`struct cdev` 里嵌着一个带引用计数的 `kobject`，`cdev_del()` 只是撤销登记、放掉一个引用；清理工作要等最后一个引用放掉才做，接口并不保证它在 `cdev_del()` 返回前做完。
+
+在普通内核上，这样一个单独的 cdev 会当场清理完，因为别的引用只来自打开着的文件，而它们同时让 `rmmod` 失败。debug 内核开了 `CONFIG_DEBUG_KOBJECT_RELEASE`，专门打破「当场」这个假设：最后一次放手后，清理推迟 1–4 秒才做（`lib/kobject.c` 的 `kobject_release()`）。推迟用的定时器就放在 `kobject` 里面，对静态变量来说就是模块的内存。`rmmod` 把这块内存收回了，定时器还挂着。把 demo 改回静态写法，在 debug 内核上反复装卸几次，就撞上了：
+
+```
+BUG: KASAN: vmalloc-out-of-bounds in __run_timers+0x92c/0x958
+...
+Kernel panic - not syncing: Oops: Fatal exception in interrupt
+```
+
+记住这条规矩：**带引用计数的对象，内存什么时候释放要由引用计数决定**。`cdev_alloc()` 分配的 cdev 在堆上，最后一次放手时内核自己 `kfree`。如果想把 `cdev` 嵌进自己的设备结构，要让它跟着一个 `struct device` 的引用计数走（`cdev_device_add()`，设备模型在第 10 章）。
 
 ### 8.2 简单的路：misc 设备
 
@@ -437,7 +456,16 @@ static const struct proc_ops hello_proc_ops = {
 proc_create("hello", 0444, NULL, &hello_proc_ops);
 ```
 
-`single_open` 适合「一次印完」的小文件。列表很长时要实现完整的 `seq_operations`。
+`single_open` 适合「一次印完」的小文件。列表很长时要实现完整的 `seq_operations`，一段一段地生成：
+
+| 函数 | 作用 |
+|---|---|
+| `start` | 拿锁，找到第 `*pos` 项 |
+| `show` | 打印一项 |
+| `next` | `*pos` 加 1，返回下一项 |
+| `stop` | 放锁 |
+
+用户的缓冲区装够了，就先 `stop`；下次 `read` 再从 `start` 开始。两次之间锁是放开的，所以只能记位置号，不能记指针。Lab 07/2 让你写一个。
 
 ### 11.2 sysfs 属性
 
@@ -564,6 +592,7 @@ sh: write error: Invalid argument
 | Lab | 内容 |
 |---|---|
 | [Lab 07/1　写一根自己的管道 /dev/fifo0](labs/lab1_fifo/README.md) | misc 设备、读写、KFIFO、mutex、ioctl、sysfs，六步，每步可单独测试 |
+| [Lab 07/2　留言板：cdev、misc 和 seq_file](labs/lab2_seqfile/README.md) | cdev 四个次设备号、设备类、misc 对照、`/proc` 和 debugfs 的迭代器，五步 |
 
 <!-- labs -->
 
