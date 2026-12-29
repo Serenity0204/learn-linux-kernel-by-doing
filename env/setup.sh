@@ -5,5 +5,5 @@ sudo=; [ "$(id -u)" = 0 ] || sudo=sudo
 $sudo apt-get update
 $sudo apt-get install -y --no-install-recommends git build-essential bc bison flex cpio curl python3 \
   libelf-dev libssl-dev openssl kmod libncurses-dev gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
-  qemu-system-arm qemu-user-static gdb-multiarch sparse
+  qemu-system-arm qemu-user-static gdb-multiarch sparse device-tree-compiler
 echo "done. next: env/build-kernel.sh && env/make-rootfs.sh"
