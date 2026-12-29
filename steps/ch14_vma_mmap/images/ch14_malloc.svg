@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">malloc(64 MB) 之后，账面和实际差了多远</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">vmademo malloc 在虚拟机里量到的 VmSize 和 VmRSS</text>
+<polyline points="120,460 1140,460" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="465" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">0 MB</text>
+<polyline points="120,382.761 1140,382.761" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="387.761" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">16 MB</text>
+<polyline points="120,305.522 1140,305.522" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="310.522" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">32 MB</text>
+<polyline points="120,228.283 1140,228.283" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="233.283" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">48 MB</text>
+<polyline points="120,151.045 1140,151.045" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="110" y="156.045" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">64 MB</text>
+<rect x="154" y="455.305" width="62" height="4.69543" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="185" y="447.305" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">996</text>
+<rect x="222" y="457" width="62" height="3" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="253" y="449" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">328</text>
+<text x="222" y="486" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">开始</text>
+<rect x="358" y="146.33" width="62" height="313.67" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="389" y="138.33" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">66536</text>
+<rect x="426" y="457" width="62" height="3" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="457" y="449" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">416</text>
+<text x="426" y="486" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">malloc(64 MB)</text>
+<rect x="562" y="146.33" width="62" height="313.67" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="593" y="138.33" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">66536</text>
+<rect x="630" y="380.8" width="62" height="79.2" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="661" y="372.8" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">16800</text>
+<text x="630" y="486" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">写了 16 MB</text>
+<rect x="766" y="146.33" width="62" height="313.67" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="797" y="138.33" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">66536</text>
+<rect x="834" y="149.083" width="62" height="310.917" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="865" y="141.083" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">65952</text>
+<text x="834" y="486" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">写满 64 MB</text>
+<rect x="970" y="455.305" width="62" height="4.69543" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1001" y="447.305" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">996</text>
+<rect x="1038" y="457" width="62" height="3" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1069" y="449" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">412</text>
+<text x="1038" y="486" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">free 之后</text>
+<rect x="150" y="96" width="22" height="14" rx="2" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="182" y="109" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">VmSize：VMA 加起来有多大（kB）</text>
+<rect x="480" y="96" width="22" height="14" rx="2" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="512" y="109" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">VmRSS：真正占着的物理内存（kB）</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">malloc 成功只说明地址批下来了；内存是写到哪一页，才给哪一页</text>
+</svg>
