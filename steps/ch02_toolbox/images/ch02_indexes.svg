@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一份数据，三个索引</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每条记录只分配一次；三套指针都嵌在记录自己身上</text>
+<rect x="190" y="300" width="150" height="112" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="265" y="324" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">bob  70</text>
+<rect x="200" y="336" width="130" height="21" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="265" y="351" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="200" y="360" width="130" height="21" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.2"/>
+<text x="265" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hnode</text>
+<rect x="200" y="384" width="130" height="21" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="265" y="399" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">rb</text>
+<rect x="440" y="300" width="150" height="112" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="515" y="324" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">alice  90</text>
+<rect x="450" y="336" width="130" height="21" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="515" y="351" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="450" y="360" width="130" height="21" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.2"/>
+<text x="515" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hnode</text>
+<rect x="450" y="384" width="130" height="21" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="515" y="399" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">rb</text>
+<rect x="690" y="300" width="150" height="112" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="765" y="324" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">carol  55</text>
+<rect x="700" y="336" width="130" height="21" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="765" y="351" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="700" y="360" width="130" height="21" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.2"/>
+<text x="765" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hnode</text>
+<rect x="700" y="384" width="130" height="21" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="765" y="399" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">rb</text>
+<rect x="940" y="300" width="150" height="112" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1015" y="324" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">dave  70</text>
+<rect x="950" y="336" width="130" height="21" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1015" y="351" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="950" y="360" width="130" height="21" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.2"/>
+<text x="1015" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hnode</text>
+<rect x="950" y="384" width="130" height="21" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="1015" y="399" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">rb</text>
+<rect x="36" y="118" width="96" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="84" y="143.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">list</text>
+<polyline points="132,138 210,138 210,296" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="342,346 438,346" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)" marker-start="url(#m0E9F6E)"/>
+<polyline points="592,346 688,346" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)" marker-start="url(#m0E9F6E)"/>
+<polyline points="842,346 938,346" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)" marker-start="url(#m0E9F6E)"/>
+<text x="230" y="112" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">链表：插入顺序 bob → alice → carol → dave（双向，首尾经表头成环）</text>
+<rect x="36" y="190" width="62" height="30" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="67" y="209.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[0]</text>
+<rect x="36" y="224" width="62" height="30" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="67" y="243.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[1]</text>
+<rect x="36" y="258" width="62" height="30" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="67" y="277.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[2]</text>
+<polyline points="98,205 170,205 170,370 188,370" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="98,239 362,239 362,370 438,370" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="98,273 620,273 620,370 688,370" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="842,370 938,370" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="420" y="214" font-size="14" fill="#0284C7" text-anchor="start" xml:space="preserve">哈希表：按名字分桶；同一桶里串成 hlist</text>
+<text x="420" y="236" font-size="12" fill="#5B6B82" text-anchor="start" xml:space="preserve">（桶号只是示意）</text>
+<polyline points="600,462 420,514" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+<polyline points="600,462 780,514" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+<polyline points="780,514 660,560" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+<rect x="545" y="445" width="110" height="34" rx="17" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="467" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">70 bob</text>
+<rect x="365" y="497" width="110" height="34" rx="17" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="420" y="519" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">55 carol</text>
+<rect x="725" y="497" width="110" height="34" rx="17" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="780" y="519" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">90 alice</text>
+<rect x="605" y="543" width="110" height="34" rx="17" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="660" y="565" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">70 dave</text>
+<text x="900" y="468" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">红黑树：按（分数，名字）排序</text>
+<text x="900" y="492" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">中序遍历就是排名</text>
+<text x="260" y="446" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">下面画的是同样四条记录的 rb 成员</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">删掉一条记录：三个索引都要摘下来，最后才能 kfree</text>
+</svg>

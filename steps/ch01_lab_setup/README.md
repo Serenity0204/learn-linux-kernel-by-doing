@@ -462,4 +462,4 @@ dev      init     mnt      root     sys      usr
 - `env/vm gdb` 加 `gdb-multiarch vmlinux`：断点、调用栈、读内核数据；`-O2` 下看到 `<optimized out>` 是正常的。
 - panic 先看第一句、`Comm`、`Call trace`，再往前翻。
 
-上一章：第 00 章（还没写）　｜　下一章：第 02 章（还没写）
+上一章：第 00 章（还没写）　｜　下一章：[第 02 章](../ch02_toolbox/README.md)

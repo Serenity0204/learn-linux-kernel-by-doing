@@ -86,7 +86,7 @@ env/lab shell ch24/2         # 进虚拟机手动玩
 
 **为什么**：`kfree()` 只给地址，大小得靠第 2 步记下的“地址 → 记录”对照表。分配者和释放者可以是不同进程，所以释放时按地址找，不看 `current`。
 
-**动手**：普通的 `struct kprobe`，`pre_handler` 就够。在 `records[]` 里占一项并挂进 `live_objects`（第 02 章的哈希表）。表满时计数到 `dropped`。如果新分配的地址已经在表里，说明上一次释放没经过 `kfree()`（比如 `kfree_rcu`、`kmem_cache_free`），先把旧记录销掉。
+**动手**：普通的 `struct kprobe`，`pre_handler` 就够。在 `records[]` 里占一项并挂进 `live_objects`（[第 02 章](../../../ch02_toolbox/README.md)的哈希表）。表满时计数到 `dropped`。如果新分配的地址已经在表里，说明上一次释放没经过 `kfree()`（比如 `kfree_rcu`、`kmem_cache_free`），先把旧记录销掉。
 
 **你应该看到**：
 

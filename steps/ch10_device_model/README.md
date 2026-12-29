@@ -43,7 +43,7 @@
 
 设备可能正被打开着的文件、另一个驱动引用着，这时硬件却拔掉了。结构体什么时候能 `kfree`？答案是引用计数（reference count）：谁拿着指针就记一次，归零才释放。
 
-设备模型里这件事由 **kobject** 做。它很少单独用，而是嵌在别的结构体里（像 `list_head`，见第 02 章），再用 `container_of` 找回外层：
+设备模型里这件事由 **kobject** 做。它很少单独用，而是嵌在别的结构体里（像 `list_head`，见[第 02 章](../ch02_toolbox/README.md)），再用 `container_of` 找回外层：
 
 ![kobject 的嵌套](images/ch10_kobject.svg)
 

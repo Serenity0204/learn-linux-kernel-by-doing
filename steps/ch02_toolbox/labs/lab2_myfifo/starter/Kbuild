@@ -1,0 +1,2 @@
+obj-m += ring.o
+ring-y := myfifo.o harness.o

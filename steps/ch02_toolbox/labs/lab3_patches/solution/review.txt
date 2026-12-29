@@ -1,0 +1,10 @@
+From: A Reviewer <reviewer@example.com>
+Subject: Re: [PATCH 1/3]
+
+> -	printk(KERN_INFO "byte stream fifo test start\n");
+> +	pr_info("byte stream fifo test start\n");
+
+While you are converting these: the lines in the log do not say which module
+printed them. Please define pr_fmt() with KBUILD_MODNAME in this patch, so
+every message gets a "bytestream_example: " prefix. Please do not add a
+fourth patch for it, fold it into this one and send a v2.

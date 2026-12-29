@@ -46,7 +46,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 |---|---|---|
 | 00 | 全书地图 | 写作中 |
 | 01 | 搭实验室 | [完成](steps/ch01_lab_setup/README.md) |
-| 02 | C 技巧、链表、哈希表、红黑树、git 与补丁 | 写作中 |
+| 02 | C 技巧、链表、哈希表、红黑树、git 与补丁 | [完成](steps/ch02_toolbox/README.md) |
 | 03 | ARM64 汇编 | 写作中 |
 | 04 | 异常、MMU、页表、TLB、线性映射 | 写作中 |
 | 05 | Cache、伪共享、内存屏障 | 写作中 |

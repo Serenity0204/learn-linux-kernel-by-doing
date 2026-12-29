@@ -1,0 +1,2 @@
+obj-m += roster.o
+roster-y := main.o index.o check.o

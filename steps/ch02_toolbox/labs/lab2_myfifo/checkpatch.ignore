@@ -1,0 +1,1 @@
+MACRO_WITH_FLOW_CONTROL  CHECK() leaves the test function on the first failure
