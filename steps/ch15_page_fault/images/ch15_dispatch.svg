@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="648" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">handle_pte_fault：看页表项和访问方式分派</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">行是页表项现在的样子，列是这次访问；格子里是接手的函数</text>
+<rect x="32" y="92" width="334" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="199" y="117.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">页表项的状态</text>
+<rect x="372" y="92" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="503" y="117.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">匿名 VMA</text>
+<rect x="640" y="92" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="771" y="117.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">文件 VMA（有 vm_ops）</text>
+<rect x="908" y="92" width="254" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1035" y="117.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">说明</text>
+<rect x="32" y="140" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="175.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">空（pte_none），读</text>
+<rect x="372" y="140" width="262" height="60" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="503" y="165.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_anonymous_page</text>
+<text x="503" y="186.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">映射零页</text>
+<rect x="640" y="140" width="262" height="60" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="771" y="165.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_read_fault</text>
+<text x="771" y="186.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">页缓存 + fault-around</text>
+<text x="922" y="176" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">第一次碰到</text>
+<rect x="32" y="208" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="243.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">空，写私有映射</text>
+<rect x="372" y="208" width="262" height="60" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="503" y="233.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_anonymous_page</text>
+<text x="503" y="254.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">分新页、清零</text>
+<rect x="640" y="208" width="262" height="60" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="771" y="233.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_cow_fault</text>
+<text x="771" y="254.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">复制出匿名页</text>
+<text x="922" y="244" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">文件不会被改</text>
+<rect x="32" y="276" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="311.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">空，写共享映射</text>
+<rect x="372" y="276" width="262" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="503" y="301.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">走右列</text>
+<text x="503" y="322.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">背后是 shmem 文件</text>
+<rect x="640" y="276" width="262" height="60" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="771" y="301.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_shared_fault</text>
+<text x="771" y="322.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">page_mkwrite，标脏</text>
+<text x="922" y="312" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">写的就是页缓存</text>
+<rect x="32" y="344" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="379.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">非空，但 present 位为 0</text>
+<rect x="372" y="344" width="262" height="60" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="503" y="369.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_swap_page</text>
+<text x="503" y="390.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">从交换区读回</text>
+<rect x="640" y="344" width="262" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="771" y="369.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_swap_page</text>
+<text x="771" y="390.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">迁移中等特殊项</text>
+<text x="922" y="380" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">第 16 章讲换出</text>
+<rect x="32" y="412" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="447.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">在，但只读，这次写</text>
+<rect x="372" y="412" width="262" height="60" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="503" y="437.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_wp_page</text>
+<text x="503" y="458.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">复用或复制</text>
+<rect x="640" y="412" width="262" height="60" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="771" y="437.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">do_wp_page</text>
+<text x="771" y="458.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">私有复制，共享放开</text>
+<text x="922" y="448" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">COW 在这里</text>
+<rect x="32" y="480" width="334" height="60" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="199" y="515.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">在，权限也够</text>
+<rect x="372" y="480" width="262" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="503" y="505.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">只更新位</text>
+<text x="503" y="526.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">access / dirty</text>
+<rect x="640" y="480" width="262" height="60" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="771" y="505.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">只更新位</text>
+<text x="771" y="526.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">access / dirty</text>
+<text x="922" y="516" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">别的线程刚填好等</text>
+<rect x="32" y="580" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="608" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">先问“页表项是什么样”，再问“是读是写”，最后才轮到 VMA 是匿名还是文件</text>
+</svg>

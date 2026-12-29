@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">缺页像按需复印的活页册</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">目录里登记了的页，等你翻到那一页才去复印</text>
+<circle cx="92" cy="190" r="13" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M72 236 q0 -28 20 -28 q20 0 20 28 z" fill="#0284C7"/>
+<text x="92" y="262" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">读者（进程）</text>
+<rect x="180" y="110" width="300" height="390" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="330" y="140" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">你的活页册（页表）</text>
+<rect x="204" y="158" width="252" height="48" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="218" y="188" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第 1 页</text>
+<text x="440" y="188" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">公用白纸</text>
+<rect x="204" y="220" width="252" height="48" rx="6" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="218" y="250" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第 2 页</text>
+<text x="440" y="250" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">自己的复印件</text>
+<rect x="204" y="282" width="252" height="48" rx="6" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="218" y="312" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第 3 页</text>
+<text x="440" y="312" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">空槽：还没印</text>
+<rect x="204" y="344" width="252" height="48" rx="6" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="218" y="374" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第 4 页</text>
+<text x="440" y="374" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">和同桌共看（只读）</text>
+<rect x="204" y="406" width="252" height="48" rx="6" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="218" y="436" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">第 5 页</text>
+<text x="440" y="436" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">空槽：还没印</text>
+<circle cx="610" cy="190" r="13" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M590 236 q0 -28 20 -28 q20 0 20 28 z" fill="#7C3AED"/>
+<text x="610" y="262" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">管理员（内核）</text>
+<polyline points="482,300 560,300" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="521" y="292" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">翻到空槽</text>
+<polyline points="560,344 482,344" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="521" y="366" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">印好装上</text>
+<rect x="700" y="110" width="468" height="180" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="934" y="140" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">目录（VMA）</text>
+<text x="724" y="170" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">第 1–3 页：草稿纸，可读可写</text>
+<text x="724" y="204" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">第 4–5 页：《手册》里的两页</text>
+<text x="724" y="238" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">目录里没有的页码：直接轰出去</text>
+<rect x="700" y="320" width="468" height="180" rx="12" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="934" y="350" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">原件在哪</text>
+<text x="724" y="380" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">白纸：全馆只有一张，大家一起看</text>
+<text x="724" y="414" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">书库里的原书（磁盘上的文件）</text>
+<text x="724" y="448" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">阅览室书架上的复印底稿（页缓存）</text>
+<polyline points="662,210 698,210" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="662,380 698,380" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">翻页的人不知道管理员跑了一趟；他只觉得这一页翻得慢了一点</text>
+</svg>

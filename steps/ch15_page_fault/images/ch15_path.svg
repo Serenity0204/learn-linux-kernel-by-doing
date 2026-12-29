@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一次缺页走过的路</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">从一条读写指令到页表填好，再回到同一条指令重新执行</text>
+<rect x="32" y="100" width="1136" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="32" y="100" width="130" height="96" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="97" y="153" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">用户程序</text>
+<rect x="32" y="208" width="1136" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="32" y="208" width="130" height="96" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="97" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU / MMU</text>
+<rect x="32" y="316" width="1136" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="32" y="316" width="130" height="96" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="97" y="369" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">arch/arm64</text>
+<rect x="32" y="424" width="1136" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="32" y="424" width="130" height="96" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="97" y="477" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">mm/memory.c</text>
+<rect x="182" y="116" width="150" height="64" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="257" y="143.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">ldr / str</text>
+<text x="257" y="164.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">访问虚拟地址</text>
+<rect x="182" y="224" width="180" height="64" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="272" y="251.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">查页表失败</text>
+<text x="272" y="272.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">写 ESR_EL1、FAR_EL1</text>
+<rect x="370" y="332" width="230" height="64" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="485" y="359.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">el0_da → do_mem_abort</text>
+<text x="485" y="380.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">按 ESR 查 fault_info 表</text>
+<rect x="622" y="332" width="200" height="64" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="722" y="359.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">do_page_fault</text>
+<text x="722" y="380.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">锁住 VMA，查权限</text>
+<rect x="622" y="440" width="200" height="64" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="722" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">handle_mm_fault</text>
+<text x="722" y="488.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">走到页表项</text>
+<rect x="852" y="440" width="190" height="64" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="947" y="467.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">分页、读盘或复制</text>
+<text x="947" y="488.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">填页表项</text>
+<rect x="970" y="116" width="180" height="64" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1060" y="143.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">同一条指令重做</text>
+<text x="1060" y="164.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">这次成功</text>
+<polyline points="272,180 272,224" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<polyline points="362,256 485,256 485,332" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<polyline points="600,364 620,364" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="722,396 722,440" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="822,472 850,472" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="1042,472 1100,472 1100,182" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="1090" y="300" font-size="14" fill="#0E9F6E" text-anchor="end" xml:space="preserve">eret 返回</text>
+<text x="852" y="362" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">地址或权限不对：发信号</text>
+<polyline points="824,372 850,372" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">异常返回后 PC 没有前进：硬件把失败的那条指令再执行一遍</text>
+</svg>
