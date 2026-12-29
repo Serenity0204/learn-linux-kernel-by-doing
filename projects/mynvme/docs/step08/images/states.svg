@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">控制器只有三个状态</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">谁把它推向下一个状态；每个状态下，请求会怎样</text>
+<rect x="60" y="190" width="300" height="200" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="210" y="228" font-size="22" fill="#0E9F6E" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">LIVE</text>
+<text x="210" y="268" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">请求照常进 SQ</text>
+<text x="210" y="296" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">超时处理函数先收 CQ，</text>
+<text x="210" y="324" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">再发 Abort</text>
+<rect x="450" y="190" width="300" height="200" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="600" y="228" font-size="22" fill="#7C3AED" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">RESETTING</text>
+<text x="600" y="268" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">reset_work 正在处理</text>
+<text x="600" y="296" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">新请求在块层排队（quiesce）</text>
+<text x="600" y="324" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">超时处理函数只说“晚点再问”</text>
+<rect x="840" y="190" width="300" height="200" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="990" y="228" font-size="22" fill="#DC2F45" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">DEAD</text>
+<text x="990" y="268" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">不会再出去</text>
+<text x="990" y="296" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">queue_rq 直接返回错误</text>
+<text x="990" y="324" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">磁盘标记为 dead</text>
+<polyline points="362,250 446,250" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="404" y="184" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">一个请求超时，</text>
+<text x="404" y="202" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">Abort 没中止它</text>
+<polyline points="446,340 362,340" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="404" y="412" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">重置成功：</text>
+<text x="404" y="430" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">重发在途请求</text>
+<polyline points="752,290 836,290" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="794" y="412" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">启用或建队列</text>
+<text x="794" y="430" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">失败</text>
+<polyline points="210,186 210,128 990,128 990,184" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="600" y="116" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">admin 命令超时；或同一个请求重置后又超时</text>
+<rect x="60" y="466" width="1080" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="600" y="497.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">进入 RESETTING 或 DEAD 都要排上同一个 reset_work：同一时刻只有一个地方在收拾在途请求</text>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">每个在途请求恰好有一个结局：收到完成、重发，或者以错误结束</text>
+</svg>

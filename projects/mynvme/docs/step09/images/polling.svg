@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">谁发现命令做完了：中断，还是自己去看</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">上：中断队列。下：轮询队列（poll_queues &gt; 0，io_uring IOPOLL 或 fio --hipri）</text>
+<rect x="32" y="92" width="1136" height="210" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="52" y="122" font-size="18" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">中断</text>
+<text x="40" y="160" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">进程的 CPU</text>
+<text x="40" y="220" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">控制器</text>
+<rect x="170" y="134" width="130" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="235" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">提交</text>
+<rect x="304" y="134" width="460" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="534" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">睡眠：CPU 去跑别的任务</text>
+<rect x="836" y="134" width="110" height="40" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="891" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">中断处理</text>
+<rect x="950" y="134" width="100" height="40" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1000" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">唤醒</text>
+<rect x="1054" y="134" width="96" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1102" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回</text>
+<rect x="304" y="194" width="520" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="564" y="219.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">执行命令，把完成项写进 CQ</text>
+<polyline points="826,214 880,178" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="880" y="218" font-size="13" fill="#EA8A0B" text-anchor="start" xml:space="preserve">发 MSI-X</text>
+<text x="600" y="278" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">红色部分是中断的代价：打断、保存现场、唤醒、重新调度</text>
+<rect x="32" y="322" width="1136" height="210" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="52" y="352" font-size="18" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">轮询</text>
+<text x="40" y="390" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">进程的 CPU</text>
+<text x="40" y="450" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">控制器</text>
+<rect x="170" y="364" width="130" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="235" y="389.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">提交</text>
+<rect x="304" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="329" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="356" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="381" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="408" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="433" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="460" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="485" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="512" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="537" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="564" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="589" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="616" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="641" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="668" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="693" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="720" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="745" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="772" y="364" width="50" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="797" y="388.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">看CQ</text>
+<rect x="828" y="364" width="96" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="876" y="389.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回</text>
+<rect x="304" y="424" width="520" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="564" y="449.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">执行命令，把完成项写进 CQ（这个 CQ 不发中断）</text>
+<polyline points="826,444 854,408" fill="none" stroke="#EA8A0B" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#mEA8A0B)"/>
+<text x="600" y="504" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">快一点发现，代价是这段时间 CPU 一直在转圈，什么别的都不做</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">轮询是拿 CPU 换延迟：盘越快，中断的固定开销占得越大，越划算</text>
+</svg>

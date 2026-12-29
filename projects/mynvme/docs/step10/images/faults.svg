@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="698" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">故障从哪一层注进去，就考哪一层</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">20 个故障注入场景：左边是一条请求走过的路，右边是在那一段动手脚的办法</text>
+<rect x="40" y="92" width="300" height="56" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="190" y="125.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">应用：dd、cp、fio</text>
+<polyline points="190,150 190,164" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="560,120 346,120" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="92" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="116" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">fio 校验、ext4 在上面跑着时丢命令</text>
+<text x="582" y="137" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">检查：数据一个字节不差，或者明确报错</text>
+<rect x="40" y="166" width="300" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="190" y="199.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">块层：blk-mq</text>
+<polyline points="190,224 190,238" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="560,194 346,194" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="166" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="190" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">fail_make_request</text>
+<text x="582" y="211" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">错误在块层就返回，驱动看不到</text>
+<rect x="40" y="240" width="300" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="190" y="273.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">驱动：queue_rq</text>
+<polyline points="190,298 190,312" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="560,268 346,268" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="240" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="264" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">drop：命令不进 SQ</text>
+<text x="582" y="285" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">单条、四个进程并发、轮询队列、解绑途中、永远丢</text>
+<rect x="40" y="314" width="300" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="190" y="347.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">门铃与寄存器</text>
+<polyline points="190,372 190,386" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="560,342 346,342" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="314" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="338" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">inject=noready、badasq、nodb、noiodb</text>
+<text x="582" y="359" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">启用失败、队列地址错、门铃丢失</text>
+<rect x="40" y="388" width="300" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="190" y="421.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">控制器</text>
+<polyline points="190,446 190,460" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="560,416 346,416" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="388" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="412" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">inject=gone、debugfs gone</text>
+<text x="582" y="433" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">加载时或运行中“设备没了”</text>
+<rect x="40" y="462" width="300" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="190" y="495.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">完成：CQ 与中断</text>
+<polyline points="560,490 346,490" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="462" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="486" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">noirq、fail_io_timeout</text>
+<text x="582" y="507" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">中断丢了；完成项被扔掉</text>
+<rect x="40" y="536" width="300" height="56" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="190" y="569.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">超时与重置</text>
+<polyline points="560,564 346,564" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mDC2F45)"/>
+<rect x="566" y="536" width="594" height="56" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="582" y="560" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">admin 命令超时时 I/O 在途</text>
+<text x="582" y="581" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">两条超时路径撞在一起</text>
+<rect x="32" y="630" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="658" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">恢复代码平时不会执行：不主动去弄坏，就不知道它是不是好的</text>
+</svg>

@@ -83,7 +83,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 <!-- projects -->
 | 项目 | 内容 | 状态 |
 |---|---|---|
-| mynvme | 从零写 NVMe 驱动 | 写作中，[已有 7/10 步](projects/mynvme/README.zh.md) |
+| mynvme | 从零写 NVMe 驱动 | [完成](projects/mynvme/README.zh.md) |
 | tnpu-drv | AI 加速器驱动（QEMU 里的虚拟 NPU） | 写作中 |
 | kscope | 基于 eBPF 的诊断工具 | 写作中 |
 | safeboot | 嵌入式 A/B 安全更新：U-Boot、签名镜像、回滚 | 写作中 |

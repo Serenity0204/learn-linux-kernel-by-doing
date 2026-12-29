@@ -1,0 +1,4 @@
+obj-m := mynvme.o
+# the tracepoint header includes itself again from here
+CFLAGS_io.o := -I$(src)
+mynvme-y := pci.o ctrl.o queue.o admin.o identify.o ioq.o prp.o io.o reset.o debugfs.o

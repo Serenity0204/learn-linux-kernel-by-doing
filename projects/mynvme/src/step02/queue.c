@@ -3,6 +3,8 @@
 #include "mynvme.h"
 #include "regs.h"
 
+/* TODO(8): mynvme_queue_init() runs again after a reset: take q->cq_lock there */
+
 /* TODO(6): mynvme_queue_alloc() also initialises q->cq_lock */
 
 /* Memory and doorbell addresses; done once per queue. */

@@ -6,6 +6,12 @@
 
 #include "mynvme.h"
 
+/*
+ * TODO(8): .timeout, abort, mynvme_reclaim_requests(), the fault injection hooks
+ * TODO(9): polled queues (.poll, HCTX_TYPE_POLL) and the tracepoints
+ * TODO(10): count what recovery does; FUA
+ */
+
 /* What we keep with every request; blk-mq allocates it (cmd_size). */
 struct mynvme_iod {
 	int nents;		/* entries of sg that are mapped, 0: none */

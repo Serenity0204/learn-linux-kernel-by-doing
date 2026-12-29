@@ -6,6 +6,11 @@
  */
 #include "mynvme.h"
 
+/*
+ * TODO(8): mynvme_restart_io_queues(): create the queues again after a reset
+ * TODO(9): module parameter poll_queues: queue pairs without interrupts
+ */
+
 /* Asks for "want" queue pairs; returns how many we may create. */
 static int mynvme_set_queue_count(struct mynvme_ctrl *ctrl, unsigned int want)
 {

@@ -8,6 +8,8 @@
 #include "mynvme.h"
 #include "regs.h"
 
+/* TODO(8): INIT_WORK() for reset_work; disable_work_sync() when probe fails */
+
 static char *inject = "";
 module_param(inject, charp, 0444);
 MODULE_PARM_DESC(inject,

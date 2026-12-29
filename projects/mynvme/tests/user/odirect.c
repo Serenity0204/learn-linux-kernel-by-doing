@@ -2,9 +2,9 @@
 /*
  * One O_DIRECT read or write whose buffer starts "offset" bytes into a page,
  * which dd cannot do:
- *   odirect read|write <device> <lba> <blocks> <offset> <file>
+ *   odirect read|write|dsync <device> <lba> <blocks> <offset> <file>
  * Blocks are 512 bytes. "write" takes the data from <file>, "read" puts it
- * there.
+ * there. "dsync" is a write with O_DSYNC: on the disk when it returns.
  */
 #define _GNU_SOURCE
 #include <fcntl.h>
@@ -24,13 +24,14 @@ int main(int argc, char **argv)
 	unsigned long long lba;
 	size_t len, offset;
 	char *mem, *buf;
-	int dev, file, wr;
+	int dev, file, wr, flags;
 
 	if (argc != 7) {
 		fprintf(stderr, "usage: see the top of odirect.c\n");
 		return 2;
 	}
-	wr = !strcmp(argv[1], "write");
+	flags = !strcmp(argv[1], "dsync") ? O_DSYNC : 0;
+	wr = flags || !strcmp(argv[1], "write");
 	lba = strtoull(argv[3], NULL, 0);
 	len = strtoul(argv[4], NULL, 0) * 512;
 	offset = strtoul(argv[5], NULL, 0);
@@ -45,7 +46,7 @@ int main(int argc, char **argv)
 		    0644);
 	if (file < 0)
 		die(argv[6]);
-	dev = open(argv[2], (wr ? O_WRONLY : O_RDONLY) | O_DIRECT);
+	dev = open(argv[2], (wr ? O_WRONLY : O_RDONLY) | O_DIRECT | flags);
 	if (dev < 0)
 		die(argv[2]);
 

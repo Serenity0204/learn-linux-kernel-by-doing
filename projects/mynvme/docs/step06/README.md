@@ -55,7 +55,7 @@ tag 也顺便解决了第 3 步留下的问题：`queue_depth` 设成 63（队�
 
 第二行里的 `dma_max_mapping_size(dev)` 平时没有上限，只有走 swiotlb 中转时才起作用（第 5 步提过它）：此时一次映射最多 252 KiB。合同里不写明这一点，块层照样发来 256 KiB 的请求，`dma_map_sg()` 每次都失败，`queue_rq` 返回 `BLK_STS_RESOURCE`，块层一遍遍重试，进程永远等下去。本项目实测：`max_hw_sectors` 只用 `max_bytes` 时，用内核参数 `swiotlb=force` 启动，一次直接写 256 KiB（缓冲区物理连续、从页内偏移 2048 开始）不返回；加上之后正常完成，`max_hw_sectors_kb` 变成 252。想这样启动虚拟机：在命令前加 `KARGS=swiotlb=force`（本步的测试期待 256，这时会在这一项报错，属于预期）。
 
-**flush** 是一个没有数据的请求（`REQ_OP_FLUSH`），要求把写缓存落盘；`fsync` 和文件系统日志靠它。我们没有声明 `BLK_FEAT_FUA`，需要 FUA（这一次写直接落盘）时，块层会改成“写完再 flush”。
+**flush** 是一个没有数据的请求（`REQ_OP_FLUSH`），要求把写缓存落盘；`fsync` 和文件系统日志靠它。这一步没有声明 `BLK_FEAT_FUA`（第 10 步加上），需要 FUA（这一次写直接落盘）时，块层会改成“写完再 flush”。
 
 旧教程里的 `blk_queue_logical_block_size()`、`blk_queue_max_hw_sectors()` 这类设置函数和 `BLK_MQ_F_SHOULD_MERGE`，在 6.18 里已经没有了。
 

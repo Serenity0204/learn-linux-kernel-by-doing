@@ -3,6 +3,11 @@
 #include "mynvme.h"
 
 /*
+ * TODO(8): mynvme_restart_io_queues(): create the queues again after a reset
+ * TODO(9): module parameter poll_queues: queue pairs without interrupts
+ */
+
+/*
  * TODO(5): helpers for Set Features (number of queues), Create I/O CQ and SQ,
  * Delete I/O SQ and CQ.
  * TODO(6): one MSI-X vector; the CQ interrupts, and request_irq() for it

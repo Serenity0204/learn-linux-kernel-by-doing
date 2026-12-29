@@ -10,27 +10,19 @@ from draw import *
 def draw(out, t):
     """The figure in one language; t(english, chinese) picks the string."""
     f = Fig(1200, 800, t("mynvme: the queues live in host memory, not in the device", "mynvme：队列放在主机内存里，不在设备里"),
-            t("solid: written and tested (steps 1-7)    dashed grey: planned (steps 8-10)", "实线框：已写好并测过（第 1–7 步）　　灰色虚线框：计划中（第 8–10 步）"))
-
-
-    def planned(x, y, w, h, label, size=14):
-        f.rect(x, y, w, h, WHITE, GRAY, rx=8, sw=1.4, dash="6 4")
-        f.text(x + w / 2, y + h / 2 + size * 0.36, label, size, SOFT, "middle", fit=w - 10)
-
+            t("10 steps: a blk-mq disk with per-CPU queues, polling, timeouts and controller reset", "10 步做完：blk-mq 磁盘、每 CPU 一对队列、轮询、超时与控制器重置"))
 
     f.panel(32, 88, 1136, 92, "", BLUE)
     f.text(52, 140, t("userspace", "用户态"), 16, BLUE, bold=True)
     f.box(180, 110, 420, 48, t("debugfs: info, id, admin_cmd (cat / echo)", "debugfs：info、id、admin_cmd（cat / echo）"), BLUE)
     f.box(630, 110, 300, 48, t("dd, mkfs, mount: /dev/mynvme0n1", "dd、mkfs、mount：/dev/mynvme0n1"), BLUE)
-    planned(950, 110, 200, 48, t("fio (step 10)", "fio（第 10 步）"))
+    f.box(950, 110, 200, 48, t("fio, tracefs", "fio、tracefs"), BLUE)
 
     f.panel(32, 198, 620, 244, "", PURPLE)
     f.text(52, 224, t("kernel: mynvme.ko", "内核：mynvme.ko"), 16, PURPLE, bold=True)
     f.box(52, 238, 580, 40, t("blk-mq and the gendisk (block layer, not ours)", "blk-mq 与 gendisk（内核的块层，不是我们写的）"), GRAY, size=14)
-    f.box(52, 296, 136, 52, "debugfs.c", PURPLE, mono=True, size=14)
-    f.box(200, 296, 136, 52, "identify.c", PURPLE, mono=True, size=14)
-    f.box(348, 296, 136, 52, "admin.c", PURPLE, mono=True, size=14)
-    f.box(496, 296, 136, 52, "ioq.c", PURPLE, mono=True, size=14)
+    for i, name in enumerate(("debugfs.c", "identify.c", "admin.c", "ioq.c", "reset.c")):
+        f.box(52 + 117 * i, 296, 112, 52, name, PURPLE, mono=True, size=14)
     f.box(52, 368, 112, 56, "pci.c", PURPLE, "probe", mono=True)
     f.box(169, 368, 112, 56, "ctrl.c", PURPLE, t("enable", "启停"), mono=True)
     f.box(286, 368, 112, 56, "queue.c", PURPLE, t("rings", "环"), mono=True)
@@ -58,12 +50,12 @@ def draw(out, t):
     f.text(547, 486, t("② doorbell:", "② 敲门铃："), 14, INK)
     f.text(547, 506, t("“new work”", "“有新命令”"), 14, INK)
     f.arrow(865, 546, 865, 446, ORANGE, both=True)
-    f.text(702, 486, t("④ MSI-X: done", "④ MSI-X：做完了"), 14, INK)
+    f.text(702, 486, t("④ MSI-X or poll", "④ MSI-X 或轮询"), 14, INK)
     f.line([(780, 548), (780, 510), (690, 510), (690, 446)], ORANGE, head=True)
     f.text(877, 486, t("③ DMA: device reads SQ,", "③ DMA：设备自己读 SQ、"), 14, INK)
     f.text(877, 506, t("writes CQ", "写 CQ"), 14, INK)
 
-    f.footer(t("The driver rings a doorbell; the device fetches the command from RAM and interrupts when done", "驱动只敲门铃；设备自己从内存里取命令，做完发中断"))
+    f.footer(t("The driver rings a doorbell; the device fetches the command from RAM and writes the result back there", "驱动只敲门铃；设备自己从内存里取命令，做完把结果写回内存"))
     f.save(__file__, out)
 
 

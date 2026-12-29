@@ -4,6 +4,11 @@
 
 #include "mynvme.h"
 
+/*
+ * TODO(8): mynvme_restart_io_queues(): create the queues again after a reset
+ * TODO(9): module parameter poll_queues: queue pairs without interrupts
+ */
+
 static unsigned int io_queues;
 module_param(io_queues, uint, 0444);
 MODULE_PARM_DESC(io_queues, "I/O queue pairs to use, 0: one per CPU");

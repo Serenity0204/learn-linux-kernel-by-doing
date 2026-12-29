@@ -3,6 +3,11 @@
 #include "mynvme.h"
 #include "regs.h"
 
+/*
+ * TODO(8): read CSTS with mynvme_read_csts(); mynvme_ctrl_stop(); giving up on
+ * a controller also has to end the requests in flight (reset_work)
+ */
+
 /* Waits until CSTS.RDY is what we asked for. */
 static int mynvme_wait_ready(struct mynvme_ctrl *ctrl, bool ready)
 {
