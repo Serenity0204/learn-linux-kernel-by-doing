@@ -1,0 +1,3 @@
+# the COUNTER() macro pastes its argument into names: parentheses cannot go there
+MACRO_ARG_REUSE the argument is a field name, no side effects
+MACRO_ARG_PRECEDENCE the argument is a field name

@@ -76,7 +76,7 @@ static struct pci_driver edu_driver = {
 module_pci_driver(edu_driver);
 ```
 
-表和某个设备对上了，内核就调 `probe`，每个设备一次（路上经过 `drivers/pci/pci-driver.c:local_pci_probe`）。先插卡还是先 `insmod` 都一样。`MODULE_DEVICE_TABLE` 把这张表写进 `.ko` 的元数据，用户态据此在发现设备时自动加载模块。这就是第 10 章设备模型里“匹配”那一步的 PCI 版本。
+表和某个设备对上了，内核就调 `probe`，每个设备一次（路上经过 `drivers/pci/pci-driver.c:local_pci_probe`）。先插卡还是先 `insmod` 都一样。`MODULE_DEVICE_TABLE` 把这张表写进 `.ko` 的元数据，用户态据此在发现设备时自动加载模块。这就是[第 10 章](../ch10_device_model/README.md)设备模型里“匹配”那一步的 PCI 版本。
 
 ---
 
@@ -547,4 +547,4 @@ PCI 的内存写不等对方回应，CPU 认为写完时数据可能还在路上
 
 ---
 
-上一章：第 10 章　｜　下一章：[第 12 章](../ch12_buddy/README.md)
+上一章：[第 10 章](../ch10_device_model/README.md)　｜　下一章：[第 12 章](../ch12_buddy/README.md)

@@ -1,0 +1,1 @@
+obj-m += fakei2c.o lkdpanel.o lkdtemp.o

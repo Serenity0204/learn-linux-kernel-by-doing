@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">devres：probe 里借的东西记在一个账本上，解绑时倒着还</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">devm_ 开头的函数：成功一次，账本上多一笔</text>
+<text x="250" y="112" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">probe 从上往下借</text>
+<text x="640" y="112" font-size="16" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">账本（一个栈）</text>
+<text x="975" y="112" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">从下往上还</text>
+<rect x="60" y="132" width="380" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="250" y="163.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">devm_kzalloc()</text>
+<polyline points="440,158 508,158" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="510" y="132" width="260" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="640" y="163.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">内存</text>
+<polyline points="770,158 840,158" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="842" y="132" width="240" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="962" y="163.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">4  释放内存</text>
+<rect x="60" y="202" width="380" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="250" y="233.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">devm_platform_ioremap_resource()</text>
+<polyline points="440,228 508,228" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="510" y="202" width="260" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="640" y="233.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">寄存器映射</text>
+<polyline points="770,228 840,228" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="842" y="202" width="240" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="962" y="233.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">3  解除映射</text>
+<rect x="60" y="272" width="380" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="250" y="303.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">devm_gpiod_get()</text>
+<polyline points="440,298 508,298" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="510" y="272" width="260" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="640" y="303.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">GPIO</text>
+<polyline points="770,298 840,298" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="842" y="272" width="240" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="962" y="303.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">2  归还 GPIO</text>
+<rect x="60" y="342" width="380" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="250" y="373.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">devm_request_irq()</text>
+<polyline points="440,368 508,368" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="510" y="342" width="260" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="640" y="373.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">中断</text>
+<polyline points="770,368 840,368" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="842" y="342" width="240" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="962" y="373.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">1  释放中断</text>
+<polyline points="1130,390 1130,140" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="600" y="440" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">两种时候清账：probe 返回错误；remove() 返回之后</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">后借的先还：中断处理函数还在用寄存器和内存时，它们一定还在。</text>
+</svg>

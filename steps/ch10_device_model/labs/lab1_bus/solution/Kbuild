@@ -1,0 +1,1 @@
+obj-m += lkdbus.o lkdecho.o lkdgeneric.o lkdholder.o

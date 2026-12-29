@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="518" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">probe 延后：依赖没到齐，先排队，有人绑定成功就再试一次</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">面板驱动要读传感器；这里故意先装面板驱动</text>
+<polyline points="60,260 1150,260" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="1150" y="290" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">时间</text>
+<circle cx="170" cy="260" r="9" fill="#0284C7"/>
+<polyline points="170,250 170,208" fill="none" stroke="#0284C7" stroke-width="2.2"/>
+<rect x="70" y="146" width="200" height="62" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="170" y="172.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">insmod lkdpanel</text>
+<text x="170" y="193.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">probe 面板</text>
+<circle cx="400" cy="260" r="9" fill="#DC2F45"/>
+<polyline points="400,270 400,312" fill="none" stroke="#DC2F45" stroke-width="2.2"/>
+<rect x="290" y="312" width="220" height="62" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="400" y="338.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回 -EPROBE_DEFER</text>
+<text x="400" y="359.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">进 deferred 名单</text>
+<circle cx="640" cy="260" r="9" fill="#0284C7"/>
+<polyline points="640,250 640,208" fill="none" stroke="#0284C7" stroke-width="2.2"/>
+<rect x="540" y="146" width="200" height="62" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="640" y="172.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">insmod lkdtemp</text>
+<text x="640" y="193.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">传感器绑定成功</text>
+<circle cx="880" cy="260" r="9" fill="#7C3AED"/>
+<polyline points="880,270 880,312" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+<rect x="770" y="312" width="220" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="880" y="338.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">driver core 触发重试</text>
+<text x="880" y="359.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">名单里的逐个再 probe</text>
+<circle cx="1060" cy="260" r="9" fill="#0E9F6E"/>
+<polyline points="1060,250 1060,208" fill="none" stroke="#0E9F6E" stroke-width="2.2"/>
+<rect x="960" y="146" width="200" height="62" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1060" y="172.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">面板 probe 成功</text>
+<text x="1060" y="193.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">离开名单</text>
+<polyline points="400,396 880,396" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="640" y="420" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">/sys/kernel/debug/devices_deferred 里能看到它和原因</text>
+<rect x="32" y="450" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="478" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">-EPROBE_DEFER 不是失败，是「过会儿再来」；驱动因此不用关心模块的装载顺序。</text>
+</svg>

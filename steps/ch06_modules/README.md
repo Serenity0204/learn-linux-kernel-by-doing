@@ -220,7 +220,7 @@ extra/lkdstat.ko:
 extra/lkduser.ko: extra/lkdstat.ko
 ```
 
-`modprobe` 还读 `/etc/modprobe.d/*.conf`，可以写固定参数（`options lkduser scale=7`）。开机时硬件驱动能自动装上，靠的也是它：驱动用 `MODULE_DEVICE_TABLE()` 声明认识哪些设备，`depmod` 汇总成 `modules.alias`，设备出现时用户态按别名 `modprobe`（第 10 章）。
+`modprobe` 还读 `/etc/modprobe.d/*.conf`，可以写固定参数（`options lkduser scale=7`）。开机时硬件驱动能自动装上，靠的也是它：驱动用 `MODULE_DEVICE_TABLE()` 声明认识哪些设备，`depmod` 汇总成 `modules.alias`，设备出现时用户态按别名 `modprobe`（[第 10 章](../ch10_device_model/README.md)）。
 
 ---
 

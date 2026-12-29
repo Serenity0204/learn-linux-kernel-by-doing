@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">总线就是中介所：设备和驱动在这里登记、配对</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">谁先到都可以：后来的一方去翻另一方的名册</text>
+<rect x="32" y="100" width="320" height="340" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="192" y="130" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">驱动：会干活的人</text>
+<circle cx="78" cy="170" r="11.7" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M60 211.4 q0 -25.2 18 -25.2 q18 0 18 25.2 z" fill="#0284C7"/>
+<rect x="120" y="152" width="208" height="58" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="224" y="176.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lkdpanel</text>
+<text x="224" y="197.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">会：lkd,panel</text>
+<circle cx="78" cy="262" r="11.7" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M60 303.4 q0 -25.2 18 -25.2 q18 0 18 25.2 z" fill="#0284C7"/>
+<rect x="120" y="244" width="208" height="58" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="224" y="268.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lkdser</text>
+<text x="224" y="289.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">会：1b36:0002</text>
+<circle cx="78" cy="354" r="11.7" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M60 395.4 q0 -25.2 18 -25.2 q18 0 18 25.2 z" fill="#0284C7"/>
+<rect x="120" y="336" width="208" height="58" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="224" y="360.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lkdtemp</text>
+<text x="224" y="381.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">会：lkd,temp</text>
+<rect x="440" y="100" width="320" height="340" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="600" y="130" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">总线：中介所（bus）</text>
+<rect x="470" y="160" width="260" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="186.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">match()</text>
+<text x="600" y="207.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">名片和岗位要求对得上吗？</text>
+<rect x="470" y="250" width="260" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="276.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">probe()</text>
+<text x="600" y="297.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">对上了：上岗，能干下来才算数</text>
+<rect x="470" y="340" width="260" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="366.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">名册：两份链表</text>
+<text x="600" y="387.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已登记的设备、已登记的驱动</text>
+<rect x="848" y="100" width="320" height="340" rx="12" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1008" y="130" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">设备：等人来管的岗位</text>
+<rect x="874" y="152" width="268" height="58" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1008" y="176.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a000000.lkd-panel</text>
+<text x="1008" y="197.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">要：lkd,panel</text>
+<rect x="874" y="244" width="268" height="58" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1008" y="268.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0000:00:02.0</text>
+<text x="1008" y="289.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">要：1b36:0002</text>
+<rect x="874" y="336" width="268" height="58" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1008" y="360.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0-0048</text>
+<text x="1008" y="381.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">要：lkd,temp</text>
+<polyline points="352,271 440,271" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="396" y="263" font-size="13" fill="#0284C7" text-anchor="middle" xml:space="preserve">登记</text>
+<polyline points="848,271 760,271" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="804" y="263" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">登记</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">驱动只说「我会什么」，设备只说「我是什么」；地址、中断号写在设备上，不写死在驱动里。</text>
+</svg>

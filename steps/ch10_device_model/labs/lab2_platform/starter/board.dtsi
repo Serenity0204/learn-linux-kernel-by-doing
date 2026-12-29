@@ -1,0 +1,24 @@
+/*
+ * The hardware we add to QEMU's device tree. It is appended to the tree
+ * QEMU generates, so &{/path} can point at its nodes.
+ */
+
+/* an empty virtio slot: our panel takes over its registers */
+/delete-node/ &{/virtio_mmio@a000000};
+
+/ {
+	/*
+	 * TODO(1): a node "lkd-panel@a000000" with compatible and reg
+	 * TODO(3): its properties lkd,label and lkd,period-ms
+	 * TODO(4): led-gpios
+	 * TODO(6): lkd,sensor, a phandle to the sensor node
+	 */
+
+	lkd-i2c {
+		compatible = "lkd,fake-i2c";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		/* TODO(5): the sensor, at address 0x48 */
+	};
+};

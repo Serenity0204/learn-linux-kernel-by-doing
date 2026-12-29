@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">设备树里的节点，由不同的人变成不同总线上的设备</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">lab 10/2 里的几个节点（树是硬件清单，不是代码）</text>
+<rect x="32" y="100" width="560" height="396" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="312" y="130" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">设备树</text>
+<rect x="60" y="148" width="380" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="250" y="173.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">/</text>
+<rect x="110" y="204" width="380" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="300" y="229.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lkd-panel@a000000</text>
+<rect x="110" y="260" width="380" height="40" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="300" y="285.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">pl061@9030000   (arm,primecell)</text>
+<rect x="110" y="316" width="380" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="300" y="341.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">lkd-i2c</text>
+<rect x="160" y="372" width="380" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="350" y="397.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">temp@48</text>
+<rect x="110" y="428" width="380" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="300" y="453.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">chosen, memory@40000000</text>
+<polyline points="84,188 84,448 108,448" fill="none" stroke="#64748B" stroke-width="1.6"/>
+<rect x="700" y="186" width="468" height="54" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="934" y="208.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">platform 设备 a000000.lkd-panel</text>
+<text x="934" y="229.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">of_platform_default_populate()</text>
+<polyline points="440,224 700,213" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="700" y="252" width="468" height="54" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="934" y="274.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">amba 设备 9030000.pl061</text>
+<text x="934" y="295.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">同一遍扫描，看到 primecell</text>
+<polyline points="440,280 700,279" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="700" y="318" width="468" height="54" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="934" y="340.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">platform 设备 lkd-i2c</text>
+<text x="934" y="361.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">同一遍扫描</text>
+<polyline points="440,336 700,345" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="700" y="384" width="468" height="54" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="934" y="406.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">i2c 设备 0-0048</text>
+<text x="934" y="427.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">控制器驱动注册时，I2C 核心扫它的子节点</text>
+<polyline points="490,392 700,411" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="934" y="476" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">chosen、memory 由启动代码自己读，不生成设备</text>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">能自己枚举的总线（PCI、USB）不用写进设备树；焊死在板子上、问不出来的硬件才要写。</text>
+</svg>

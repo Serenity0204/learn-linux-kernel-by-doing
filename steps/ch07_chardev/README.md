@@ -296,7 +296,7 @@ BUG: KASAN: vmalloc-out-of-bounds in __run_timers+0x92c/0x958
 Kernel panic - not syncing: Oops: Fatal exception in interrupt
 ```
 
-记住这条规矩：**带引用计数的对象，内存什么时候释放要由引用计数决定**。`cdev_alloc()` 分配的 cdev 在堆上，最后一次放手时内核自己 `kfree`。如果想把 `cdev` 嵌进自己的设备结构，要让它跟着一个 `struct device` 的引用计数走（`cdev_device_add()`，设备模型在第 10 章）。
+记住这条规矩：**带引用计数的对象，内存什么时候释放要由引用计数决定**。`cdev_alloc()` 分配的 cdev 在堆上，最后一次放手时内核自己 `kfree`。如果想把 `cdev` 嵌进自己的设备结构，要让它跟着一个 `struct device` 的引用计数走（`cdev_device_add()`，设备模型在[第 10 章](../ch10_device_model/README.md)）。
 
 ### 8.2 简单的路：misc 设备
 
