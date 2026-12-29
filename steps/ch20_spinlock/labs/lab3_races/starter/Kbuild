@@ -1,0 +1,2 @@
+obj-m += mininic.o
+mininic-y := tx.o stats.o events.o capture.o harness.o

@@ -253,8 +253,13 @@ def check_lab(folder):
                     for todo in re.findall(r"TODO\((\d+)\)", line):
                         if todo not in steps:
                             bad(source, f"TODO({todo}) but the README has no step {todo}", n)
-    if os.path.exists(os.path.join(folder, "config")) and "env/build-kernel.sh debug" not in text:
-        bad(path, "the lab needs the debug kernel: say env/build-kernel.sh debug")
+    config = os.path.join(folder, "config")
+    if os.path.exists(config):
+        kernel = read(config).strip()
+        if not os.path.exists(os.path.join(ROOT, "env", "configs", f"{kernel}.config")):
+            bad(config, f"no env/configs/{kernel}.config")
+        if f"env/build-kernel.sh {kernel}" not in text:
+            bad(path, f"the lab needs the {kernel} kernel: say env/build-kernel.sh {kernel}")
     check_links(path, text)
 
 

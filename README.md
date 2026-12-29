@@ -35,7 +35,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 
 第一次运行 lab 时，起始代码会复制到该 lab 的 `my/` 目录，你在里面改。然后从[第 01 章](steps/ch01_lab_setup/README.md)读起。
 
-**磁盘**：内核源码、编译结果等默认放在 `~/lkd-work`（可用环境变量 `LKD_WORK` 改）。实测源码约 2.0 GB，基本内核的编译目录约 1.6 GB；部分 lab 还需要调试内核（`env/build-kernel.sh debug`），再加约 2.0 GB。建议留出 10 GB 以上（这个余量是估计值）。
+**磁盘**：内核源码、编译结果等默认放在 `~/lkd-work`（可用环境变量 `LKD_WORK` 改）。实测源码约 2.0 GB，基本内核的编译目录约 1.6 GB；部分 lab 还需要调试内核（`env/build-kernel.sh debug`），再加约 2.0 GB。Lab 20/3 另有一步可选用查 data race 的内核（`env/build-kernel.sh kcsan`，约 1.7 GB）。建议留出 10 GB 以上（这个余量是估计值）。
 
 **时间**：4 核上从头编译基本内核约 6 分钟（实测，不含下载）。安装工具和下载源码的时间取决于网速，未计时。
 

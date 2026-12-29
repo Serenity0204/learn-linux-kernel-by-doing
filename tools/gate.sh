@@ -129,7 +129,7 @@ jobs_of_labs() {
     # drivers once more under KASAN and lockdep; expect-splats marks labs that provoke reports on purpose
     if [ -f "$d/solution/Kbuild" ] && [ ! -f "$d/host-test.sh" ]; then
       kind=clean; [ -f "$d/expect-splats" ] && kind=pass
-      echo "'$id debug kernel' $kind gd env CONFIG=debug LOGLEVEL=5 TIMEOUT=900 env/lab test $id --solution"
+      echo "'$id debug kernel' $kind gd env CONFIG=debug KEEP_CONFIG=1 LOGLEVEL=5 TIMEOUT=900 env/lab test $id --solution"
     fi
   done
 }
@@ -139,7 +139,7 @@ jobs_of_project() {
   for ((n = 1; n <= last; n++)); do
     echo "'$unit step $n starter' fail gs env/project test $unit $n --starter"
     echo "'$unit step $n solution' pass g1 env/project test $unit $n --solution"
-    echo "'$unit step $n debug kernel' $kind gd env CONFIG=debug LOGLEVEL=5 TIMEOUT=900 env/project test $unit $n --solution"
+    echo "'$unit step $n debug kernel' $kind gd env CONFIG=debug KEEP_CONFIG=1 LOGLEVEL=5 TIMEOUT=900 env/project test $unit $n --solution"
   done
   for i in 2 3; do echo "'$unit step $last solution run $i' pass g$i env/project test $unit $last --solution"; done
 }

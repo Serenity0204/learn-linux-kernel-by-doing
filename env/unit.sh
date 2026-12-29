@@ -1,9 +1,10 @@
 # Shared by env/lab and env/project: copy one piece of code out of the repository, build it, run it in the VM.
 # Source after common.sh.
 
-# A folder with a file named config needs another kernel, for example: debug
+# A folder with a file named config needs another kernel, for example: debug or kcsan.
+# KEEP_CONFIG=1 keeps the CONFIG of the caller: the gate uses it to run every driver under debug too.
 use_config() {  # use_config <dir>
-  [ -f "$1/config" ] || return 0
+  [ -f "$1/config" ] && [ -z "${KEEP_CONFIG:-}" ] || return 0
   export CONFIG; CONFIG=$(cat "$1/config"); source "$ROOT/env/common.sh"
   [ -f "$KBUILD/arch/arm64/boot/Image" ] || { echo "this needs the $CONFIG kernel: env/build-kernel.sh $CONFIG" >&2; exit 2; }
 }

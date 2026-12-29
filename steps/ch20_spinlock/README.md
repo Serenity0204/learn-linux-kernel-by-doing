@@ -2,7 +2,7 @@
 
 > **这一章你会得到**：知道 `i++` 为什么会丢更新；会用 `atomic_t` 和自旋锁；看懂内核自旋锁三十年的四次改进；能读 lockdep 报告。  
 > **内核源码**：`include/linux/spinlock.h`、`include/asm-generic/{ticket_spinlock.h,qspinlock.h,qspinlock_types.h}`、`kernel/locking/{qspinlock.c,mcs_spinlock.h,osq_lock.c}`、`arch/arm64/include/asm/{atomic_ll_sc.h,atomic_lse.h}`  
-> **Labs**：[Lab 20/1　自己写三代自旋锁](labs/lab1_mylock/README.md)、[Lab 20/2　让 lockdep 说出死锁](labs/lab2_lockdep/README.md)
+> **Labs**：[Lab 20/1　自己写三代自旋锁](labs/lab1_mylock/README.md)、[Lab 20/2　让 lockdep 说出死锁](labs/lab2_lockdep/README.md)、[Lab 20/3　找出并修好四个 race](labs/lab3_races/README.md)
 
 ---
 
@@ -359,6 +359,8 @@ the existing dependency chain (in reverse order) is:
 
 读法固定：先看类型，再找两个锁名和两个「函数+偏移」，最后决定哪条路径改顺序。lockdep 报过第一次就自己关掉，修好后要**重启**再查下一个。它很慢，只在调试内核上开。
 
+lockdep 只检查锁的用法，没加锁的共享数据它看不见。另一个工具 **KCSAN**（Kernel Concurrency Sanitizer，`CONFIG_KCSAN`）抽样观察内存访问，抓两个上下文同时碰同一地址、至少一个在写的情况（data race）。它也有盲区：每次访问都是原子的、只是几步拼错了顺序，它不报。所以最后还得靠读代码：列出每份数据被谁、在什么上下文访问。[Lab 20/3](labs/lab3_races/README.md) 练的就是这个方法。
+
 ---
 
 ## 7. 版本差异
@@ -425,6 +427,7 @@ count: spinlock expected 4000000  got 4000000  lost 0  1565 ms
 |---|---|
 | [20/1](labs/lab1_mylock/README.md) | 自己写 test-and-set、ticket、MCS 和 trylock |
 | [20/2](labs/lab2_lockdep/README.md) | 用 lockdep 找出并修好四种加锁错误 |
+| [20/3](labs/lab3_races/README.md) | 没有提示地找出四种竞争，修好并证明 |
 
 <!-- labs -->
 

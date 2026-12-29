@@ -1,5 +1,5 @@
 #!/bin/bash
-# Usage: env/build-kernel.sh [base|debug]    Downloads (once) and builds the kernel.
+# Usage: env/build-kernel.sh [base|debug|kcsan]    Downloads (once) and builds the kernel.
 set -euo pipefail
 [ $# -gt 0 ] && export CONFIG=$1
 source "$(dirname "$0")/common.sh"
