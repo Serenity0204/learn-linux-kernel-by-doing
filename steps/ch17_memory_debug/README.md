@@ -417,4 +417,4 @@ KASAN 在每次访问时检查，能抓读和写，覆盖 slab、页、栈、全
 - lockdep 按锁类记状态和依赖，没撞上也能报；报一次就停。
 - hung task 和 lockup 检测器是事后手段，KCSAN 查数据竞争。
 
-上一章：[第 16 章](../ch16_reclaim_oom/README.md)　｜　下一章：第 18 章
+上一章：[第 16 章](../ch16_reclaim_oom/README.md)　｜　下一章：[第 18 章](../ch18_process/README.md)

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m5B6B82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B82"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两种创建方式，指针指向哪里</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">task_struct 里放的是指针：复制指针就是共享，复制指针指着的对象才是另一份</text>
+<text x="300" y="108" font-size="17" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">pthread_create()：共享</text>
+<rect x="40" y="126" width="210" height="250" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="145" y="154" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">原来的线程</text>
+<rect x="56" y="170" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="145" y="191" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mm</text>
+<rect x="56" y="209" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="145" y="230" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">files</text>
+<rect x="56" y="248" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="145" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fs</text>
+<rect x="56" y="287" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="145" y="308" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sighand</text>
+<rect x="56" y="326" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="145" y="347" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">signal</text>
+<rect x="350" y="126" width="210" height="250" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="455" y="154" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">新线程</text>
+<rect x="366" y="170" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="455" y="191" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mm</text>
+<rect x="366" y="209" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="455" y="230" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">files</text>
+<rect x="366" y="248" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="455" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fs</text>
+<rect x="366" y="287" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="455" y="308" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sighand</text>
+<rect x="366" y="326" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+<text x="455" y="347" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">signal</text>
+<rect x="160" y="410" width="280" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="300" y="429" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">地址空间（1 份，计数 2）</text>
+<text x="52" y="429" font-size="12" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CLONE_VM</text>
+<rect x="160" y="442" width="280" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="300" y="461" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">文件描述符表（1 份，计数 2）</text>
+<text x="52" y="461" font-size="12" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CLONE_FILES</text>
+<rect x="160" y="474" width="280" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="300" y="493" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">根目录、当前目录（1 份，计数 2）</text>
+<text x="52" y="493" font-size="12" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CLONE_FS</text>
+<rect x="160" y="506" width="280" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="300" y="525" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">信号处理函数（1 份，计数 2）</text>
+<text x="52" y="525" font-size="12" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CLONE_SIGHAND</text>
+<rect x="160" y="538" width="280" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="300" y="557" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">进程级信号、退出状态（1 份，计数 2）</text>
+<text x="52" y="557" font-size="12" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CLONE_THREAD</text>
+<polyline points="145,376 190,408" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="455,376 410,408" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="600,100 600,570" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="900" y="108" font-size="17" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">fork()：各有一份</text>
+<rect x="640" y="126" width="210" height="250" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="745" y="154" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">父进程</text>
+<rect x="656" y="170" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="191" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mm</text>
+<rect x="656" y="209" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="230" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">files</text>
+<rect x="656" y="248" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fs</text>
+<rect x="656" y="287" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="308" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sighand</text>
+<rect x="656" y="326" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="347" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">signal</text>
+<rect x="950" y="126" width="210" height="250" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1055" y="154" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">子进程</text>
+<rect x="966" y="170" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="191" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mm</text>
+<rect x="966" y="209" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="230" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">files</text>
+<rect x="966" y="248" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="269" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">fs</text>
+<rect x="966" y="287" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="308" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sighand</text>
+<rect x="966" y="326" width="178" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="347" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">signal</text>
+<rect x="640" y="410" width="210" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="429" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">父的地址空间</text>
+<rect x="640" y="442" width="210" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="461" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">父的文件描述符表</text>
+<rect x="640" y="474" width="210" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="493" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">父的根目录、当前目录</text>
+<rect x="640" y="506" width="210" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="525" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">父的信号处理函数</text>
+<rect x="640" y="538" width="210" height="28" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="745" y="557" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">父的进程级信号、退出状态</text>
+<polyline points="745,376 745,408" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="950" y="410" width="210" height="28" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="429" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">子的地址空间</text>
+<rect x="950" y="442" width="210" height="28" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="461" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">子的文件描述符表</text>
+<rect x="950" y="474" width="210" height="28" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="493" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">子的根目录、当前目录</text>
+<rect x="950" y="506" width="210" height="28" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="525" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">子的信号处理函数</text>
+<rect x="950" y="538" width="210" height="28" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.2"/>
+<text x="1055" y="557" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">子的进程级信号、退出状态</text>
+<polyline points="1055,376 1055,408" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="900" y="430" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">复制</text>
+<polyline points="866,440 934,440" fill="none" stroke="#5B6B82" stroke-width="2.2" marker-end="url(#m5B6B82)"/>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">线程库传的就是左边这组 CLONE_* 标志；fork() 一个也不传</text>
+</svg>

@@ -1,0 +1,1 @@
+VOLATILE  demo/ is a user program: a flag set in a signal handler is a volatile sig_atomic_t

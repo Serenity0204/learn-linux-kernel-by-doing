@@ -1,0 +1,1 @@
+obj-m := ps_drv.o

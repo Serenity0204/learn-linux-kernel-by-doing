@@ -101,6 +101,6 @@ projects/<name>/
 
 ## 全书目录（引用其他章节时以此为准）
 
-00 全书地图｜01 搭实验室｜02 C 技巧、链表、哈希表、红黑树、git 与补丁｜03 ARM64 汇编｜04 异常、MMU、页表、TLB、线性映射｜05 Cache、伪共享、内存屏障｜06 内核模块与 Kbuild｜07 字符设备、proc/sysfs/debugfs｜08 等待：阻塞、poll、异步通知｜09 系统调用｜10 设备模型、设备树、platform 驱动｜11 MMIO、DMA、PCI 驱动｜12 物理内存与伙伴系统｜13 slab、kmalloc、vmalloc｜14 地址空间：VMA、mmap｜15 缺页与写时复制｜16 folio、LRU、回收、OOM｜17 内存诊断：KASAN、kmemleak、slub_debug、lockdep｜18 fork、exec、exit、信号｜19 调度器、实时｜20 原子操作与自旋锁｜21 mutex、rwsem、RCU｜22 中断｜23 softirq、tasklet、workqueue、定时器｜24 printk、oops、ftrace｜25 perf 与 eBPF｜26 kdump 与 crash｜27 VFS、文件系统、块层｜28 网络｜29 容器与虚拟化
+00 全书地图｜01 搭实验室｜02 C 技巧、链表、哈希表、红黑树、git 与补丁｜03 ARM64 汇编｜04 异常、MMU、页表、TLB、线性映射｜05 Cache、伪共享、内存屏障｜06 内核模块与 Kbuild｜07 字符设备、proc/sysfs/debugfs｜08 等待：阻塞、poll、异步通知｜09 系统调用｜10 设备模型、设备树、platform 驱动｜11 MMIO、DMA、PCI 驱动｜12 物理内存与伙伴系统｜13 slab、kmalloc、vmalloc｜14 地址空间：VMA、mmap｜15 缺页与写时复制｜16 folio、LRU、回收、OOM｜17 内存诊断：KASAN、kmemleak、slub_debug、lockdep｜18 进程：fork、exec、信号、exit、上下文切换｜19 调度器、实时｜20 原子操作与自旋锁｜21 mutex、rwsem、RCU｜22 中断｜23 softirq、tasklet、workqueue、定时器｜24 printk、oops、ftrace｜25 perf 与 eBPF｜26 kdump 与 crash｜27 VFS、文件系统、块层｜28 网络｜29 容器与虚拟化
 
 还没写的章节只写「第 NN 章」，不加链接。
