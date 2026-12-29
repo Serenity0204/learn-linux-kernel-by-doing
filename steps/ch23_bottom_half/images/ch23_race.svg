@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="688" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">卸载时的竞争：work 又把定时器装上了</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">timer 回调排一个 work，work 干完又 mod_timer：两边互相启动</text>
+<rect x="32" y="96" width="552" height="486" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="308" y="126" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">错：timer_delete_sync 再 cancel_work_sync</text>
+<text x="62" y="150" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">CPU 0：rmmod</text>
+<text x="324" y="150" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">CPU 1：kworker</text>
+<polyline points="308,138 308,566" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="318" y="166" width="246" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="441" y="192.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">work 正在睡 msleep</text>
+<rect x="52" y="218" width="246" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="175" y="244.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">timer_delete_sync(&amp;t)</text>
+<rect x="52" y="270" width="246" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="175" y="296.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cancel_work_sync(&amp;w)</text>
+<rect x="318" y="322" width="246" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="441" y="348.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">mod_timer(&amp;t, ...)</text>
+<rect x="318" y="374" width="246" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="441" y="400.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">work 返回</text>
+<rect x="52" y="426" width="246" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="175" y="452.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">模块内存被释放</text>
+<rect x="318" y="478" width="246" height="44" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="441" y="504.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">定时器到点，跳进空地</text>
+<text x="308" y="556" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">→ Unable to handle kernel paging request</text>
+<rect x="616" y="96" width="552" height="486" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="892" y="126" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">对：timer_shutdown_sync 先</text>
+<text x="646" y="150" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">CPU 0：rmmod</text>
+<text x="908" y="150" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">CPU 1：kworker</text>
+<polyline points="892,138 892,566" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="902" y="166" width="246" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1025" y="192.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">work 正在睡 msleep</text>
+<rect x="636" y="218" width="246" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="759" y="244.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">timer_shutdown_sync(&amp;t)</text>
+<rect x="636" y="270" width="246" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="759" y="296.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cancel_work_sync(&amp;w)</text>
+<rect x="902" y="322" width="246" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1025" y="348.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">mod_timer 被悄悄忽略</text>
+<rect x="902" y="374" width="246" height="44" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1025" y="400.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">work 返回</text>
+<rect x="636" y="426" width="246" height="44" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="759" y="452.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">cancel 返回</text>
+<rect x="636" y="478" width="246" height="44" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="759" y="504.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">安全释放</text>
+<text x="892" y="556" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">定时器永远装不回去了</text>
+<rect x="32" y="620" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="648" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">先关掉能重新启动别人的那一端（shutdown 之后 mod_timer 无效），再等另一端结束</text>
+</svg>

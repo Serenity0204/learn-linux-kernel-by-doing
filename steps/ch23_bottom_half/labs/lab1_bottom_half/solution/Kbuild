@@ -1,0 +1,2 @@
+obj-m += bhlab.o
+bhlab-y := bh.o fakedev.o

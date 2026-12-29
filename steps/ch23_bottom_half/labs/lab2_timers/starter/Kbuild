@@ -1,0 +1,2 @@
+obj-m += tmlab.o
+tmlab-y := tm.o core.o

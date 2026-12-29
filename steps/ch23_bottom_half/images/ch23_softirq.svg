@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">软中断什么时候跑：硬中断返回时顺手做，做不完交给 ksoftirqd</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">一个 CPU 上的时间线，从左往右；长度只是示意</text>
+<text x="32" y="120" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">平常：做得完</text>
+<rect x="32" y="136" width="150" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="107" y="167.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">任务 A</text>
+<rect x="186" y="136" width="120" height="52" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="246" y="157.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬中断</text>
+<text x="246" y="178.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">关中断</text>
+<rect x="310" y="136" width="300" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="460" y="157.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">软中断</text>
+<text x="460" y="178.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">开中断，一轮轮做</text>
+<rect x="614" y="136" width="160" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="694" y="167.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">任务 A</text>
+<polyline points="246,236 246,194" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="246" y="254" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">raise：置一位</text>
+<polyline points="330,236 330,194" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<text x="400" y="254" font-size="13" fill="#B7860B" text-anchor="middle" xml:space="preserve">irq_exit 看到有位</text>
+<text x="800" y="160" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">做完了，接着跑被打断的任务</text>
+<text x="800" y="182" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">任务 A 不知道自己被借用过</text>
+<text x="32" y="306" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">忙时：一直有新活进来</text>
+<rect x="32" y="322" width="100" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="82" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">任务 A</text>
+<rect x="136" y="322" width="70" height="52" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="171" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬中断</text>
+<rect x="210" y="322" width="92" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="256" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 1 轮</text>
+<rect x="306" y="322" width="92" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="352" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 2 轮</text>
+<rect x="402" y="322" width="92" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="448" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 3 轮</text>
+<rect x="498" y="322" width="92" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="544" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">…</text>
+<rect x="594" y="322" width="110" height="52" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="649" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">最多 10 轮</text>
+<rect x="708" y="322" width="120" height="52" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="768" y="353.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">任务 A</text>
+<rect x="832" y="322" width="200" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="932" y="343.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">ksoftirqd</text>
+<text x="932" y="364.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">普通线程，和别人一起排队</text>
+<polyline points="210,392 210,404 700,404 700,392" fill="none" stroke="#DC2F45" stroke-width="2"/>
+<text x="455" y="424" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">停下的条件：超过 2 ms、超过 10 轮、或该换任务了</text>
+<polyline points="760,430 850,382" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="690" y="450" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">还有没做的 → 唤醒 ksoftirqd</text>
+<rect x="32" y="472" width="1136" height="54" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="52" y="505" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">另外两个入口：进程代码执行 local_bh_enable() 时顺手处理；在中断外 raise 时直接唤醒 ksoftirqd</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">软中断借用被打断者的时间：快，但会抢走别人的 CPU；设上限并交给线程，是为了不饿死用户进程</text>
+</svg>
