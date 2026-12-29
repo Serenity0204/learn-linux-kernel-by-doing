@@ -1,0 +1,2 @@
+VSPRINTF_SPECIFIER_PX  the lab compares real addresses
+LONG_LINE_STRING  failure messages stay on one line so that they can be grepped

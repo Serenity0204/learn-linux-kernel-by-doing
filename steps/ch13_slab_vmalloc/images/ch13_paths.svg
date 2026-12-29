@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">kmem_cache_alloc()：一层层往下走，越往下越贵</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">CONFIG_SLUB_CPU_PARTIAL 打开时的顺序；绝大多数分配停在第一级台阶</text>
+<rect x="40" y="100" width="430" height="80" rx="10" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="56" y="126" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">1  本 CPU 的 freelist</text>
+<text x="56" y="149" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">取链表头，改指针</text>
+<text x="56" y="170" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">一次本地 cmpxchg，不加锁，不关中断</text>
+<polyline points="70,180 70,232 268,232" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="80" y="222" font-size="13" fill="#64748B" text-anchor="start" xml:space="preserve">这级空了</text>
+<rect x="270" y="192" width="430" height="80" rx="10" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="286" y="218" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">2  本 CPU 的 slab、partial</text>
+<text x="286" y="241" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">换一条链表接着拿</text>
+<text x="286" y="262" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">只加本 CPU 的 local_lock</text>
+<polyline points="300,272 300,324 498,324" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="310" y="314" font-size="13" fill="#64748B" text-anchor="start" xml:space="preserve">这级空了</text>
+<rect x="500" y="284" width="430" height="80" rx="10" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="516" y="310" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">3  本 node 的 partial</text>
+<text x="516" y="333" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">从公用链表领一个 slab</text>
+<text x="516" y="354" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">要抢 list_lock（所有 CPU 共用）</text>
+<polyline points="530,364 530,416 728,416" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="540" y="406" font-size="13" fill="#64748B" text-anchor="start" xml:space="preserve">这级空了</text>
+<rect x="730" y="376" width="430" height="80" rx="10" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="746" y="402" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">4  向伙伴系统要新页</text>
+<text x="746" y="425" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">alloc_pages + 切对象 + ctor</text>
+<text x="746" y="446" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">可能回收、规整、睡眠（看 GFP）</text>
+<circle cx="610" cy="118" r="10.4" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M594 154.8 q0 -22.4 16 -22.4 q16 0 16 22.4 z" fill="#0284C7"/>
+<text x="638" y="126" font-size="14" fill="#0284C7" text-anchor="start" xml:space="preserve">调用者从这里进来</text>
+<polyline points="590,126 474,126" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">快路径只碰本 CPU 的数据；锁和伙伴系统只在“手边没货”时才出场</text>
+</svg>

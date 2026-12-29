@@ -57,7 +57,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 10 | 设备模型、设备树、platform 驱动 | [完成](steps/ch10_device_model/README.md) |
 | 11 | MMIO、DMA、PCI 驱动 | [完成](steps/ch11_pci_dma/README.md) |
 | 12 | 物理内存与伙伴系统 | [完成](steps/ch12_buddy/README.md) |
-| 13 | slab、kmalloc、vmalloc | 写作中 |
+| 13 | slab、kmalloc、vmalloc | [完成](steps/ch13_slab_vmalloc/README.md) |
 | 14 | 地址空间：VMA、mmap | 写作中 |
 | 15 | 缺页与写时复制 | 写作中 |
 | 16 | folio、LRU、回收、OOM | 写作中 |

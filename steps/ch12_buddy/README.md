@@ -12,7 +12,7 @@
 
 管这本账的代码要快（缺页、收包每秒成千上万次），要能给出连续的内存（有些 DMA 硬件需要），借还几百万次后还得拿得出大块，还要能在中断里用。
 
-Linux 的答案是**伙伴系统（buddy system）**。它只发整页，而且只发 1、2、4、……页。更小的对象由 slab（第 13 章）从它这里批发整页再切开。
+Linux 的答案是**伙伴系统（buddy system）**。它只发整页，而且只发 1、2、4、……页。更小的对象由 slab（[第 13 章](../ch13_slab_vmalloc/README.md)）从它这里批发整页再切开。
 
 ### 1.1 页帧、PFN 和 struct page
 
@@ -267,9 +267,9 @@ Node 0, zone      DMA            4          123            1            0
 
 | 你要什么 | 用什么 |
 |---|---|
-| 小于几页的对象 | `kmalloc`（第 13 章） |
+| 小于几页的对象 | `kmalloc`（[第 13 章](../ch13_slab_vmalloc/README.md)） |
 | 正好几个整页、要自己管 `struct page` | `alloc_pages` |
-| 很大、只要虚拟地址连续 | `vmalloc` 或 `kvmalloc`（第 13 章） |
+| 很大、只要虚拟地址连续 | `vmalloc` 或 `kvmalloc`（[第 13 章](../ch13_slab_vmalloc/README.md)） |
 | 给设备做 DMA | `dma_alloc_coherent`（第 11 章），别自己拿 `alloc_pages` 凑 |
 
 ---
@@ -438,4 +438,4 @@ Node 0, zone      DMA
 
 ---
 
-上一章：第 11 章　｜　下一章：第 13 章
+上一章：第 11 章　｜　下一章：[第 13 章](../ch13_slab_vmalloc/README.md)

@@ -1,0 +1,3 @@
+obj-m += compare.o
+obj-m += minislab.o
+minislab-y := slab.o harness.o

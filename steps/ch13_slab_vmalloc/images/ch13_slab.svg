@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">空闲链表就藏在空闲对象里：一个 slab 的内部</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">一页 4096 字节切成 192 字节的对象，放得下 21 个（图中画 8 个）；对象 1、4、6 空闲</text>
+<rect x="32" y="92" width="330" height="196" rx="12" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="197" y="122" font-size="16" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">struct slab（就是这页的 struct page）</text>
+<text x="52" y="148" font-size="15" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">slab_cache</text>
+<text x="172" y="148" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">→ kmalloc-192</text>
+<text x="52" y="178" font-size="15" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">freelist</text>
+<text x="172" y="178" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">→ 对象 4</text>
+<text x="52" y="208" font-size="15" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">inuse</text>
+<text x="172" y="208" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">18</text>
+<text x="52" y="238" font-size="15" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">objects</text>
+<text x="172" y="238" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">21</text>
+<text x="52" y="268" font-size="15" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">slab_list</text>
+<text x="172" y="268" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">挂在 partial 链表上</text>
+<rect x="52" y="330" width="134" height="76" rx="5" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="119" y="322" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">对象 0</text>
+<text x="119" y="374" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">使用中</text>
+<rect x="190" y="330" width="134" height="76" rx="5" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="257" y="322" font-size="14" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">对象 1</text>
+<rect x="198" y="340" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="257" y="360" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">next NULL</text>
+<text x="257" y="392" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">空闲</text>
+<rect x="328" y="330" width="134" height="76" rx="5" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="395" y="322" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">对象 2</text>
+<text x="395" y="374" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">使用中</text>
+<rect x="466" y="330" width="134" height="76" rx="5" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="533" y="322" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">对象 3</text>
+<text x="533" y="374" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">使用中</text>
+<rect x="604" y="330" width="134" height="76" rx="5" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="671" y="322" font-size="14" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">对象 4</text>
+<rect x="612" y="340" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="671" y="360" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">next → 6</text>
+<text x="671" y="392" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">空闲</text>
+<rect x="742" y="330" width="134" height="76" rx="5" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="809" y="322" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">对象 5</text>
+<text x="809" y="374" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">使用中</text>
+<rect x="880" y="330" width="134" height="76" rx="5" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="947" y="322" font-size="14" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">对象 6</text>
+<rect x="888" y="340" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="947" y="360" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">next → 1</text>
+<text x="947" y="392" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">空闲</text>
+<rect x="1018" y="330" width="134" height="76" rx="5" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1085" y="322" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">对象 7</text>
+<text x="1085" y="374" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">使用中</text>
+<polyline points="671,406 671,428 947,428 947,407" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="947,406 947,450 257,450 257,407" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="362,208 644,208 644,304" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="600" y="96" width="290" height="70" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="745" y="126" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">分配：拿 freelist 指的那个，</text>
+<text x="745" y="150" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">再把 freelist 改成它的 next</text>
+<rect x="906" y="96" width="262" height="70" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1037" y="126" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">越界写进邻居的 next，</text>
+<text x="1037" y="150" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">链表就坏了</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">记账几乎不花额外内存：对象空闲时内容本来就没用，正好放“下一个空闲对象是谁”</text>
+</svg>

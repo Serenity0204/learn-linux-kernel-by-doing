@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">vmalloc：虚拟地址连续，物理页东一个西一个</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">页框号取自后面演示模块的一次真实运行：三页分别是 0x42210、0x42213、0x42212</text>
+<text x="48" y="140" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">vmalloc 区的</text>
+<text x="48" y="162" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">虚拟地址</text>
+<rect x="250" y="118" width="144" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="322" y="151.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 0 页</text>
+<rect x="400" y="118" width="144" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="472" y="151.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 1 页</text>
+<rect x="550" y="118" width="144" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="622" y="151.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">第 2 页</text>
+<rect x="700" y="118" width="144" height="56" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="772" y="143" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">保护页</text>
+<text x="772" y="163" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">不映射</text>
+<text x="860" y="143" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">越界一写就</text>
+<text x="860" y="165" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">当场 oops</text>
+<rect x="250" y="232" width="560" height="44" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="530" y="260" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">init_mm 的页表：一页一个表项（分配时现填）</text>
+<text x="48" y="372" font-size="15" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">物理内存</text>
+<rect x="180" y="348" width="114" height="44" rx="4" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="300" y="348" width="114" height="44" rx="4" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="420" y="348" width="114" height="44" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="477" y="376" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x42210</text>
+<rect x="540" y="348" width="114" height="44" rx="4" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="660" y="348" width="114" height="44" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="717" y="376" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x42212</text>
+<rect x="780" y="348" width="114" height="44" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<text x="837" y="376" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x42213</text>
+<rect x="900" y="348" width="114" height="44" rx="4" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="1020" y="348" width="114" height="44" rx="4" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.4"/>
+<polyline points="322,174 322,231" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="322,276 322,312 477,312 477,347" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="472,174 472,231" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="472,276 472,326 837,326 837,347" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="622,174 622,231" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="622,276 622,300 717,300 717,347" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="48" y="424" width="530" height="108" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="313" y="454" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">对比：kmalloc、alloc_pages</text>
+<text x="313" y="484" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">用现成的线性映射：虚拟 = 物理 + 固定偏移，</text>
+<text x="313" y="510" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">物理必然连续；不建页表，可以给 DMA 映射</text>
+<rect x="620" y="424" width="548" height="108" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="894" y="454" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">vmalloc 多花的钱</text>
+<text x="894" y="484" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">分配时改页表，释放时拆页表、刷 TLB；</text>
+<text x="894" y="510" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">访问多占 TLB 项；要能睡眠</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">只要虚拟地址连续就够用时，vmalloc 不怕碎片；需要物理连续或要在中断里分配时，它帮不上</text>
+</svg>
