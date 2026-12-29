@@ -1,0 +1,2 @@
+obj-m := mutextest.o
+mutextest-y := harness.o mymutex.o table.o

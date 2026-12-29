@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="538" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">静止状态沿树往上报：64 个 CPU 只要 4 个叶子加 1 个根</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每个节点的 qsmask 里，一位代表一个还没报到的孩子（kernel/rcu/tree.h，每个叶子默认管 16 个 CPU）</text>
+<rect x="480" y="96" width="240" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="122.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">根 rcu_node</text>
+<text x="600" y="143.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">qsmask = 0b0110</text>
+<rect x="60" y="226" width="225" height="62" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="172.5" y="252.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">叶子 CPU 0–15</text>
+<text x="172.5" y="273.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已全部报到</text>
+<polyline points="172,226 510,160" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="64" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="91.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="119" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="146.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="174" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="201.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="229" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="256.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="172" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">各 CPU 的 rcu_data（画 8 个示意）</text>
+<polyline points="172,326 172,292" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="345" y="226" width="225" height="62" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="457.5" y="252.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">叶子 CPU 16–31</text>
+<text x="457.5" y="273.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">还差 CPU 17</text>
+<polyline points="457,226 570,160" fill="none" stroke="#EA8A0B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="349" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="376.5" y="328" width="24" height="30" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="404" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="431.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="459" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="486.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="514" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="541.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="457" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">各 CPU 的 rcu_data（画 8 个示意）</text>
+<polyline points="457,326 457,292" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="630" y="226" width="225" height="62" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="742.5" y="252.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">叶子 CPU 32–47</text>
+<text x="742.5" y="273.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">还差 2 个</text>
+<polyline points="742,226 630,160" fill="none" stroke="#EA8A0B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mEA8A0B)"/>
+<rect x="634" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="661.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="689" y="328" width="24" height="30" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="716.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="744" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="771.5" y="328" width="24" height="30" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.4"/>
+<rect x="799" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="826.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="742" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">各 CPU 的 rcu_data（画 8 个示意）</text>
+<polyline points="742,326 742,292" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="915" y="226" width="225" height="62" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1027.5" y="252.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">叶子 CPU 48–63</text>
+<text x="1027.5" y="273.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">已全部报到</text>
+<polyline points="1027,226 690,160" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="919" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="946.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="974" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1001.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1029" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1056.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1084" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1111.5" y="328" width="24" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="1027" y="380" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">各 CPU 的 rcu_data（画 8 个示意）</text>
+<polyline points="1027,326 1027,292" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="32" y="420" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">一个 CPU 经过静止状态 → 清掉叶子里自己的位。叶子清零 → 清根里那一位。根清零 → 这个宽限期结束。</text>
+<text x="32" y="446" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">好处：64 个 CPU 不用都去抢同一把锁，每个叶子最多 16 个在争。</text>
+<rect x="32" y="470" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="498" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">宽限期的开始和结束由内核线程 rcu_preempt 管；回调挂在每个 CPU 自己的链表上，到期后分批执行</text>
+</svg>

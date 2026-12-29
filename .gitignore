@@ -4,3 +4,4 @@ steps/*/labs/*/my/
 projects/*/my/
 .vm-run
 .vm-exit
+.checkpatch-camelcase.git.

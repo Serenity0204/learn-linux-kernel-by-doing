@@ -1,0 +1,6 @@
+# keeper.ko: the objects and the test machinery, stays loaded
+# routetab.ko: the table you write (steps 1 to 4)
+# hunt.ko: five small pieces of code with one mistake each (steps 5 to 9)
+obj-m := keeper.o routetab.o hunt.o
+routetab-y := routes.o routes_test.o
+hunt-y := hunt_test.o part1.o part2.o part3.o part4.o part5.o
