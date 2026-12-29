@@ -298,7 +298,7 @@ CommitLimit:      249480 kB
 
 （控制台上还会夹着几行内核的 `__vm_enough_memory: ... not enough memory` 日志，对应失败的那几次。）
 
-模式 0 下承诺了 2 GB。真有那么多进程去写，内存不够时由 OOM killer 杀进程（第 16 章）。模式 2 让 `malloc` 当场失败，代价是很多内存空着也不给。
+模式 0 下承诺了 2 GB。真有那么多进程去写，内存不够时由 OOM killer 杀进程（[第 16 章](../ch16_reclaim_oom/README.md)）。模式 2 让 `malloc` 当场失败，代价是很多内存空着也不给。
 
 ---
 

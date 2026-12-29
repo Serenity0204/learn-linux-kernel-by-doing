@@ -1,0 +1,21 @@
+# TODO(1): read oom.log and fill in the values after "=". No spaces around "=".
+# 1. name of the process whose allocation started the OOM killer
+invoker=
+# 2. name of the process that was killed
+victim=
+# 3. global or memcg?
+scope=
+# 4. free memory of the zone at that moment, and its min watermark (kB)
+free_kb=
+min_kb=
+# 5. resident memory of "database" in MiB (the task table counts pages of 4 KiB; round down)
+database_rss_mib=
+# 6. swap available on this machine, in kB
+swap_kb=
+# 7. totalpages / 1000, the value of one oom_score_adj unit, in pages.
+#    totalpages = managed memory of the zone (in pages) + swap pages; integer division
+adj_unit_pages=
+# 8. badness points of "worker": rss + swapents + page table pages + oom_score_adj * unit
+worker_points=
+# 9. badness points of "report"
+report_points=

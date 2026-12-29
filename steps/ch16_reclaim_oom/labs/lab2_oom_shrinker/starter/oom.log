@@ -1,0 +1,52 @@
+[    5.637057] report invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+[    5.637589] CPU: 0 UID: 0 PID: 71 Comm: report Not tainted 6.18.71 #7 PREEMPT 
+[    5.637723] Hardware name: linux,dummy-virt (DT)
+[    5.637885] Call trace:
+[    5.638060]  show_stack+0x1c/0x30 (C)
+[    5.638677]  dump_stack_lvl+0xb0/0xc0
+[    5.638704]  dump_stack+0x14/0x20
+[    5.638719]  dump_header+0x40/0x1b8
+[    5.638738]  oom_kill_process+0x144/0x308
+[    5.638754]  out_of_memory+0xd4/0x538
+[    5.638769]  __alloc_frozen_pages_noprof+0xbb0/0x1050
+[    5.638788]  alloc_pages_mpol+0x5c/0x148
+[    5.638803]  vma_alloc_folio_noprof+0x70/0xd8
+[    5.638818]  vma_alloc_zeroed_movable_folio+0x28/0x38
+[    5.638831]  do_anonymous_page+0x1a0/0x500
+[    5.638848]  __handle_mm_fault+0x304/0x368
+[    5.638864]  handle_mm_fault+0x194/0x260
+[    5.638880]  do_page_fault+0xf8/0x5c8
+[    5.638898]  do_translation_fault+0x44/0x58
+[    5.638910]  do_mem_abort+0x48/0xa0
+[    5.638922]  el0_da+0x38/0xb0
+[    5.638934]  el0t_64_sync_handler+0xc8/0xe0
+[    5.638947]  el0t_64_sync+0x158/0x160
+[    5.639103] Mem-Info:
+[    5.639962] active_anon:390 inactive_anon:56046 isolated_anon:0
+[    5.639962]  active_file:186 inactive_file:1 isolated_file:0
+[    5.639962]  unevictable:0 dirty:0 writeback:0
+[    5.639962]  slab_reclaimable:213 slab_unreclaimable:1406
+[    5.639962]  mapped:565 shmem:470 pagetables:181
+[    5.639962]  sec_pagetables:0 bounce:0
+[    5.639962]  kernel_misc_reclaimable:0
+[    5.639962]  free:1106 free_pcp:0 free_cma:0
+[    5.640151] Node 0 active_anon:1560kB inactive_anon:224184kB active_file:744kB inactive_file:4kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:2260kB dirty:0kB writeback:0kB shmem:1880kB kernel_stack:976kB pagetables:724kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[    5.640280] Node 0 DMA free:4424kB boost:4096kB min:6044kB low:6528kB high:7012kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1560kB inactive_anon:224184kB active_file:744kB inactive_file:4kB unevictable:0kB writepending:0kB zspages:0kB present:262144kB managed:241808kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[    5.640911] lowmem_reserve[]: 0 0 0 0
+[    5.641059] Node 0 DMA: 30*4kB (UM) 20*8kB (UM) 9*16kB (UM) 6*32kB (UM) 4*64kB (UM) 4*128kB (UM) 2*256kB (U) 1*512kB (M) 2*1024kB (UM) 0*2048kB 0*4096kB = 4456kB
+[    5.641583] 657 total pagecache pages
+[    5.641615] 0 pages in swap cache
+[    5.641630] Free swap  = 0kB
+[    5.641642] Total swap = 0kB
+[    5.641702] 65536 pages RAM
+[    5.641713] 0 pages HighMem/MovableOnly
+[    5.641723] 5084 pages reserved
+[    5.641791] Tasks state (memory values in pages):
+[    5.641803] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[    5.642059] [     66]     0    66      540      328       14        1       313    36864        0             0 sh
+[    5.642128] [     67]     0    67      540      376       14        1       361    36864        0             0 sh
+[    5.642163] [     69]     0    69    25813    25677    25612       65         0   241664        0          -600 database
+[    5.642234] [     70]     0    70     7893     7757     7692       65         0    98304        0           500 worker
+[    5.642268] [     71]     0    71   102613    22681    22622       59         0   221184        0             0 report
+[    5.642313] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/,task=worker,pid=70,uid=0
+[    5.644146] Out of memory: Killed process 70 (worker) total-vm:31572kB, anon-rss:30768kB, file-rss:260kB, shmem-rss:0kB, UID:0 pgtables:96kB oom_score_adj:500

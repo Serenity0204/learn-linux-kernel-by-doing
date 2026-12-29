@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一次分配高峰里，空闲页怎样起落</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">示意图：横轴是时间，纵轴是空闲页数量</text>
+<polyline points="130,480 1150,480" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<polyline points="130,480 130,100" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="1150" y="502" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">时间</text>
+<text x="118" y="112" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">空闲页</text>
+<polyline points="130,230 1130,230" fill="none" stroke="#0E9F6E" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="118" y="235" font-size="15" fill="#0E9F6E" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">high</text>
+<polyline points="130,310 1130,310" fill="none" stroke="#B7860B" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="118" y="315" font-size="15" fill="#B7860B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">low</text>
+<polyline points="130,390 1130,390" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="118" y="395" font-size="15" fill="#EA8A0B" text-anchor="end" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">min</text>
+<rect x="330" y="100" width="500" height="380" rx="0" fill="#F3EEFE"/>
+<text x="580" y="122" font-size="14" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">kswapd 醒着（后台回收）</text>
+<rect x="520" y="390" width="200" height="89" rx="0" fill="#FFE0E3"/>
+<text x="620" y="462" font-size="13" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">直接回收：分配者被拖住</text>
+<polyline points="330,230 830,230" fill="none" stroke="#0E9F6E" stroke-width="1.8" stroke-dasharray="8 5"/>
+<polyline points="330,310 830,310" fill="none" stroke="#B7860B" stroke-width="1.8" stroke-dasharray="8 5"/>
+<polyline points="330,390 830,390" fill="none" stroke="#EA8A0B" stroke-width="1.8" stroke-dasharray="8 5"/>
+<polyline points="130,150 210,190 330,310 430,355 520,390" fill="none" stroke="#0284C7" stroke-width="3"/>
+<polyline points="520,390 570,428 620,400 670,424 720,390" fill="none" stroke="#DC2F45" stroke-width="3"/>
+<polyline points="720,390 830,230" fill="none" stroke="#0E9F6E" stroke-width="3"/>
+<polyline points="830,230 930,215 1100,215" fill="none" stroke="#0284C7" stroke-width="3"/>
+<circle cx="330" cy="310" r="7" fill="#B7860B"/>
+<text x="318" y="340" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">① 跌破 low：唤醒</text>
+<circle cx="520" cy="390" r="7" fill="#DC2F45"/>
+<text x="508" y="418" font-size="14" fill="#1E293B" text-anchor="end" xml:space="preserve">② 分配比回收快，跌破 min</text>
+<circle cx="830" cy="230" r="7" fill="#0E9F6E"/>
+<text x="848" y="196" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">③ 回到 high：kswapd 睡下</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">pgsteal_kswapd 多：后台在干活，正常。pgsteal_direct、allocstall 一直涨：进程在替内核收内存，会变慢</text>
+</svg>

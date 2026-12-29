@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="688" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一份 OOM 报告的五段</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">Lab 16/2 里那份真实日志的节选；从上到下读</text>
+<rect x="32" y="94" width="790" height="72" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="46" y="116" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">report invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|…),</text>
+<text x="46" y="135" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  order=0, oom_score_adj=0</text>
+<text x="46" y="154" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Call trace:  … do_anonymous_page …</text>
+<rect x="850" y="94" width="318" height="72" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+<text x="866" y="117" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">① 谁的分配触发的</text>
+<text x="866" y="139" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">只说明它倒霉撞上了</text>
+<polyline points="848,130 826,130" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="32" y="178" width="790" height="92" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="46" y="200" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Mem-Info:</text>
+<text x="46" y="219" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Node 0 DMA free:4424kB boost:4096kB min:6044kB low:6528kB ...</text>
+<text x="46" y="238" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Free swap  = 0kB</text>
+<text x="46" y="257" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Total swap = 0kB</text>
+<rect x="850" y="178" width="318" height="92" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="866" y="201" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">② 当时内存的样子</text>
+<text x="866" y="223" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">free 低于 min；没有 swap，</text>
+<text x="866" y="242" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">匿名页一页也收不走</text>
+<polyline points="848,224 826,224" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="32" y="282" width="790" height="112" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="46" y="304" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[  pid  ] ...  rss ... pgtables_bytes swapents oom_score_adj name</text>
+<text x="46" y="323" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[     69] ...  25677 ...    241664          0          -600 database</text>
+<text x="46" y="342" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[     70] ...   7757 ...     98304          0           500 worker</text>
+<text x="46" y="361" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">[     71] ...  22681 ...    221184          0             0 report</text>
+<rect x="850" y="282" width="318" height="112" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="866" y="305" font-size="15" fill="#64748B" text-anchor="start" font-weight="700" xml:space="preserve">③ 候选名单（单位：页）</text>
+<text x="866" y="327" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">rss 最大的是 database，</text>
+<text x="866" y="346" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">但被调低了分数</text>
+<polyline points="848,338 826,338" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="32" y="406" width="790" height="54" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="46" y="428" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">oom-kill:constraint=CONSTRAINT_NONE,...,global_oom,task=worker,pid=70</text>
+<rect x="850" y="406" width="318" height="54" rx="8" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8"/>
+<text x="866" y="429" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">④ 一行总结</text>
+<text x="866" y="451" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">全局还是 cgroup；选了谁</text>
+<polyline points="848,433 826,433" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="32" y="472" width="790" height="92" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="46" y="494" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">Out of memory: Killed process 70 (worker) total-vm:31572kB,</text>
+<text x="46" y="513" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  anon-rss:30768kB, file-rss:260kB, shmem-rss:0kB, UID:0</text>
+<text x="46" y="532" font-size="12" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">  pgtables:96kB oom_score_adj:500</text>
+<rect x="850" y="472" width="318" height="92" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="866" y="495" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">⑤ 结果</text>
+<text x="866" y="517" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">被杀的不是触发者，</text>
+<text x="866" y="536" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">也不是占用最大的</text>
+<polyline points="848,518 826,518" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="620" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="648" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">先看是全局还是 cgroup，再看内存去了哪里，最后才看杀了谁</text>
+</svg>
