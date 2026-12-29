@@ -150,7 +150,7 @@ static int load_module(struct load_info *info, const char __user *uargs,
 			38: R_AARCH64_CALL26	_printk
 ```
 
-ARM64 的 `bl` 指令（第 03 章）高 6 位是操作码，低 26 位是「跳多少条指令」。内核装载时算出真实距离填进去。demo 里同一条指令在内存中变成了 `0x95ca2c38`：
+ARM64 的 `bl` 指令（[第 03 章](../ch03_arm64_asm/README.md)）高 6 位是操作码，低 26 位是「跳多少条指令」。内核装载时算出真实距离填进去。demo 里同一条指令在内存中变成了 `0x95ca2c38`：
 
 - 低 26 位是 `0x1ca2c38`，最高位（bit 25）是 0，所以是正数。
 - 指令固定 4 字节，跳转距离是 `0x1ca2c38 × 4 = 0x728b0e0` 字节。

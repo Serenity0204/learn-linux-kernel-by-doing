@@ -614,4 +614,4 @@ Testing complete. Ran 40 tests: passed: 40
 - kfifo：2 的幂、下标自由增长、单对单免锁，但两端要用 acquire/release 交接。
 - 交出去之前跑 `checkpatch.pl`、`W=1`、sparse；补丁小而独立，说明写「为什么」。
 
-上一章：[第 01 章](../ch01_lab_setup/README.md)　｜　下一章：第 03 章
+上一章：[第 01 章](../ch01_lab_setup/README.md)　｜　下一章：[第 03 章](../ch03_arm64_asm/README.md)

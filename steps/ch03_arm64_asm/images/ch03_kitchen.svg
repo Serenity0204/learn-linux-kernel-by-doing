@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">CPU 只在手边干活：内存里的东西要先端上来</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">ARM64 是 load/store 架构：运算指令只碰寄存器</text>
+<rect x="32" y="96" width="380" height="350" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="222" y="126" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">仓库 = 内存</text>
+<text x="52" y="172" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1000</text>
+<rect x="130" y="146" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="261" y="171.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<text x="52" y="224" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1008</text>
+<rect x="130" y="198" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="261" y="223.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">9</text>
+<text x="52" y="276" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1010</text>
+<rect x="130" y="250" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="261" y="275.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="52" y="328" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1018</text>
+<rect x="130" y="302" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="261" y="327.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-4</text>
+<text x="52" y="380" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1020</text>
+<rect x="130" y="354" width="262" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="261" y="379.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">……</text>
+<text x="222" y="428" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">很大，但走一趟很远</text>
+<rect x="600" y="96" width="568" height="350" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="884" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">灶台 = CPU 核心</text>
+<circle cx="668" cy="180" r="15.6" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M644 235.2 q0 -33.6 24 -33.6 q24 0 24 33.6 z" fill="#7C3AED"/>
+<text x="668" y="262" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">厨师</text>
+<text x="668" y="282" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">（执行单元）</text>
+<text x="940" y="156" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">手边的 31 个小碗 = 寄存器 x0–x30</text>
+<rect x="762" y="174" width="88" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="806" y="202.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">-4</text>
+<text x="806" y="240" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x0</text>
+<rect x="860" y="174" width="88" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="904" y="202.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<text x="904" y="240" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x1</text>
+<rect x="958" y="174" width="88" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1002" y="202.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x1008</text>
+<text x="1002" y="240" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x2</text>
+<rect x="1056" y="174" width="88" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1100" y="202.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">9</text>
+<text x="1100" y="240" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x3</text>
+<text x="1152" y="240" font-size="14" fill="#5B6B82" text-anchor="end" xml:space="preserve">……</text>
+<rect x="762" y="286" width="374" height="46" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="949" y="314.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">add  x0, x1, x3</text>
+<text x="949" y="358" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">切、拌只在小碗里做</text>
+<rect x="762" y="378" width="374" height="46" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="949" y="406.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">贴在墙上的纸条 = 栈（内存里，sp 指着）</text>
+<polyline points="412,218 600,218" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="506" y="210" font-size="14" fill="#0E9F6E" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ldr  x3, [x2]</text>
+<text x="506" y="242" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">端上来</text>
+<polyline points="600,316 412,316" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="506" y="308" font-size="14" fill="#EA8A0B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">str  x0, [x2]</text>
+<text x="506" y="340" font-size="14" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">放回去</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">x86 可以 add [mem], eax 一条改内存；ARM64 要 ldr、add、str 三条，中间别人可能插进来</text>
+</svg>

@@ -98,7 +98,7 @@ do {
 
 ### 3.2 ARM64 上是什么指令
 
-ARM64 有两套做法。ARMv8.0 用一对**独占访问**指令；下面是 demo 模块里 `atomic_inc` 的真实反汇编：
+ARM64 有两套做法。ARMv8.0 用一对**独占访问**指令；下面是 demo 模块里 `atomic_inc` 的真实反汇编（指令和内联汇编的写法见[第 03 章](../ch03_arm64_asm/README.md)第 9 节）：
 
 ```
   1c:	885f7c01 	ldxr	w1, [x0]	// load and mark the address

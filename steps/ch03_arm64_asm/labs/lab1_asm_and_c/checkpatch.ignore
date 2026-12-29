@@ -1,0 +1,3 @@
+PREFER_DEFINED_ATTRIBUTE_MACRO userspace has no noinline and __noclone macros
+AVOID_EXTERNS declares symbols of check.S
+OPEN_ENDED_LINE asm(...) strings read better this way

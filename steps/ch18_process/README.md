@@ -59,7 +59,7 @@
 
 每个任务还有一个自己的**内核栈**，arm64 上是 16 KiB（开 KASAN 时 32 KiB）。系统调用和异常都在这个栈上跑。栈顶放着 `pt_regs`：进内核那一刻的用户寄存器。
 
-内核代码里的 `current` 是“正在这个 CPU 上运行的任务”。arm64 的实现只有一条指令（`arch/arm64/include/asm/current.h`）：
+内核代码里的 `current` 是“正在这个 CPU 上运行的任务”。arm64 的实现只有一条指令（`arch/arm64/include/asm/current.h`；`mrs` 和内联汇编见[第 03 章](../ch03_arm64_asm/README.md)第 6、8 节）：
 
 ```c
 static __always_inline struct task_struct *get_current(void)
