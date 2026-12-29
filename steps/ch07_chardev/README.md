@@ -640,4 +640,4 @@ sysfs 按设备模型组织，一个文件一个值，是稳定 ABI。procfs 原
 - KFIFO 的 `in`、`out` 只增不减；多读者或多写者要加锁。
 - 数据走 `/dev`，设置走 sysfs，调试走 debugfs。
 
-上一章：第 06 章　｜　下一章：第 08 章　阻塞与异步 I/O
+上一章：[第 06 章　内核模块与 Kbuild](../ch06_modules/README.md)　｜　下一章：第 08 章　阻塞与异步 I/O

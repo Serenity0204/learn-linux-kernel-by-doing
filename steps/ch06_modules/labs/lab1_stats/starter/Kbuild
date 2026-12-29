@@ -1,0 +1,4 @@
+obj-m += lkdstat.o lkduser.o
+# lkdstat.ko is linked from the objects listed here
+# TODO(3): add the object of lkdstat_table.c
+lkdstat-y := lkdstat_main.o

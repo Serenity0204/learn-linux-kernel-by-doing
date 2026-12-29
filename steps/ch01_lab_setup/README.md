@@ -93,7 +93,7 @@ Linux 源码支持几十种 CPU 和数不清的硬件，你只需要一小部分
 | `.config` 里的样子 | 意思 |
 |---|---|
 | `CONFIG_X=y` | 编进内核镜像 |
-| `CONFIG_X=m` | 编成**模块（module）**，`.ko` 文件，用的时候再加载 |
+| `CONFIG_X=m` | 编成**模块（module）**，`.ko` 文件，用的时候再加载（[第 06 章](../ch06_modules/README.md)） |
 | `# CONFIG_X is not set` | 不编 |
 
 Makefile 直接拿这个值挑文件，例如 `fs/9p/Makefile` 里是 `obj-$(CONFIG_9P_FS) := 9p.o`：值为 `y` 时进内核，为 `m` 时成模块，没设就跳过。

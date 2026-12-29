@@ -1,0 +1,3 @@
+obj-m += lkdstat.o lkduser.o
+# lkdstat.ko is linked from two source files
+lkdstat-y := lkdstat_main.o lkdstat_table.o

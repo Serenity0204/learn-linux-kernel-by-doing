@@ -1,0 +1,2 @@
+obj-m += report.o
+# TODO(2): is the lkdmath.h next to report.c the right one?

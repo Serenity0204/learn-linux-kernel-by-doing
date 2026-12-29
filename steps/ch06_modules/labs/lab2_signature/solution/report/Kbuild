@@ -1,0 +1,3 @@
+obj-m += report.o
+# the header of the library we really link against
+ccflags-y += -I$(src)/../lkdmath
