@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">edu 卡的 config space：前 64 字节</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">od -A x -t x1 -N 64 config 的真实内容（insmod 之前），多字节的值低位在前</text>
+<text x="161" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="223" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1</text>
+<text x="285" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">2</text>
+<text x="347" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<text x="409" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4</text>
+<text x="471" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<text x="533" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">6</text>
+<text x="595" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">7</text>
+<text x="657" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">8</text>
+<text x="719" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">9</text>
+<text x="781" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<text x="843" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">b</text>
+<text x="905" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">c</text>
+<text x="967" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">d</text>
+<text x="1029" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">e</text>
+<text x="1091" y="120" font-size="13" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f</text>
+<text x="114" y="159" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x00</text>
+<rect x="130" y="130" width="58" height="46" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="159" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">34</text>
+<rect x="192" y="130" width="58" height="46" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="221" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">12</text>
+<rect x="254" y="130" width="58" height="46" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="283" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">e8</text>
+<rect x="316" y="130" width="58" height="46" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="345" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">11</text>
+<rect x="378" y="130" width="58" height="46" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="407" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="440" y="130" width="58" height="46" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="469" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="502" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="531" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10</text>
+<rect x="564" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="593" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="626" y="130" width="58" height="46" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="655" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10</text>
+<rect x="688" y="130" width="58" height="46" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="717" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="750" y="130" width="58" height="46" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="779" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ff</text>
+<rect x="812" y="130" width="58" height="46" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="841" y="159" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="874" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="903" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="936" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="965" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="998" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1027" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="1060" y="130" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1089" y="159" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<text x="114" y="211" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x10</text>
+<rect x="130" y="182" width="58" height="46" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="159" y="211" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="192" y="182" width="58" height="46" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="221" y="211" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="254" y="182" width="58" height="46" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="283" y="211" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="316" y="182" width="58" height="46" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="345" y="211" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">10</text>
+<rect x="378" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="407" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="440" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="469" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="502" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="531" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="564" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="593" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="626" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="655" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="688" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="717" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="750" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="779" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="812" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="841" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="874" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="903" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="936" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="965" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="998" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1027" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="1060" y="182" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1089" y="211" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<text x="114" y="263" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x20</text>
+<rect x="130" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="159" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="192" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="221" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="254" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="283" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="316" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="345" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="378" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="407" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="440" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="469" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="502" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="531" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="564" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="593" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="626" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="655" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="688" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="717" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="750" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="779" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="812" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="841" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="874" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="903" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f4</text>
+<rect x="936" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="965" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">1a</text>
+<rect x="998" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1027" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="1060" y="234" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1089" y="263" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">11</text>
+<text x="114" y="315" font-size="14" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x30</text>
+<rect x="130" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="159" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="192" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="221" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="254" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="283" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="316" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="345" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="378" y="286" width="58" height="46" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="407" y="315" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">40</text>
+<rect x="440" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="469" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="502" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="531" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="564" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="593" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="626" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="655" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="688" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="717" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="750" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="779" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="812" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="841" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="874" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="903" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="936" y="286" width="58" height="46" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="965" y="315" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">01</text>
+<rect x="998" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1027" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="1060" y="286" width="58" height="46" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+<text x="1089" y="315" font-size="15" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">00</text>
+<rect x="60" y="358" width="22" height="22" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="94" y="374" font-size="15" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">0x00 厂商号 / 设备号</text>
+<text x="284" y="374" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">1234 : 11e8 —— id_table 按它匹配</text>
+<rect x="620" y="358" width="22" height="22" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="654" y="374" font-size="15" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">0x04 command</text>
+<text x="844" y="374" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">0x0000：内存访问、总线主控都还关着</text>
+<rect x="60" y="406" width="22" height="22" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="94" y="422" font-size="15" fill="#64748B" text-anchor="start" font-weight="700" xml:space="preserve">0x08 revision</text>
+<text x="284" y="422" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">0x10</text>
+<rect x="620" y="406" width="22" height="22" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="654" y="422" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">0x09 class code</text>
+<text x="844" y="422" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">00 ff 00 → 0x00ff00（未归类）</text>
+<rect x="60" y="454" width="22" height="22" rx="4" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="94" y="470" font-size="15" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">0x10 BAR0</text>
+<text x="284" y="470" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">0x10000000 —— 寄存器在哪</text>
+<rect x="620" y="454" width="22" height="22" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="654" y="470" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">0x34 capability 指针</text>
+<text x="844" y="470" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">0x40 —— MSI 等扩展能力的链表头</text>
+<rect x="60" y="502" width="22" height="22" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="94" y="518" font-size="15" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">0x3d interrupt pin</text>
+<text x="284" y="518" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">01 ＝ INTA</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">前 64 字节的布局是 PCI 规范定好的，所以内核不认识这张卡也能读出它是谁、要多大地址</text>
+</svg>

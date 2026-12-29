@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="678" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">NVMe 式的命令队列</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">两个环放在 coherent 内存里，CPU 和设备各走各的指针，doorbell 在 BAR 里</text>
+<circle cx="225" cy="170" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="225" y="175" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<circle cx="295.711" cy="199.289" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="295.711" y="204.289" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<circle cx="325" cy="270" r="33" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="325" y="275" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cmd</text>
+<circle cx="295.711" cy="340.711" r="33" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="295.711" y="345.711" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cmd</text>
+<circle cx="225" cy="370" r="33" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="225" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cmd</text>
+<circle cx="154.289" cy="340.711" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="154.289" y="345.711" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<circle cx="125" cy="270" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="125" y="275" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<circle cx="154.289" cy="199.289" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="154.289" y="204.289" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve"></text>
+<text x="225" y="275" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">SQ 提交队列</text>
+<text x="372" y="252" font-size="13" fill="#EA8A0B" text-anchor="start" xml:space="preserve">head：设备取到这</text>
+<polyline points="368,259 340,266" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="40" y="404" font-size="13" fill="#0284C7" text-anchor="start" xml:space="preserve">tail：CPU 写到这</text>
+<polyline points="92,388 134,346" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<circle cx="645" cy="170" r="33" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="645" y="175" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1</text>
+<circle cx="715.711" cy="199.289" r="33" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="715.711" y="204.289" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1</text>
+<circle cx="745" cy="270" r="33" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="745" y="275" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=1</text>
+<circle cx="715.711" cy="340.711" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="715.711" y="345.711" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0</text>
+<circle cx="645" cy="370" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="645" y="375" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0</text>
+<circle cx="574.289" cy="340.711" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="574.289" y="345.711" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0</text>
+<circle cx="545" cy="270" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="545" y="275" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0</text>
+<circle cx="574.289" cy="199.289" r="33" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+<text x="574.289" y="204.289" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">P=0</text>
+<text x="645" y="275" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">CQ 完成队列</text>
+<text x="792" y="312" font-size="13" fill="#0284C7" text-anchor="start" xml:space="preserve">head：CPU</text>
+<text x="792" y="330" font-size="13" fill="#0284C7" text-anchor="start" xml:space="preserve">下一个读这里</text>
+<polyline points="822,296 781,278" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="645" y="420" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">灰＝读过了　绿＝P（phase）等于本轮期望值，是新完成项</text>
+<rect x="900" y="118" width="270" height="150" rx="12" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1035" y="148" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">BAR 里的 doorbell</text>
+<rect x="920" y="164" width="230" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1035" y="189.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SQ tail doorbell</text>
+<rect x="920" y="214" width="230" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1035" y="239.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">CQ head doorbell</text>
+<rect x="900" y="294" width="270" height="270" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1035" y="324" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">PRP：数据页在哪</text>
+<rect x="918" y="338" width="234" height="34" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1035" y="360.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">PRP1 → 数据页 0</text>
+<rect x="918" y="380" width="234" height="34" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="1035" y="402.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">PRP2 → 清单页</text>
+<rect x="958" y="424" width="194" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1055" y="444.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">清单[0] → 数据页 1</text>
+<rect x="958" y="464" width="194" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1055" y="484.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">清单[1] → 数据页 2</text>
+<rect x="958" y="504" width="194" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1055" y="524.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">清单[2] → 数据页 3</text>
+<polyline points="930,414 930,440 954,440" fill="none" stroke="#B7860B" stroke-width="2" marker-end="url(#mB7860B)"/>
+<rect x="50" y="458" width="268" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="184" y="483" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">① CPU 在 SQ 写命令</text>
+<rect x="330" y="458" width="268" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="464" y="483" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">② writel() 更新 tail doorbell</text>
+<rect x="610" y="458" width="268" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="744" y="483" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ 设备 DMA 取命令、搬数据</text>
+<rect x="50" y="510" width="268" height="40" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="184" y="535" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ 设备写 CQE，翻 phase</text>
+<rect x="330" y="510" width="268" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="464" y="535" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ CPU 读到后写 CQ head doorbell</text>
+<rect x="32" y="610" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="638" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">描述符走 coherent 内存，数据页走 streaming 映射，doorbell 走 MMIO：本章三样东西在这里合到一起</text>
+</svg>

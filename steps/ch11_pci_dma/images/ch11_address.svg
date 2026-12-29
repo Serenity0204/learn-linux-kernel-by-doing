@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一块缓冲区，三种地址</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">本机实测的数字：没有 IOMMU，DMA 地址恰好等于物理地址（别依赖这一点）</text>
+<rect x="40" y="100" width="290" height="440" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="185" y="130" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">驱动里的指针（虚拟地址）</text>
+<rect x="64" y="190" width="242" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="185" y="216.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">edu-&gt;regs</text>
+<text x="185" y="237.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">ioremap 来的</text>
+<rect x="64" y="402" width="242" height="62" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="185" y="428.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">edu-&gt;coherent</text>
+<text x="185" y="449.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">CPU 用它读写</text>
+<text x="185" y="514" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">只有 CPU 认识</text>
+<rect x="440" y="100" width="330" height="440" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="605" y="130" font-size="16" fill="#64748B" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 一侧的物理地址空间</text>
+<text x="462" y="156" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x10000000</text>
+<rect x="462" y="166" width="286" height="96" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="605" y="209.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">BAR0：1 MiB 寄存器</text>
+<text x="605" y="230.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读写它 = 访问设备</text>
+<text x="605" y="305" font-size="18" fill="#5B6B82" text-anchor="middle" xml:space="preserve">……</text>
+<text x="462" y="340" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x40000000  RAM 开始</text>
+<rect x="462" y="350" width="286" height="170" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/>
+<text x="476" y="384" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x42320000</text>
+<rect x="476" y="394" width="258" height="76" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="605" y="427.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">4 KiB 缓冲区</text>
+<text x="605" y="448.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">这就是那块内存</text>
+<rect x="870" y="100" width="290" height="440" rx="12" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1015" y="130" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">卡的 DMA engine 看到的</text>
+<text x="890" y="186" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x40000</text>
+<rect x="890" y="196" width="250" height="70" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1015" y="226.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">卡内 4 KiB 缓冲区</text>
+<text x="1015" y="247.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">只在卡里有意义</text>
+<text x="890" y="396" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">dma_addr_t</text>
+<rect x="890" y="406" width="250" height="70" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1015" y="436.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x42320000</text>
+<text x="1015" y="457.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">DMA 地址：写进寄存器的值</text>
+<polyline points="308,214 458,214" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="308,432 472,432" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="888,432 738,432" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="1015,274 1015,380" fill="none" stroke="#EA8A0B" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#mEA8A0B)" marker-start="url(#mEA8A0B)"/>
+<text x="1028" y="332" font-size="14" fill="#EA8A0B" text-anchor="start" xml:space="preserve">DMA 搬数据</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">给 CPU 的是虚拟地址，给设备的是 DMA 地址：两个都由 dma_alloc_coherent() 一次给你</text>
+</svg>
