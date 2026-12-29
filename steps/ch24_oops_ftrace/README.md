@@ -191,7 +191,7 @@ ARM64 用 `x0`–`x7` 传参数，`x29` 是栈帧指针，`x30`（lr）是返回
 |---|---|
 | 很小，如 `0x18` | 空指针 + 成员偏移 |
 | `dead000000000100` / `...122` 附近 | 用了已经 `list_del()` 的节点（`LIST_POISON1/2`） |
-| `6b6b6b6b6b6b6b6b` 附近（报告里常显示成 `006b...`） | 读了释放后被 SLUB 填毒的内存（第 17 章） |
+| `6b6b6b6b6b6b6b6b` 附近（报告里常显示成 `006b...`） | 读了释放后被 SLUB 填毒的内存（[第 17 章](../ch17_memory_debug/README.md)） |
 | 正常的用户地址 | 没用 `copy_from_user()`（第 07 章） |
 
 ---
@@ -204,10 +204,10 @@ ARM64 用 `x0`–`x7` 传参数，`x29` 是栈帧指针，`x30`（lr）是返回
 | BUG | `BUG_ON()` | 当场 oops。别在新代码里用 |
 | oops | 非法访问、BUG | 杀掉当前进程，勉强继续 |
 | panic | 中断里 oops、`panic_on_oops=1` 等 | 不能，停机或重启 |
-| soft lockup | 一个 CPU 长时间不让出（需开检测器） | 看情况 |
-| hung task | 进程在 D 状态太久（需开检测器） | 能，但那些进程动不了 |
+| soft lockup | 一个 CPU 长时间不让出（靠检测器发现） | 看情况 |
+| hung task | 进程在 D 状态太久（靠检测器发现） | 能，但那些进程动不了 |
 
-本书的 base 内核没开后两个检测器。源码里 `die()` 的结尾决定生死：
+本书的 base 内核两个检测器都开了（`SOFTLOCKUP_DETECTOR`、`DETECT_HUNG_TASK`），默认超过 20 秒和 120 秒才打印报告；怎么读见[第 17 章](../ch17_memory_debug/README.md)第 10 节。源码里 `die()` 的结尾决定生死：
 
 ```c
 /* arch/arm64/kernel/traps.c, die() */
@@ -507,7 +507,7 @@ tracepoint 是源码里预先放好的点，字段有名字、跨版本相对稳
 
 <details><summary>怎么调试偶发的内存踩坏？</summary>
 
-开 KASAN（第 17 章）让越界和释放后使用当场报告；没法换内核时用 `slab_debug=FZPU` 填毒、加红区、记分配者。链表问题开 `CONFIG_DEBUG_LIST`。锁的问题开 lockdep（第 20 章）。
+开 KASAN（[第 17 章](../ch17_memory_debug/README.md)）让越界和释放后使用当场报告；没法换内核时用 `slab_debug=FZPU` 填毒、加红区、记分配者。链表问题开 `CONFIG_DEBUG_LIST`。锁的问题开 lockdep（第 20 章）。
 </details>
 
 ---

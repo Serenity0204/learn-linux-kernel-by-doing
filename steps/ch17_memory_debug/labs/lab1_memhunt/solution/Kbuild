@@ -1,0 +1,2 @@
+obj-m += memhunt.o
+memhunt-y := harness.o part1.o part2.o part3.o part4.o part5.o part6.o

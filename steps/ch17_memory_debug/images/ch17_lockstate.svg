@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">lockdep 给每个锁类记两样东西</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">左：用过它的上下文（状态格）；右：拿着谁又拿了谁（依赖边）</text>
+<text x="32" y="112" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">状态格：stats_lock 这一类</text>
+<text x="300" y="142" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">在中断里拿过</text>
+<text x="470" y="142" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">开着中断拿过</text>
+<text x="32" y="190" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">硬中断</text>
+<text x="32" y="250" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">软中断</text>
+<rect x="220" y="164" width="160" height="50" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="300" y="194.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">是（tick_fn）</text>
+<rect x="390" y="164" width="160" height="50" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="470" y="194.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">是（读者）</text>
+<rect x="220" y="224" width="160" height="50" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="300" y="254.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">否</text>
+<rect x="390" y="224" width="160" height="50" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="470" y="254.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">否</text>
+<text x="32" y="306" font-size="13" fill="#DC2F45" text-anchor="start" xml:space="preserve">同一行两格都是“是” → 中断能打进持锁者头上，报</text>
+<text x="32" y="328" font-size="13" fill="#DC2F45" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">inconsistent {IN-HARDIRQ-W} -&gt; {HARDIRQ-ON-W}</text>
+<text x="32" y="362" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">不需要中断真的在那一刻到来。</text>
+<polyline points="600,100 600,510" fill="none" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="640" y="112" font-size="16" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">依赖图：拿着 A 时拿 B，记一条边 A→B</text>
+<rect x="660" y="160" width="170" height="54" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="745" y="192.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cfg_lock</text>
+<rect x="920" y="160" width="170" height="54" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1005" y="192.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">queue_lock</text>
+<rect x="920" y="320" width="170" height="54" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="1005" y="352.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">stats_lock</text>
+<polyline points="832,187 918,187" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="1005,216 1005,318" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="918,340 750,218" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mDC2F45)"/>
+<text x="660" y="318" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">第三条边闭成环</text>
+<text x="660" y="342" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">三段代码从没同时运行</text>
+<text x="660" y="410" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">节点是锁类，不是某把锁：</text>
+<text x="660" y="438" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">同一行 mutex_init 的一万把锁是一个节点。</text>
+<text x="660" y="462" font-size="13" fill="#1E293B" text-anchor="start" xml:space="preserve">同类嵌套要用 mutex_lock_nested 标明层次。</text>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">状态格查“中断对进程”，依赖图查“顺序成环”；第一次违规就报，之后自己关掉。</text>
+</svg>

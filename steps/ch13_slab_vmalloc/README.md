@@ -354,7 +354,7 @@ SUnreclaim:         5612 kB
 VmallocUsed:        1268 kB
 ```
 
-怀疑越界或释放后使用时，启动参数 `slab_debug=FZPU` 让 SLUB 加红区、填毒、记录分配和释放者，出错时打印出来（第 17 章）。
+怀疑越界或释放后使用时，启动参数 `slab_debug=FZPU` 让 SLUB 加红区、填毒、记录分配和释放者，出错时打印出来（[第 17 章](../ch17_memory_debug/README.md)）。
 
 ---
 

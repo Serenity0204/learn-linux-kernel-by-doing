@@ -1,0 +1,1 @@
+CONSIDER_KSTRTO  the list is "1,2,3": simple_strtoul() stops at the comma, kstrtoul() would refuse the string

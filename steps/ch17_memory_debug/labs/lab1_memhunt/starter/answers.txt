@@ -1,0 +1,35 @@
+# Fill in after the "=", from the kernel reports of the untouched module.
+
+# 1: the label. KASAN's name of the bug (the word after "KASAN:"), the function
+# of memhunt that did the first bad access, and how many bytes were allocated.
+q1_kind=
+q1_function=
+q1_bytes=
+
+# 2: the samples. read or write? Which function? How many bytes were allocated?
+q2_access=
+q2_function=
+q2_bytes=
+
+# 3: the request. Name of the bug, the function that touched the memory, and the
+# function that had freed it.
+q3_kind=
+q3_function=
+q3_freed_by=
+
+# 4: the transfer. Name of the bug, and the function that freed the buffer first.
+q4_kind=
+q4_freed_first=
+
+# 5: the limits. Name of the bug, and the variable that was overrun.
+q5_kind=
+q5_variable=
+
+# 6: the channel. No KASAN report here. Which byte is the garbage made of
+# (two hex digits)? Does KASAN report this bug at all (yes or no)?
+q6_byte=
+q6_kasan=
+
+# 7: the same module on the base kernel with slab_debug=FZPU: for which parts
+# (1-6) does SLUB print a report of its own? Ascending, for example: 2,5
+q7_reported=

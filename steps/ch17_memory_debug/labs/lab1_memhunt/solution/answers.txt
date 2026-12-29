@@ -1,0 +1,17 @@
+# Lab 17/1, filled in from the reports.
+q1_kind=slab-out-of-bounds
+q1_function=label_dup
+q1_bytes=20
+q2_access=read
+q2_function=samples_sum
+q2_bytes=40
+q3_kind=slab-use-after-free
+q3_function=req_complete
+q3_freed_by=req_cancel
+q4_kind=double-free
+q4_freed_first=xfer_setup
+q5_kind=stack-out-of-bounds
+q5_variable=limits
+q6_byte=6b
+q6_kasan=no
+q7_reported=1,3,4
