@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="698" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一次 read()：13 站路，从用户程序走到硬盘再回来</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">文件在 ext4 上、还不在页缓存里；ARM64 + NVMe。编号和正文第 3 节一致</text>
+<rect x="24" y="88" width="1152" height="92" rx="14" fill="#D3EEFC"/>
+<text x="34" y="108" font-size="14" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">用户态</text>
+<rect x="24" y="188" width="1152" height="280" rx="14" fill="#E9DDFE"/>
+<text x="34" y="208" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">内核</text>
+<rect x="24" y="476" width="1152" height="126" rx="14" fill="#FEE9C7"/>
+<text x="34" y="496" font-size="14" fill="#EA8A0B" text-anchor="start" font-weight="700" xml:space="preserve">硬件</text>
+<circle cx="70" cy="120" r="10.4" fill="#F8C9A0" stroke="#0284C7" stroke-width="1.8"/>
+<path d="M54 156.8 q0 -22.4 16 -22.4 q16 0 16 22.4 z" fill="#0284C7"/>
+<rect x="111" y="104" width="130" height="66" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="113" cy="106" r="14" fill="#0284C7"/>
+<text x="113" y="111.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="176" y="133" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">read()</text>
+<text x="176" y="155" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">libc 发起</text>
+<rect x="285" y="104" width="130" height="66" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="287" cy="106" r="14" fill="#0284C7"/>
+<text x="287" y="111.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">13</text>
+<text x="350" y="133" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">返回</text>
+<text x="350" y="155" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">x0 = 4096</text>
+<rect x="43" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="45" cy="234" r="14" fill="#7C3AED"/>
+<text x="45" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<text x="110" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">系统调用</text>
+<text x="110" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">svc 进内核</text>
+<rect x="233" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="235" cy="234" r="14" fill="#7C3AED"/>
+<text x="235" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<text x="300" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">VFS</text>
+<text x="300" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">fd → file</text>
+<rect x="405" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="407" cy="234" r="14" fill="#7C3AED"/>
+<text x="407" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<text x="472" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">ext4</text>
+<text x="472" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">缓存里没有</text>
+<rect x="577" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="579" cy="234" r="14" fill="#7C3AED"/>
+<text x="579" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<text x="644" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">新 folio</text>
+<text x="644" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">挂进页缓存</text>
+<rect x="749" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="751" cy="234" r="14" fill="#7C3AED"/>
+<text x="751" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<text x="816" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">块层</text>
+<text x="816" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">bio → request</text>
+<rect x="963" y="232" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="965" cy="234" r="14" fill="#7C3AED"/>
+<text x="965" y="239.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">7</text>
+<text x="1030" y="261" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">驱动</text>
+<text x="1030" y="283" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">写 SQ、敲门铃</text>
+<rect x="963" y="368" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="965" cy="370" r="14" fill="#7C3AED"/>
+<text x="965" y="375.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">9</text>
+<text x="1030" y="397" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">睡眠</text>
+<text x="1030" y="419" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">CPU 换别人</text>
+<rect x="685" y="368" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="687" cy="370" r="14" fill="#7C3AED"/>
+<text x="687" y="375.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">10</text>
+<text x="752" y="397" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">中断</text>
+<text x="752" y="419" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读完成队列</text>
+<rect x="485" y="368" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="487" cy="370" r="14" fill="#7C3AED"/>
+<text x="487" y="375.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">11</text>
+<text x="552" y="397" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">完成</text>
+<text x="552" y="419" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">唤醒 readit</text>
+<rect x="233" y="368" width="134" height="66" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="235" cy="370" r="14" fill="#7C3AED"/>
+<text x="235" y="375.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">12</text>
+<text x="300" y="397" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">拷贝</text>
+<text x="300" y="419" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">到用户缓冲区</text>
+<rect x="825" y="510" width="150" height="66" rx="14" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<circle cx="827" cy="512" r="14" fill="#EA8A0B"/>
+<text x="827" y="517.04" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">8</text>
+<text x="900" y="539" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">NVMe 盘</text>
+<text x="900" y="561" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">DMA 写进内存页</text>
+<polyline points="120,172 110,226" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="179,265 231,265" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="369,265 403,265" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="541,265 575,265" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="713,265 747,265" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="885,265 961,265" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="1070,300 1070,362" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="975,300 975,344 900,344 900,504" fill="none" stroke="#EA8A0B" stroke-width="2.6" marker-end="url(#mEA8A0B)"/>
+<text x="912" y="494" font-size="13" fill="#EA8A0B" text-anchor="start" xml:space="preserve">门铃</text>
+<polyline points="824,543 752,543 752,440" fill="none" stroke="#DC2F45" stroke-width="2.6" marker-end="url(#mDC2F45)"/>
+<text x="742" y="506" font-size="13" fill="#DC2F45" text-anchor="end" xml:space="preserve">完成后发 MSI-X</text>
+<polyline points="683,401 621,401" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="483,401 369,401" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="231,401 205,401 205,199 350,199 350,176" fill="none" stroke="#0E9F6E" stroke-width="2.6" marker-end="url(#m0E9F6E)"/>
+<text x="40" y="524" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">8 和 9 是同时进行的：</text>
+<text x="40" y="550" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">盘在搬数据的时候，CPU 去跑别的进程。</text>
+<text x="40" y="576" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">数据已在页缓存里时，5–11 站全部跳过。</text>
+<rect x="32" y="630" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="658" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一个 read() 穿过四层软件和两次特权级切换；大部分时间花在第 8 站等盘</text>
+</svg>

@@ -168,7 +168,9 @@ SMP=4 env/lab test ch20/1     # more CPUs, more contention
 
 <details><summary>提示</summary>
 
-读出 `owner`，然后 `atomic_cmpxchg_acquire(&l->next, owner, owner + 1)`。为什么 cmpxchg 成功就说明 `owner` 这期间没变？
+用 `atomic_read_acquire()` 读出 `owner`，然后 `atomic_cmpxchg_acquire(&l->next, owner, owner + 1)`。为什么 cmpxchg 成功就说明 `owner` 这期间没变？
+
+读 `owner` 为什么也要 acquire：放锁时 release 写的是 `owner`，acquire 要和它读写**同一个字**才配得上对。只给 `next` 上的 cmpxchg 加 acquire，新的持锁者可能读到临界区里的旧数据。测试在 QEMU 上分不出这两种写法。内核的 `ticket_spin_trylock()` 把两半当一个 32 位字读写，没有这个问题。
 
 </details>
 

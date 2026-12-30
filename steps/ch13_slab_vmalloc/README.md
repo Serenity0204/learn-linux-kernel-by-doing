@@ -471,4 +471,4 @@ SLAB 给每个 CPU、每个 node 维护对象指针数组和满、部分、空�
 
 ---
 
-上一章：[第 12 章](../ch12_buddy/README.md)　｜　下一章：第 14 章
+上一章：[第 12 章](../ch12_buddy/README.md)　｜　下一章：[第 14 章](../ch14_vma_mmap/README.md)

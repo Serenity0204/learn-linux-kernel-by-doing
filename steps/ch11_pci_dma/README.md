@@ -376,7 +376,7 @@ static inline bool nvme_cqe_pending(struct nvme_queue *nvmeq)
 
 ## 11. 跑起来
 
-lab 的虚拟机带一张 `edu` 卡。在仓库根目录（要先按第 01 章装好环境）：
+lab 的虚拟机带一张 `edu` 卡。在仓库根目录（要先按[第 01 章](../ch01_lab_setup/README.md)装好环境）：
 
 ```bash
 export LKD_WORK=${LKD_WORK:-$HOME/lkd-work}

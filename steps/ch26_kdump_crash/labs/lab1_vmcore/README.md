@@ -30,7 +30,7 @@ $LKD_WORK/drgn/bin/pip install drgn
 env/lab test ch26/1 1                         # 第一次会把 starter/ 复制到 my/
 ```
 
-编译 `bpf` 内核需要 `pahole`（`sudo apt install dwarves`）。第 25 章编译过的话不用重编。
+编译 `bpf` 内核需要 `pahole`（`sudo apt install dwarves`）。[第 25 章](../../../ch25_perf_ebpf/README.md)编译过的话不用重编。
 
 虚拟机有 384 MiB 内存，其中 128 MiB 留给捕获内核。一份 `vmcore` 约 280 MB，放在 `$LKD_WORK/labs/bpf/ch26-1-my.dump/`。
 

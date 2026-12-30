@@ -135,7 +135,7 @@ env/lab test ch28/2 1          # fails for now
 
 ## 做完了？
 
-- 对照 `solution/lkdnet.c`。真驱动里还有什么：`dma_map_single()` 和 RX 缓冲区预先填环（第 11 章）、多队列、BQL（`netdev_tx_sent_queue()`）、XDP。看一个真的小驱动：`drivers/net/veth.c` 或 `drivers/net/virtio_net.c`。
+- 对照 `solution/lkdnet.c`。真驱动里还有什么：`dma_map_single()` 和 RX 缓冲区预先填环（[第 11 章](../../../ch11_pci_dma/README.md)）、多队列、BQL（`netdev_tx_sent_queue()`）、XDP。看一个真的小驱动：`drivers/net/veth.c` 或 `drivers/net/virtio_net.c`。
 
 ## 想更进一步
 

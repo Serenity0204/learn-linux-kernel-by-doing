@@ -71,7 +71,8 @@ void mcs_unlock(struct mcs_lock *l)
 
 bool ticket_trylock(struct ticket_lock *l)
 {
-	int owner = atomic_read(&l->owner);
+	/* acquire on owner: that is the word ticket_unlock() releases */
+	int owner = atomic_read_acquire(&l->owner);
 
 	/* succeeds only if next still equals owner: nobody is in line */
 	return atomic_cmpxchg_acquire(&l->next, owner, owner + 1) == owner;

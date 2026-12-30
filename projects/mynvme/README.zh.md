@@ -12,7 +12,7 @@ NVMe 是现在固态硬盘常用的接口。你要写的内核模块 `mynvme.ko`
 - **每一步都能验证**：测试脚本在虚拟机里直接读硬件寄存器来对答案，不只看你的驱动打印了什么。
 - **做完拿得出手**：代码和测试都在仓库里，面试时可以讲清楚每个取舍。
 
-动手之前建议读完[第 07 章](../../steps/ch07_chardev/README.md)（内核模块与 debugfs）和[第 11 章](../../steps/ch11_pci_dma/README.md)（PCI、MMIO、DMA）。你需要会一点 C，不需要有真的 NVMe 盘。
+动手之前建议读完[第 07 章](../../steps/ch07_chardev/README.md)（字符设备与 debugfs）和[第 11 章](../../steps/ch11_pci_dma/README.md)（PCI、MMIO、DMA）。你需要会一点 C，不需要有真的 NVMe 盘。
 
 ## 架构
 

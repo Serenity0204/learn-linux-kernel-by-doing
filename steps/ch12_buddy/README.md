@@ -204,7 +204,7 @@ alloc_pages()
 | `__GFP_RETRY_MAYFAIL` | 多试几轮，但宁可失败也不叫 OOM |
 | `__GFP_NOFAIL` | 重试到成功。只用于小块、能睡的地方，能不用就不用 |
 
-「能睡」等价于带 `__GFP_DIRECT_RECLAIM`。在[第 22 章](../ch22_interrupts/README.md)讲过的硬中断、软中断里，以及持自旋锁、关中断时，不能带它。开了 `CONFIG_DEBUG_ATOMIC_SLEEP`，内核会在分配入口（`might_alloc`）当场报 `sleeping function called from invalid context`，哪怕这次其实不用睡。
+「能睡」等价于带 `__GFP_DIRECT_RECLAIM`。硬中断、软中断里（[第 22 章](../ch22_interrupts/README.md)、[第 23 章](../ch23_bottom_half/README.md)），以及持自旋锁、关中断时，不能带它。开了 `CONFIG_DEBUG_ATOMIC_SLEEP`，内核会在分配入口（`might_alloc`）当场报 `sleeping function called from invalid context`，哪怕这次其实不用睡。
 
 ---
 
@@ -270,7 +270,7 @@ Node 0, zone      DMA            4          123            1            0
 | 小于几页的对象 | `kmalloc`（[第 13 章](../ch13_slab_vmalloc/README.md)） |
 | 正好几个整页、要自己管 `struct page` | `alloc_pages` |
 | 很大、只要虚拟地址连续 | `vmalloc` 或 `kvmalloc`（[第 13 章](../ch13_slab_vmalloc/README.md)） |
-| 给设备做 DMA | `dma_alloc_coherent`（第 11 章），别自己拿 `alloc_pages` 凑 |
+| 给设备做 DMA | `dma_alloc_coherent`（[第 11 章](../ch11_pci_dma/README.md)），别自己拿 `alloc_pages` 凑 |
 
 ---
 
@@ -438,4 +438,4 @@ Node 0, zone      DMA
 
 ---
 
-上一章：第 11 章　｜　下一章：[第 13 章](../ch13_slab_vmalloc/README.md)
+上一章：[第 11 章](../ch11_pci_dma/README.md)　｜　下一章：[第 13 章](../ch13_slab_vmalloc/README.md)

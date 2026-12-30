@@ -1,7 +1,7 @@
 import _common  # noqa: F401
 from draw import *
 
-f = Fig(1200, 600, "函数入口的两个 NOP：开跟踪时原地改写", "arm64 用 -fpatchable-function-entry=2 编译，每个可跟踪函数开头预留两条空指令")
+f = Fig(1200, 600, "函数入口的两个 NOP：开跟踪时原地改写", "arm64 用 -fpatchable-function-entry 编译，每个可跟踪函数开头预留两条空指令")
 
 
 def func(x, title, color, ins):

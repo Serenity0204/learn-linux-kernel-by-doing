@@ -190,7 +190,7 @@ a000000.lkd-panel	lkdpanel: sensor has no driver yet
 
 ## 想更进一步
 
-- 让 `period_ms` 控制 LED 闪烁（第 23 章的定时器或工作队列）。
+- 让 `period_ms` 控制 LED 闪烁（[第 23 章](../../../ch23_bottom_half/README.md)的定时器或工作队列）。
 - 在节点里加 `status = "disabled";`，看设备消失。
 - 读 `drivers/hwmon/lm75.c`：真实的 I2C 温度传感器驱动。
 

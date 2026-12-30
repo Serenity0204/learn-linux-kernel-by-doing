@@ -289,8 +289,7 @@ static int stress_thread(void *data)
 		if (!(i % 64))
 			cond_resched();
 	}
-	complete(&w->done);
-	return 0;
+	kthread_complete_and_exit(&w->done, 0);	/* never back into the module */
 }
 
 static int step_stress(void)

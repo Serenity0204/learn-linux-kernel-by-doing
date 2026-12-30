@@ -2,7 +2,7 @@
 
 > **你会做出**：两张 `edu` 卡共用一根 INTx 线的驱动：各认各的中断，慢活放进线程，数据有锁保护。顺手修好一个让内核喊 `nobody cared` 的驱动。  
 > **难度**：★★★★  
-> **需要先会**：[Lab 22/1](../lab1_edu_irq/README.md)、[第 22 章](../../README.md)、第 20 章
+> **需要先会**：[Lab 22/1](../lab1_edu_irq/README.md)、[第 22 章](../../README.md)、[第 20 章](../../../ch20_spinlock/README.md)
 
 ---
 

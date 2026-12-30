@@ -15,7 +15,7 @@ while (readl(regs + STATUS) & BUSY)	/* polling */
 	cpu_relax();
 ```
 
-这叫**轮询（polling）**。等键盘这种可能一小时没动静的设备时，这颗 CPU 什么别的都干不成；隔一阵看一次，又要么反应慢，要么白白醒来。第 08 章教你让进程睡下等条件，可是**谁来叫醒它**？只能是设备自己。
+这叫**轮询（polling）**。等键盘这种可能一小时没动静的设备时，这颗 CPU 什么别的都干不成；隔一阵看一次，又要么反应慢，要么白白醒来。[第 08 章](../ch08_waiting/README.md)教你让进程睡下等条件，可是**谁来叫醒它**？只能是设备自己。
 
 **中断（interrupt）**就是设备叫 CPU 的办法：设备拉一根信号线，CPU 放下手里的事，执行你登记过的函数，再回去接着干。
 
@@ -320,7 +320,7 @@ ret = request_threaded_irq(irq, my_hard, my_thread,
 
 **和 PREEMPT_RT 的关系**。实时内核会把大部分处理函数强制放进线程（启动参数 `threadirqs` 在普通内核上也能打开）。带 `IRQF_ONESHOT`、`IRQF_NO_THREAD`、`IRQF_PERCPU` 的不会被强制。所以你自己写了硬部分又带 `ONESHOT` 时，硬部分在 RT 上仍是真正的硬中断，里面只能用 `raw_spinlock_t`。调试内核的 lockdep 会为此报 `Invalid wait context`（Lab 22/2）。
 
-不想建线程、只是想把活推后一点，还有 softirq、tasklet、workqueue，第 23 章讲。
+不想建线程、只是想把活推后一点，还有 softirq、tasklet、workqueue，[第 23 章](../ch23_bottom_half/README.md)讲。
 
 ---
 
@@ -342,7 +342,7 @@ spin_unlock(&d->lock);
 
 进程侧只用 `spin_lock` 的话，本 CPU 中断可能正好打进临界区，处理函数去等一把永远不会放的锁。
 
-叫醒睡着的读者，用第 08 章的等待队列：
+叫醒睡着的读者，用[第 08 章](../ch08_waiting/README.md)的等待队列：
 
 ```c
 /* handler: publish first, then wake */
@@ -512,4 +512,4 @@ hwirq 是控制器自己的编号，不同控制器可以重复。irq 是内核�
 
 ---
 
-上一章：[第 21 章](../ch21_mutex_rcu/README.md)　｜　下一章：第 23 章
+上一章：[第 21 章](../ch21_mutex_rcu/README.md)　｜　下一章：[第 23 章](../ch23_bottom_half/README.md)

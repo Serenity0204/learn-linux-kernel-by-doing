@@ -161,7 +161,7 @@ Unable to handle kernel write to read-only memory at virtual address 00000000000
 - `Oops: ... [#1]`：开机后第一次。**优先看 #1**，后面的常是它引发的。
 - `Comm: sh`、`PID`：出错时的当前进程。在中断里，它只是恰好被打断的那个，不一定有关。
 - `Tainted`：内核“被污染”过什么。`O` 树外模块，`D` 之前 oops 过，`W` 之前 WARN 过，`G` 表示没有专有模块。`/proc/sys/kernel/tainted` 是同样的位图：这次之后读到 4224 = 4096（O）+ 128（D）。
-- 内核线程里出错，还会多一行 `Workqueue: events demo_work_fn [oopsdemo]`（第 23 章）。
+- 内核线程里出错，还会多一行 `Workqueue: events demo_work_fn [oopsdemo]`（[第 23 章](../ch23_bottom_half/README.md)）。
 
 ### 4.4 寄存器、pc 和调用链
 
@@ -192,7 +192,7 @@ ARM64 用 `x0`–`x7` 传参数，`x29` 是栈帧指针，`x30`（lr）是返回
 | 很小，如 `0x18` | 空指针 + 成员偏移 |
 | `dead000000000100` / `...122` 附近 | 用了已经 `list_del()` 的节点（`LIST_POISON1/2`） |
 | `6b6b6b6b6b6b6b6b` 附近（报告里常显示成 `006b...`） | 读了释放后被 SLUB 填毒的内存（[第 17 章](../ch17_memory_debug/README.md)） |
-| 正常的用户地址 | 没用 `copy_from_user()`（第 07 章） |
+| 正常的用户地址 | 没用 `copy_from_user()`（[第 07 章](../ch07_chardev/README.md)） |
 
 ---
 
@@ -240,7 +240,7 @@ ARM64 用 `x0`–`x7` 传参数，`x29` 是栈帧指针，`x30`（lr）是返回
 
 ![函数入口补丁](images/ch24_patch.svg)
 
-arm64 用 `-fpatchable-function-entry=2` 编译内核，每个函数开头留两个 `nop`。加载时第一个改成 `mov x9, x30`（保存返回地址）；开跟踪时第二个改成 `bl`：
+arm64 用 `-fpatchable-function-entry` 编译内核，每个函数开头留两个 `nop`（本书配置是 `=4,2`：函数符号之前还另有两个，用来存一个指针，让跳板知道该调用谁）。加载时第一个改成 `mov x9, x30`（保存返回地址）；开跟踪时第二个改成 `bl`：
 
 ```c
 /* arch/arm64/kernel/ftrace.c, ftrace_make_call() */
@@ -272,13 +272,13 @@ oops 的 `Code:` 行里能亲眼看到：`aa1e03e9`（`mov x9, x30`）和 `d5032
 
 | 列 | 常见字符 |
 |---|---|
-| 中断 | `d` 本地中断关着 |
-| need-resched | `N`、`n` 该调度了 |
+| 中断 | `d` 本地中断关着；`b` 下半部关着；`D` 两者都关 |
+| need-resched | `N`、`n` 该调度了（还有 `p`、`l` 等变体） |
 | 上下文 | `h` 硬中断，`s` 软中断，`H` 软中断里又进硬中断 |
 | 抢占计数 | 数字，禁抢占的层数 |
 | 迁移禁止 | 数字 |
 
-`d.h1.` 就是：关中断、在硬中断里、抢占计数 1（第 22 章）。
+`d.h1.` 就是：关中断、在硬中断里、抢占计数 1（[第 22 章](../ch22_interrupts/README.md)）。
 
 `function_graph` 画出嵌套关系和耗时。全系统开很吵，用过滤限定：
 
@@ -390,7 +390,7 @@ static struct kprobe kp = {
 register_kprobe(&kp);
 ```
 
-处理函数的规矩：**不能睡眠**（抢占是关的，还可能在硬中断里）；共享数据用 raw 自旋锁关中断或每 CPU 变量（第 20 章）；里面再触发 kprobe 会被跳过，计入 `nmissed`。
+处理函数的规矩：**不能睡眠**（抢占是关的，还可能在硬中断里）；共享数据用 raw 自旋锁关中断或每 CPU 变量（[第 20 章](../ch20_spinlock/README.md)）；里面再触发 kprobe 会被跳过，计入 `nmissed`。
 
 不能探的：异常入口、kprobe 自己的代码、标了 `NOKPROBE_SYMBOL` 的函数，清单在 `/sys/kernel/debug/kprobes/blacklist`。被内联掉的函数没有符号，也探不到。
 
@@ -507,7 +507,7 @@ tracepoint 是源码里预先放好的点，字段有名字、跨版本相对稳
 
 <details><summary>怎么调试偶发的内存踩坏？</summary>
 
-开 KASAN（[第 17 章](../ch17_memory_debug/README.md)）让越界和释放后使用当场报告；没法换内核时用 `slab_debug=FZPU` 填毒、加红区、记分配者。链表问题开 `CONFIG_DEBUG_LIST`。锁的问题开 lockdep（第 20 章）。
+开 KASAN（[第 17 章](../ch17_memory_debug/README.md)）让越界和释放后使用当场报告；没法换内核时用 `slab_debug=FZPU` 填毒、加红区、记分配者。链表问题开 `CONFIG_DEBUG_LIST`。锁的问题开 lockdep（[第 20 章](../ch20_spinlock/README.md)）。
 </details>
 
 ---
@@ -547,4 +547,4 @@ WnR（第 6 位）是 0，读。DFSC = 0x07，level 3 translation fault：前三
 - ftrace 靠运行时改写函数入口的 NOP；tracepoint 靠 static key。
 - kprobe 处理函数在原子上下文里跑。
 
-上一章：第 23 章　｜　下一章：[第 25 章 perf 与 eBPF](../ch25_perf_ebpf/README.md)
+上一章：[第 23 章](../ch23_bottom_half/README.md)　｜　下一章：[第 25 章 perf 与 eBPF](../ch25_perf_ebpf/README.md)

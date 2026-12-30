@@ -55,7 +55,7 @@ env/lab test ch08/3 1     # fails for now
 **动手**：
 
 - `kthread_run(fn, data, "lkd_worker")` 创建并叫醒线程，失败时返回错误指针。要在 `misc_register()` 之前：设备一出现就可能有人用。
-- 线程函数是一个循环：`while (!kthread_should_stop())`。里面用 `wait_event_idle()` 睡在一个等待队列上，条件是“该停了，或有活干”（现在还没有活）。
+- 线程函数是一个循环：`while (!kthread_should_stop())`。里面用 `wait_event_idle()` 睡在一个等待队列上（它让任务进 `TASK_IDLE`：不理信号，`ps` 显示 I，也不算进系统负载，见第 3 节的表），条件是“该停了，或有活干”（现在还没有活）。
 - `kthread_stop(t)` 做三件事：设置停止标志、叫醒线程、等它退出。
 - **条件里一定要有 `kthread_should_stop()`。** 这样停止和睡觉不会错开：`wait_event` 先登记到队列、设好状态，再检查条件（第 4.1 节）。自己写“检查标志，然后 `schedule()`”，停止的叫醒可能正好落在两者之间。
 - 线程函数只在 `kthread_should_stop()` 为真后返回。线程自己提前退出后再对它 `kthread_stop()`，可能访问到已经释放的 `task_struct`。
@@ -172,6 +172,6 @@ env/lab test ch08/3 1     # fails for now
 
 - 超时的请求如果还没被线程拿走，让提交者自己把它从队列摘掉。摘和取之间的竞争怎么解决？
 - 开两个工作线程。`busy` 和停止流程要改哪里？
-- 内核里现成的“排队交给线程做”是 workqueue（第 23 章）。想想它帮你省掉了本 lab 的哪些代码，哪些仍然要自己写。
+- 内核里现成的“排队交给线程做”是 workqueue（[第 23 章](../../../ch23_bottom_half/README.md)）。想想它帮你省掉了本 lab 的哪些代码，哪些仍然要自己写。
 
 回到：[第 08 章](../../README.md)

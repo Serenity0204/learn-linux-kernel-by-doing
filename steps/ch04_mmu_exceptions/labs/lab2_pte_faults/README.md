@@ -75,7 +75,7 @@ env/lab test ch04/2 1     # fails for now
 
 <details><summary>提示：几个容易猜错的地方</summary>
 
-- 只读过、没写过的匿名页映射的是哪个页框？（第 15 章）
+- 只读过、没写过的匿名页映射的是哪个页框？（[第 15 章](../../../ch15_page_fault/README.md)）
 - `mprotect` 改回可写时，内核会不会顺手把 PTE 直接设成可写？看 `mm/mprotect.c` 的 `can_change_pte_writable()`。
 - 子进程退出后父进程再写，需要复制吗？
 

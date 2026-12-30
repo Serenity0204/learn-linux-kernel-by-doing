@@ -339,7 +339,7 @@ full avg10=3.63 avg60=1.27 avg300=0.30 total=1087086
 
 ## 15. 跑起来
 
-在仓库根目录运行 `env/vm shell`（第 01 章），在虚拟机里：
+在仓库根目录运行 `env/vm shell`（[第 01 章](../ch01_lab_setup/README.md)），在虚拟机里：
 
 ```bash
 cat /sys/kernel/mm/lru_gen/enabled /proc/sys/vm/swappiness /proc/sys/vm/min_free_kbytes

@@ -103,8 +103,7 @@ static int worker_fn(void *data)
 	struct worker *w = data;
 
 	w->fn(w->arg);
-	complete(&w->done);
-	return 0;
+	kthread_complete_and_exit(&w->done, 0);	/* never back into the module */
 }
 
 static void start_on(struct worker *w, int cpu, int (*fn)(void *), void *arg)

@@ -51,6 +51,7 @@ while (read(fd, buf, sizeof(buf)) <= 0)
 | `TASK_INTERRUPTIBLE` | S | `wake_up` 或任何信号 |
 | `TASK_UNINTERRUPTIBLE` | D | 只有 `wake_up` |
 | `TASK_KILLABLE` | D | `wake_up` 或致命信号 |
+| `TASK_IDLE` | I | 只有 `wake_up`。内核线程闲着时用：和 D 一样不理信号，但不计入系统负载 |
 
 `ps` 里看到 **D**，意思是「在内核里等一件事，现在不理会信号」。磁盘读写常常短暂地处于 D，很正常。长时间停在 D，`kill -9` 也杀不掉，一般说明硬件或驱动有问题。
 

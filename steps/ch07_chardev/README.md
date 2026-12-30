@@ -159,7 +159,7 @@ static const struct file_operations my_fops = {
 - `release` 不等于 `close()`。`dup()` 或 `fork()` 之后，几个 fd 指向同一个 `struct file`，全部关掉才调用一次。
 - `.owner = THIS_MODULE` 让内核在设备打开期间给模块加引用计数，这时 `rmmod` 会被拒绝，不会把正在执行的代码卸掉。
 
-阻塞、`poll`、`fasync` 留到第 08 章。
+阻塞、`poll`、`fasync` 留到[第 08 章](../ch08_waiting/README.md)。
 
 ---
 
@@ -231,7 +231,7 @@ if (copy_from_user(kbuf, buf, count))
 	return -EFAULT;			/* turn it into an errno yourself */
 ```
 
-它们可能睡眠，所以不能在持有 spinlock 时调用（第 20 章起会讲）。mutex 可以。
+它们可能睡眠，所以不能在持有 spinlock 时调用（[第 20 章](../ch20_spinlock/README.md)起会讲）。mutex 可以。
 
 ---
 
@@ -513,7 +513,7 @@ debugfs_remove_recursive(debug_dir);
 | `class_create(THIS_MODULE, "x")` | `class_create("x")`（6.4 起） |
 | `proc_create()` 传 `struct file_operations` | 传 `struct proc_ops`（5.6 起） |
 | `.llseek = no_llseek` | 整行删掉，`no_llseek` 已移除（6.12 起） |
-| misc 动态次设备号从 254 往下数 | 从 256 往上分配（6.16 起） |
+| misc 动态次设备号从 127 往下数 | 从 256 往上分配（6.16 起） |
 | sysfs `show` 里用 `sprintf` | 用 `sysfs_emit` |
 
 `file_operations` 的 `.owner = THIS_MODULE` 仍然要写；`proc_ops` 里没有这个成员。
@@ -522,7 +522,7 @@ debugfs_remove_recursive(debug_dir);
 
 ## 13. 跑起来
 
-环境由第 01 章准备好（内核编译在 `$LKD_WORK/build-base`）。在仓库根目录执行：
+环境由[第 01 章](../ch01_lab_setup/README.md)准备好（内核编译在 `$LKD_WORK/build-base`）。在仓库根目录执行：
 
 ```bash
 export LKD_WORK=${LKD_WORK:-$HOME/lkd-work}

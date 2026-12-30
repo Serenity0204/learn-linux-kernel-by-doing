@@ -100,8 +100,8 @@ static DECLARE_COMPLETION(thread_done);
 static int job_thread(void *fn)
 {
 	((void (*)(void))fn)();
-	complete(&thread_done);
-	return 0;
+	/* not complete() + return: rmmod could free the code we return to */
+	kthread_complete_and_exit(&thread_done, 0);
 }
 
 /* Run fn in its own thread and wait, so the two paths never overlap. */

@@ -241,7 +241,7 @@ netfilter 在 IP 层有 5 个钩子。任何人可以用 `nf_register_net_hook()
 - **conntrack** 在优先级 -200 处记录每条连接。有状态防火墙和 NAT 都靠它，有规则用到它时内核才挂上这个钩子。表满了、又没有可淘汰的旧项时，新连接的包被丢掉，`dmesg` 里出现 `nf_conntrack: table full, dropping packet`。
 - **XDP** 和 **tc**（6.6 起的 tcx）是更早的钩子，挂 eBPF 程序（[第 25 章](../ch25_perf_ebpf/README.md)）。XDP 在驱动里、还没分配 skb 时就能丢包或改发，抗 DDoS 和负载均衡用它；xlb 项目专门做这个。
 
-网络命名空间（`ip netns`）让每个容器有自己的网卡、路由表、netfilter 规则和端口表。本章的实验用它在一台机器里做出「两台机器」；它本身留到第 29 章。
+网络命名空间（`ip netns`）让每个容器有自己的网卡、路由表、netfilter 规则和端口表。本章的实验用它在一台机器里做出「两台机器」；它本身留到[第 29 章](../ch29_containers_virt/README.md)。
 
 ---
 
@@ -528,4 +528,4 @@ netfilter 规则丢了（抓包点在它之前；看 `kfree_skb` 的 `NETFILTER_
 
 ---
 
-上一章：[第 27 章 VFS、文件系统与块层](../ch27_vfs_block/README.md)　｜　下一章：第 29 章
+上一章：[第 27 章 VFS、文件系统与块层](../ch27_vfs_block/README.md)　｜　下一章：[第 29 章](../ch29_containers_virt/README.md)

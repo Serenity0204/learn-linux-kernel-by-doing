@@ -42,7 +42,7 @@ env/lab test ch22/1 1     # fails for now
 | `0x60` | raise | 写入的位并进 interrupt status，并发出中断 |
 | `0x64` | acknowledge | 写入的位从 interrupt status 清掉 |
 
-PCI 部分起始代码已经写好，只需知道三件事（细节见第 11 章）：`pci_driver` 的 `id_table` 按厂商号和设备号 `1234:11e8` 匹配，每张卡调一次 `probe`；`pcim_enable_device()` 打开卡；`pcim_iomap_region()` 把 BAR0 映射成可以 `readl` 的指针。
+PCI 部分起始代码已经写好，只需知道三件事（细节见[第 11 章](../../../ch11_pci_dma/README.md)）：`pci_driver` 的 `id_table` 按厂商号和设备号 `1234:11e8` 匹配，每张卡调一次 `probe`；`pcim_enable_device()` 打开卡；`pcim_iomap_region()` 把 BAR0 映射成可以 `readl` 的指针。
 
 起始代码还给了：sysfs 文件 `ident`、`liveness`、`irqs`、`raise`；引用计数（打开的文件让 `struct edu` 活着）；`edu_count_irq()`，它数中断，超过 10 万次就关掉这条线，免得风暴卡死虚拟机。
 
@@ -163,7 +163,7 @@ PCI 部分起始代码已经写好，只需知道三件事（细节见第 11 章
 
 **为什么**：卡在计算时会**忽略**对 factorial 的写入。不排队，第二个人会拿到第一个人的结果，第一个人永远睡着。
 
-**动手**：`TODO(5)`：`write` 里在锁下检查 `busy`，忙就放锁、睡、醒来**重新检查**（第 08 章）。状态要放在 `struct edu` 里，不要用全局变量。
+**动手**：`TODO(5)`：`write` 里在锁下检查 `busy`，忙就放锁、睡、醒来**重新检查**（[第 08 章](../../../ch08_waiting/README.md)）。状态要放在 `struct edu` 里，不要用全局变量。
 
 **你应该看到**：`✓ 第 5 步：两张卡、同一张卡上的多个使用者`。没做时是：
 

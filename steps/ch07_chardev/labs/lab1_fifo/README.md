@@ -20,7 +20,7 @@
 ✓ 第 6 步：sysfs：len 与 capacity
 ```
 
-和真正管道的区别：空的时候 `read` 返回 0，满的时候 `write` 返回 `-ENOSPC`，**不会让进程睡着等**。阻塞是第 08 章的内容。
+和真正管道的区别：空的时候 `read` 返回 0，满的时候 `write` 返回 `-ENOSPC`，**不会让进程睡着等**。阻塞是[第 08 章](../../../ch08_waiting/README.md)的内容。
 
 ---
 
@@ -290,6 +290,6 @@ $LKD_WORK/linux/scripts/checkpatch.pl --no-tree --strict -f steps/ch07_chardev/l
 1. 用 `module_param` 让容量可以在加载时指定。要改用 `kfifo_alloc()`，并想清楚失败时的清理顺序。非 2 的幂会怎样？先读 `lib/kfifo.c` 的 `__kfifo_alloc()` 再试。
 2. 做 4 个设备 `fifo0` 到 `fifo3`。每个设备一个结构体（含 FIFO 和锁），在 `open` 里用 `container_of()` 从 `file->private_data` 找回来。
 3. 现在任何能打开设备的人都能 `CLEAR`。要求以写方式打开才行：检查 `file->f_mode & FMODE_WRITE`。
-4. 空的时候让 `read` 睡着等数据。这就是第 08 章。
+4. 空的时候让 `read` 睡着等数据。这就是[第 08 章](../../../ch08_waiting/README.md)。
 
 回到：[第 07 章](../../README.md)

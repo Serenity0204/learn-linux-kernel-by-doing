@@ -147,7 +147,7 @@ bind to port 7000 fails: -95 (mytptool.c line 76, errno: Operation not supported
 ## 想更进一步
 
 - 没人监听时回 ICMP「端口不可达」（`icmp_send()`），让发送方的 `recv()` 得到错误。
-- 加序号和确认，做成可靠传输。想一想要加哪些定时器（第 23 章）、`close()` 时数据没发完怎么办。
+- 加序号和确认，做成可靠传输。想一想要加哪些定时器（[第 23 章](../../../ch23_bottom_half/README.md)）、`close()` 时数据没发完怎么办。
 - 用 RCU 换掉收包路径上的自旋锁（socket 要设 `SOCK_RCU_FREE`）。
 
 回到：[第 28 章](../../README.md)

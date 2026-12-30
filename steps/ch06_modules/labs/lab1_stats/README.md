@@ -101,7 +101,7 @@ env/lab test ch06/1 1     # fails for now
 
 **为什么**：这是内核里最常见的结构：核心模块提供注册接口，驱动模块插进来。
 
-**动手**：所有 `TODO(3)`：`Kbuild`、`lkdstat_table.c`、`lkdstat_main.c`、`lkduser.c`。表最多 4 项，用 `table_lock` 保护：它是一把互斥锁（mutex，第 21 章细讲），这里只需要会两个调用，读写 `slots[]` 之前 `mutex_lock(&table_lock)`，之后 `mutex_unlock(&table_lock)`，每条返回路径都不能漏掉解锁。重名返回 `-EEXIST`，满了返回 `-ENOSPC`。`report` 的每行格式写在注释里；往 sysfs 缓冲区追加用 `sysfs_emit_at()`。
+**动手**：所有 `TODO(3)`：`Kbuild`、`lkdstat_table.c`、`lkdstat_main.c`、`lkduser.c`。表最多 4 项，用 `table_lock` 保护：它是一把互斥锁（mutex，[第 21 章](../../../ch21_mutex_rcu/README.md)细讲），这里只需要会两个调用，读写 `slots[]` 之前 `mutex_lock(&table_lock)`，之后 `mutex_unlock(&table_lock)`，每条返回路径都不能漏掉解锁。重名返回 `-EEXIST`，满了返回 `-ENOSPC`。`report` 的每行格式写在注释里；往 sysfs 缓冲区追加用 `sysfs_emit_at()`。
 
 **你应该看到**：`✓ 第 3 步：两个源文件、导出符号与名字空间`。起始代码是：
 
