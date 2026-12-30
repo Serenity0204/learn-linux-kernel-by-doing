@@ -37,7 +37,8 @@ gdb)   echo "In another terminal: gdb-multiarch $KBUILD/vmlinux -ex 'target remo
        boot "$(realpath "${2:-.}")" "" -gdb "tcp::${GDBPORT:-1234}" -S ;;
 run)   shift; dir=.; [ "$1" = -d ] && { dir=$2; shift 2; }
        dir=$(realpath "$dir"); rm -f "$dir/.vm-exit"
-       printf '%s\n' "$*" > "$dir/.vm-run"; trap 'rm -f "$dir/.vm-run" "$dir/.vm-exit"' EXIT
+       # The sleep lets the console send the last lines: poweroff -f drops what is still queued.
+       printf '(\n%s\n)\ncode=$?; sleep 0.5; exit $code\n' "$*" > "$dir/.vm-run"; trap 'rm -f "$dir/.vm-run" "$dir/.vm-exit"' EXIT
        export IMAGE INITRD ROOTFS QEMU_ARGS SMP MEM KARGS; export -f boot
        timeout --foreground "${TIMEOUT:-300}" bash -c 'boot "$0" "quiet loglevel=${LOGLEVEL:-4}"' "$dir" < /dev/null | tr -d '\r' | sed '/reboot: Power down/d' || true
        [ -f "$dir/.vm-exit" ] || { echo "the VM stopped before the command finished (panic or timeout)" >&2; exit 125; }

@@ -83,7 +83,8 @@ step4() {
 	size=$(( $(mib) - 24 ))
 	user/eat $size > /tmp/eat &
 	eater=$!
-	for i in $(seq 100); do
+	# up to two minutes: under KASAN eat needs more than 20 s
+	for i in $(seq 600); do
 		grep -q ready /tmp/eat && break
 		sleep 0.2
 	done
