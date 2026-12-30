@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一个 eBPF 程序从 C 到运行</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">上面在用户态，下面在内核；中间只有一个系统调用 bpf()</text>
+<rect x="32" y="92" width="1136" height="190" rx="12" fill="#EFF8FE"/>
+<text x="48" y="118" font-size="15" fill="#0284C7" text-anchor="start" font-weight="700" xml:space="preserve">用户态</text>
+<rect x="32" y="318" width="1136" height="224" rx="12" fill="#F6F2FF"/>
+<text x="48" y="344" font-size="15" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">内核</text>
+<rect x="56" y="150" width="180" height="66" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="146" y="178.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x.bpf.c</text>
+<text x="146" y="199.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">受限的 C</text>
+<polyline points="238,183 296,183" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="267" y="175" font-size="13" fill="#0284C7" text-anchor="middle" xml:space="preserve">clang</text>
+<rect x="298" y="150" width="200" height="66" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="398" y="178.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x.bpf.o</text>
+<text x="398" y="199.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">BPF 字节码 ＋ BTF</text>
+<polyline points="500,183 570,183" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="535" y="175" font-size="13" fill="#0284C7" text-anchor="middle" xml:space="preserve">libbpf</text>
+<rect x="572" y="134" width="270" height="98" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="707" y="178.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">CO-RE 重定位</text>
+<text x="707" y="199.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">按目标内核的 BTF 改字段偏移</text>
+<rect x="900" y="150" width="244" height="66" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1022" y="178.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">加载器</text>
+<text x="1022" y="199.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">读 map 和 ring buffer</text>
+<polyline points="707,236 707,340" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="720" y="304" font-size="13" fill="#0284C7" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">bpf(BPF_PROG_LOAD)</text>
+<rect x="572" y="344" width="270" height="70" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="707" y="374.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">验证器（verifier）</text>
+<text x="707" y="395.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">走遍每条路径，证明安全</text>
+<polyline points="570,379 500,379" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="535" y="371" font-size="13" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">通过</text>
+<rect x="298" y="344" width="200" height="70" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="398" y="374.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">JIT</text>
+<text x="398" y="395.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">翻译成 ARM64 指令</text>
+<polyline points="296,379 238,379" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="56" y="344" width="180" height="70" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="146" y="374.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">挂到挂载点</text>
+<text x="146" y="395.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">fentry、tp、kprobe</text>
+<polyline points="146,416 146,456" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="56" y="458" width="180" height="66" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="146" y="496.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">事件发生，运行</text>
+<polyline points="238,491 508,491" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="373" y="483" font-size="13" fill="#7C3AED" text-anchor="middle" xml:space="preserve">helper 和 kfunc</text>
+<rect x="510" y="458" width="270" height="66" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="645" y="486.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">map、ring buffer</text>
+<text x="645" y="507.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">两边都能读写的数据</text>
+<polyline points="782,491 1022,491 1022,220" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="1034" y="300" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">结果</text>
+<rect x="900" y="344" width="100" height="70" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="950" y="374.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">拒绝</text>
+<text x="950" y="395.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">附日志</text>
+<polyline points="844,379 898,379" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">安全靠加载时的静态证明，不靠运行时拦截；通过了就以本机指令全速运行</text>
+</svg>

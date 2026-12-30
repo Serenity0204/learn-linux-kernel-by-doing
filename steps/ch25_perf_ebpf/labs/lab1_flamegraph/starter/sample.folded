@@ -1,0 +1,3 @@
+load;_start;__libc_start_main_impl;__libc_start_call_main;main;main;__libc_write 3
+load;_start;__libc_start_main_impl;__libc_start_call_main;main;main;__libc_write;el0t_64_sync;el0t_64_sync_handler;el0_svc;do_el0_svc;invoke_syscall.constprop.0;__arm64_sys_write;ksys_write;vfs_write;hot_write;record_describe.constprop.0;scnprintf;vsnprintf;number 2
+load;_start;__libc_start_main_impl;__libc_start_call_main;main;main;__libc_write;el0t_64_sync;el0t_64_sync_handler;el0_svc;do_el0_svc;invoke_syscall.constprop.0;__arm64_sys_write;ksys_write;vfs_write;record_checksum 1

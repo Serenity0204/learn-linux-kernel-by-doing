@@ -1,0 +1,9 @@
+#!/usr/bin/env bpftrace
+/*
+ * TODO(2): a histogram, in @ns, of the time each vfs_write() of a process
+ * named "work" takes. You need one probe at the entry and one at the return.
+ * Leave nothing but @ns behind.
+ */
+BEGIN
+{
+}

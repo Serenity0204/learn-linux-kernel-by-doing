@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">ARM64 沿帧记录往回走，叶子函数会漏掉一层</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">帧记录是栈上的两个 8 字节：上一个帧记录的地址（旧 x29），返回地址（x30）</text>
+<text x="300" y="108" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">内核栈（上面是高地址）</text>
+<text x="48" y="155" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">ksys_write() 的帧记录</text>
+<rect x="300" y="128" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="395" y="154.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">旧 x29</text>
+<rect x="490" y="128" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="585" y="154.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回到 __arm64_sys_write</text>
+<text x="48" y="241" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">vfs_write() 的帧记录</text>
+<rect x="300" y="214" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="395" y="240.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">旧 x29</text>
+<rect x="490" y="214" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="585" y="240.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回到 ksys_write</text>
+<text x="48" y="327" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">hot_write() 的帧记录</text>
+<rect x="300" y="300" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="395" y="326.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">旧 x29</text>
+<rect x="490" y="300" width="190" height="44" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="585" y="326.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">返回到 vfs_write</text>
+<polyline points="300,322 276,322 276,254 296,254" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="300,236 276,236 276,168 296,168" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="48" y="410" width="430" height="70" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="263" y="440.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">record_checksum() 正在运行</text>
+<text x="263" y="461.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">叶子函数：不调别人，没建自己的帧记录</text>
+<rect x="560" y="410" width="130" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="625" y="431.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">pc</text>
+<rect x="560" y="448" width="130" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="625" y="469.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x29</text>
+<rect x="560" y="486" width="130" height="32" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="625" y="507.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x30 (lr)</text>
+<polyline points="558,426 482,426" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="558,464 520,464 520,372 395,372 395,348" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="714" y="506" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">返回到 hot_write</text>
+<rect x="780" y="108" width="388" height="320" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="974" y="138" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">perf 记下的调用链</text>
+<rect x="800" y="156" width="180" height="38" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="890" y="179.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">record_checksum</text>
+<text x="994" y="180" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">来自 pc</text>
+<rect x="800" y="208" width="180" height="38" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="890" y="231.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">hot_write</text>
+<text x="994" y="232" font-size="13" fill="#DC2F45" text-anchor="start" xml:space="preserve">只在 x30 里：漏掉</text>
+<rect x="800" y="260" width="180" height="38" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="890" y="283.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">vfs_write</text>
+<text x="994" y="284" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">来自第 1 个帧记录</text>
+<rect x="800" y="312" width="180" height="38" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="890" y="335.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ksys_write</text>
+<text x="994" y="336" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">来自第 2 个</text>
+<rect x="800" y="364" width="180" height="38" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="890" y="387.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">__arm64_sys_write</text>
+<text x="994" y="388" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">来自第 3 个</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">x29 指着最近的帧记录；叶子函数没有记录时，它指着的是调用者的，调用者的名字就丢了</text>
+</svg>

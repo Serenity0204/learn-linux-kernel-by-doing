@@ -19,7 +19,7 @@
 | 它为什么死了 | oops 报告 | 出事时自动打印 |
 | 谁调用了谁，花了多久 | ftrace | 运行时开 |
 | 任意函数的参数和返回值 | kprobe | 运行时装，不改代码 |
-| 时间花在哪、按条件聚合 | perf、eBPF | 本章不讲 |
+| 时间花在哪、按条件聚合 | perf、eBPF | [第 25 章](../ch25_perf_ebpf/README.md) |
 | 机器已经崩了，事后翻内存 | kdump + crash | 本章不讲 |
 
 ---
@@ -547,4 +547,4 @@ WnR（第 6 位）是 0，读。DFSC = 0x07，level 3 translation fault：前三
 - ftrace 靠运行时改写函数入口的 NOP；tracepoint 靠 static key。
 - kprobe 处理函数在原子上下文里跑。
 
-上一章：第 23 章　｜　下一章：第 25 章
+上一章：第 23 章　｜　下一章：[第 25 章 perf 与 eBPF](../ch25_perf_ebpf/README.md)

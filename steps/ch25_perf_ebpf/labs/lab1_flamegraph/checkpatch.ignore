@@ -1,0 +1,1 @@
+PREFER_KERNEL_TYPES  user space programs use the C library types (stdint.h)

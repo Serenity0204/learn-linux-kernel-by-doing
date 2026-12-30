@@ -1,0 +1,83 @@
+load 
+	ffff80008094fb20 number
+	ffff800080954f9c vsnprintf
+	ffff800080955718 scnprintf
+	ffff800079540168 record_describe.constprop.0
+	ffff8000795402cc hot_write
+	ffff80008034e8f0 vfs_write
+	ffff80008034ec38 ksys_write
+	ffff80008034ece8 __arm64_sys_write
+	ffff8000800260b0 invoke_syscall.constprop.0
+	ffff800080026164 do_el0_svc
+	ffff800080959304 el0_svc
+	ffff80008095a470 el0t_64_sync_handler
+	ffff8000800115a0 el0t_64_sync
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+
+load 
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+
+load 
+	ffff800079540028 record_checksum
+	ffff80008034e8f0 vfs_write
+	ffff80008034ec38 ksys_write
+	ffff80008034ece8 __arm64_sys_write
+	ffff8000800260b0 invoke_syscall.constprop.0
+	ffff800080026164 do_el0_svc
+	ffff800080959304 el0_svc
+	ffff80008095a470 el0t_64_sync_handler
+	ffff8000800115a0 el0t_64_sync
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+
+load 
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+
+load 
+	ffff80008094fb20 number
+	ffff800080954f9c vsnprintf
+	ffff800080955718 scnprintf
+	ffff800079540168 record_describe.constprop.0
+	ffff8000795402cc hot_write
+	ffff80008034e8f0 vfs_write
+	ffff80008034ec38 ksys_write
+	ffff80008034ece8 __arm64_sys_write
+	ffff8000800260b0 invoke_syscall.constprop.0
+	ffff800080026164 do_el0_svc
+	ffff800080959304 el0_svc
+	ffff80008095a470 el0t_64_sync_handler
+	ffff8000800115a0 el0t_64_sync
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+
+load 
+	          41b3dc __libc_write
+	          4008e7 main
+	          4008e8 main
+	          400c98 __libc_start_call_main
+	          40103c __libc_start_main_impl
+	          400ab0 _start
+

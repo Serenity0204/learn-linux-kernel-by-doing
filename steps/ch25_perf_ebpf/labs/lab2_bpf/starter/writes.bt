@@ -1,0 +1,8 @@
+#!/usr/bin/env bpftrace
+/*
+ * TODO(1): for the processes named "work", count the calls of write() in
+ * @calls and add up the requested bytes in @bytes. Both are keyed by comm.
+ */
+BEGIN
+{
+}

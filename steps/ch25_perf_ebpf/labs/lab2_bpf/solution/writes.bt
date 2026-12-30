@@ -1,0 +1,8 @@
+#!/usr/bin/env bpftrace
+/* Calls of write() and requested bytes, for the processes named "work". */
+tracepoint:syscalls:sys_enter_write
+/comm == "work"/
+{
+	@calls[comm] = count();
+	@bytes[comm] = sum(args.count);
+}

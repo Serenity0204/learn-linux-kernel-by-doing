@@ -1,0 +1,2 @@
+# TODO(2): replace this line with the name of the function of hotlog.c, other than
+# hot_write itself, under which most samples were taken

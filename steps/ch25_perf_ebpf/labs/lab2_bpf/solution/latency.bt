@@ -1,0 +1,14 @@
+#!/usr/bin/env bpftrace
+/* How long vfs_write() takes for the processes named "work". */
+kprobe:vfs_write
+/comm == "work"/
+{
+	@start[tid] = nsecs;
+}
+
+kretprobe:vfs_write
+/@start[tid]/
+{
+	@ns = hist(nsecs - @start[tid]);
+	delete(@start[tid]);
+}
