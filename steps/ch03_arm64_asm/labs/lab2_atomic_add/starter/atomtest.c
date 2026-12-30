@@ -165,8 +165,8 @@ static int worker(void *data)
 		if (!(k % 4096))
 			cond_resched();
 	}
-	complete(&job->done);
-	return 0;
+	/* not complete() and return: rmmod may free this code right after */
+	kthread_complete_and_exit(&job->done, 0);
 }
 
 static int run_threads(fetch_add_fn fn, int *counter, atomic_t *mixed, u64 *sum_old)

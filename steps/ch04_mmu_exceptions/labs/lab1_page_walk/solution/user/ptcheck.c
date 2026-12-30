@@ -184,6 +184,8 @@ static void step2(void)
 		fail("pipe");
 	fflush(stdout);
 	pid = fork();
+	if (pid < 0)
+		fail("fork");
 	if (!pid) {
 		close(to_child[1]);
 		p[0] = 100;	/* copy on write */
@@ -397,6 +399,8 @@ static void step5(void)
 	fflush(stdout);
 	for (i = 0; i < 100; i++) {
 		pid = fork();
+		if (pid < 0)
+			fail("fork");
 		if (!pid) {
 			map_at(BASE, PAGE)[0] = 1;
 			_exit(0);
@@ -408,6 +412,8 @@ static void step5(void)
 
 	/* page tables that come and go */
 	pid = fork();
+	if (pid < 0)
+		fail("fork");	/* or kill(-1) below would hit everybody */
 	if (!pid) {
 		for (;;) {
 			char *p = map_at(BASE, 4UL << 20);
@@ -427,6 +433,8 @@ static void step5(void)
 	if (pipe(pipefd))
 		fail("pipe");
 	pid = fork();
+	if (pid < 0)
+		fail("fork");
 	if (!pid) {
 		char *p = map_at(BASE, big);
 

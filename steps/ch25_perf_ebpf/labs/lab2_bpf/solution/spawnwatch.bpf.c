@@ -28,14 +28,14 @@ int BPF_PROG(on_exec, struct task_struct *p, pid_t old_pid,
 {
 	char name[NAME_LEN] = {};
 	struct event *e;
-	u64 one = 1, *n;
+	u64 zero = 0, *n;
 
 	bpf_get_current_comm(name, sizeof(name));
+	/* create, then look up: two CPUs may see the same new name at once */
+	bpf_map_update_elem(&execs, name, &zero, BPF_NOEXIST);
 	n = bpf_map_lookup_elem(&execs, name);
 	if (n)
 		__sync_fetch_and_add(n, 1);
-	else
-		bpf_map_update_elem(&execs, name, &one, BPF_NOEXIST);
 
 	e = bpf_ringbuf_reserve(&events, sizeof(*e), 0);
 	if (!e)

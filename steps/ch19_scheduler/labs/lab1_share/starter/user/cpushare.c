@@ -84,8 +84,17 @@ int main(int argc, char **argv)
 		nice_of[i] = atoi(argv[i + 2]);
 		if (pipe(out[i]))
 			return 1;
-		if (!fork()) {
+		pid_t pid = fork();
+
+		if (pid < 0) {
+			perror("fork");
+			return 1;
+		}
+		if (!pid) {
 			char list[64] = "";
+
+			/* so that "go" reads end of file if the parent dies */
+			close(go[1]);
 
 			pin_to(TARGET_CPU);
 			set_nice(nice_of[i]);

@@ -178,8 +178,8 @@ static int producer(void *arg)
 		sent += n;
 		cond_resched();
 	}
-	complete(&produced);
-	return 0;
+	/* not complete() and return: rmmod may free this code right after */
+	kthread_complete_and_exit(&produced, 0);
 }
 
 static bool test_stream(void)

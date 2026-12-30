@@ -35,8 +35,8 @@ static int producer(void *unused)
 		cond_resched();
 	}
 	sent = seq;
-	complete(&producer_done);
-	return 0;
+	/* not complete() and return: rmmod may free this code right after */
+	kthread_complete_and_exit(&producer_done, 0);
 }
 
 static int consumer(void *unused)
@@ -56,8 +56,7 @@ static int consumer(void *unused)
 	}
 	received = next;
 	bad = errors;
-	complete(&consumer_done);
-	return 0;
+	kthread_complete_and_exit(&consumer_done, 0);
 }
 
 static int start(int (*fn)(void *), int cpu, const char *name)

@@ -188,7 +188,8 @@ static int mytp_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
 	}
 	if (!dport)
 		return -EINVAL;
-	if (len > 0xffff)
+	/* the length field has 16 bits, and IP adds its header */
+	if (len > 0xffff - sizeof(struct iphdr) - sizeof(*mh))
 		return -EMSGSIZE;
 
 	/* inet_sendmsg() has called get_port() for us if there was no port */

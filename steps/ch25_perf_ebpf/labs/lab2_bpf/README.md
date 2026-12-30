@@ -92,7 +92,7 @@ bpftrace writes.bt -c './user/work io'
 
 **为什么**：bpftrace 适合临时查问题；要做成工具，需要自己控制 map、输出和生命周期。
 
-**动手**：两个文件里的 `TODO(3)`。内核侧：map 定义用 `SEC(".maps")`、`__uint(type, ...)`、`__type(key, ...)`；名字用 `bpf_get_current_comm()` 取，缓冲区先清零（键按整个数组比较）；计数用 `bpf_map_lookup_elem()`、`bpf_map_update_elem()`、`__sync_fetch_and_add()`。用户侧：`bpf_map__get_next_key()` 和 `bpf_map__lookup_elem()`，map 是 `skel->maps.execs`。
+**动手**：两个文件里的 `TODO(3)`。内核侧：map 定义用 `SEC(".maps")`、`__uint(type, ...)`、`__type(key, ...)`；名字用 `bpf_get_current_comm()` 取，缓冲区先清零（键按整个数组比较）；计数用 `bpf_map_lookup_elem()`、`bpf_map_update_elem()`、`__sync_fetch_and_add()`。新名字要先用 `BPF_NOEXIST` 插入 0、再查找、再加：两个 CPU 可能同时遇到它，直接插入 1 会丢掉一次。用户侧：`bpf_map__get_next_key()` 和 `bpf_map__lookup_elem()`，map 是 `skel->maps.execs`。
 
 `spawnwatch <命令>` 先挂载，再启动命令，等它结束后读结果，所以不会漏事件，也不靠睡眠对时。
 

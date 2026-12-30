@@ -95,6 +95,11 @@ int main(int argc, char **argv)
 
 	for (i = 0; i < hogs; i++) {
 		pid[i] = fork();
+		if (pid[i] < 0) {
+			/* kill(-1, ...) below would mean "everybody" */
+			perror("fork");
+			return 1;
+		}
 		if (!pid[i]) {
 			prctl(PR_SET_PDEATHSIG, SIGKILL);
 			for (;;)
