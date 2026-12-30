@@ -53,7 +53,7 @@ gdb-multiarch -iex "add-auto-load-safe-path $LKD_WORK" \
 **你应该看到**（`out.log`）：
 
 ```
-Breakpoint 1 at 0xffff800080910a28: file .../linux/init/main.c, line 884.
+Breakpoint 1 at 0xffff800080b30a28: file .../linux/init/main.c, line 884.
 
 Thread 1 hit Breakpoint 1, start_kernel () at .../linux/init/main.c:884
 ```
@@ -76,7 +76,7 @@ Thread 1 hit Breakpoint 1, start_kernel () at .../linux/init/main.c:884
 
 ```
 #0  start_kernel () at .../linux/init/main.c:884
-#1  0xffff800080918ac0 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
+#1  0xffff800080b396e8 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
 Backtrace stopped: previous frame identical to this frame (corrupt stack?)
 ```
 
@@ -95,7 +95,7 @@ Backtrace stopped: previous frame identical to this frame (corrupt stack?)
 **你应该看到**：
 
 ```
-0xffff80008073d260 <linux_banner>:	"Linux version 6.18.71 (root@vm) (aarch64-linux-gnu-gcc ...) #2 SMP PREEMPT ...\n"
+0xffff8000808f2f60 <linux_banner>:	"Linux version 6.18.71 (root@vm) (aarch64-linux-gnu-gcc ...) #7 SMP PREEMPT ...\n"
 ```
 
 ---
@@ -111,7 +111,7 @@ Backtrace stopped: previous frame identical to this frame (corrupt stack?)
 **你应该看到**：
 
 ```
-Thread 1 hit Breakpoint 2, run_init_process (init_filename=0xffff8000808368f0 "/init") at .../linux/init/main.c:1366
+Thread 1 hit Breakpoint 2, run_init_process (init_filename=0xffff800080a32188 "/init") at .../linux/init/main.c:1366
 current: pid=1 comm=swapper/0
 ```
 
@@ -173,7 +173,7 @@ answer: tasks=<n> kthreadd_children=<m>
 **你应该看到**（本环境实测的一次）：
 
 ```
-answer: tasks=49 kthreadd_children=46
+answer: tasks=55 kthreadd_children=52
 ```
 
 剩下 3 个是谁？在循环里打印 `$t->pid` 和 `$t->comm` 就知道了。

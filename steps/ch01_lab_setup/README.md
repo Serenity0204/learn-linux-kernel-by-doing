@@ -61,15 +61,15 @@ env/vm shell                      # boot
 | 脚本 | 做什么 | 时间 |
 |---|---|---|
 | `env/setup.sh` | 用 apt 装交叉编译器、QEMU、`gdb-multiarch` 和编内核要的工具 | 看网速（未计时） |
-| `env/build-kernel.sh` | 第一次时 `git clone --depth 1` 下载 6.18.71 源码；配置；编译 | 编译约 4 分钟（4 核），下载另计 |
+| `env/build-kernel.sh` | 第一次时 `git clone --depth 1` 下载 6.18.71 源码；配置；编译 | 编译约 6 分钟（4 核），下载另计 |
 | `env/make-rootfs.sh` | 下载静态链接的 busybox，打成 initramfs | 本环境约 3 秒 |
-| `env/vm shell [目录]` | 启动虚拟机，把目录（默认当前目录）挂到 `/mnt` | 内核启动不到 1 秒 |
+| `env/vm shell [目录]` | 启动虚拟机，把目录（默认当前目录）挂到 `/mnt` | 内核启动约一秒 |
 
 所有生成的东西都在 `$LKD_WORK`（不设就是 `~/lkd-work`），仓库里保持干净。建议把 `export` 那行写进 `~/.bashrc`。本环境用 `du -sh` 量到的大小：
 
 ```
 2.0G	linux                 # kernel source
-1.3G	build-base            # build folder
+1.6G	build-base            # build folder
 988K	initramfs.cpio.gz
 ```
 
@@ -77,7 +77,7 @@ env/vm shell                      # boot
 
 ```
 # uname -a
-Linux lkd 6.18.71 #2 SMP PREEMPT Mon Dec 28 15:38:09 UTC 2026 aarch64 GNU/Linux
+Linux lkd 6.18.71 #7 SMP PREEMPT Tue Dec 29 07:10:27 UTC 2026 aarch64 GNU/Linux
 ```
 
 `aarch64` 表示这是一台 ARM64 机器，哪怕你的主机是 x86。**离开虚拟机**：输入 `poweroff -f`；卡死时先按 `Ctrl-A`，松开，再按 `X`。
@@ -104,7 +104,7 @@ Makefile 直接拿这个值挑文件，例如 `fs/9p/Makefile` 里是 `obj-$(CON
 2. `scripts/kconfig/merge_config.sh`：把**配置片段（fragment）**`env/configs/base.config` 合进去。片段只列你关心的几十行。
 3. `make olddefconfig`：按依赖关系补齐其余选项。
 
-本环境得到的 `.config` 有 764 项 `=y`，0 项 `=m`。
+本环境得到的 `.config` 有 936 项 `=y`，0 项 `=m`。以后片段里加了选项，这个数和下一节的大小、地址都会跟着变，以你自己看到的为准。
 
 ### 依赖不满足会怎样
 
@@ -135,16 +135,16 @@ CONFIG_NET=y
 
 | 文件（在 `$LKD_WORK/build-base/`） | 大小 | 是什么 | 谁用 |
 |---|---|---|---|
-| `vmlinux` | 153 MB | ELF 格式的完整内核，带调试信息 | GDB |
-| `arch/arm64/boot/Image` | 13 MB | 去掉 ELF 外壳和调试信息的纯内存映像 | QEMU 启动它 |
-| `System.map` | 2.1 MB | 一张「地址　类型　名字」的符号表 | 人查地址 |
-| `*.ko` | 第 07 章 lab 的 starter 是 147 KB | 可加载模块 | `insmod` |
+| `vmlinux` | 208 MB | ELF 格式的完整内核，带调试信息 | GDB |
+| `arch/arm64/boot/Image` | 16 MB | 去掉 ELF 外壳和调试信息的纯内存映像 | QEMU 启动它 |
+| `System.map` | 2.7 MB | 一张「地址　类型　名字」的符号表 | 人查地址 |
+| `*.ko` | 第 07 章 lab 的 starter 是 152 KB | 可加载模块 | `insmod` |
 
-`vmlinux` 里大部分是调试信息：用 `strip` 去掉后本环境只剩 13 MB。`System.map` 里能直接查到启动路上的函数：
+`vmlinux` 里大部分是调试信息：用 `strip` 去掉后本环境只剩 16 MB。`System.map` 里能直接查到启动路上的函数：
 
 ```
 $ grep -w start_kernel $LKD_WORK/build-base/System.map
-ffff800080910a28 T start_kernel
+ffff800080b30a28 T start_kernel
 ```
 
 ### 交叉编译
@@ -253,22 +253,22 @@ if (unlikely(is_global_init(tsk)))
 亲手试一下：加命令行参数 `rdinit=/bin/true`，让第一个程序立刻结束。本环境的输出：
 
 ```
-[    0.502316] Run /bin/true as init process
-[    0.551679] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
-[    0.552390] CPU: 1 UID: 0 PID: 1 Comm: true Not tainted 6.18.71 #2 PREEMPT 
-[    0.552826] Hardware name: linux,dummy-virt (DT)
-[    0.553272] Call trace:
-[    0.553598]  show_stack+0x1c/0x30 (C)
+[    1.291194] Run /bin/true as init process
+[    1.398596] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+[    1.399936] CPU: 1 UID: 0 PID: 1 Comm: true Not tainted 6.18.71 #7 PREEMPT 
+[    1.400603] Hardware name: linux,dummy-virt (DT)
+[    1.401183] Call trace:
+[    1.401827]  show_stack+0x1c/0x30 (C)
 ...
-[    0.554832]  panic+0x50/0x58
-[    0.554938]  do_exit+0x84c/0x978
+[    1.404575]  panic+0x50/0x58
+[    1.404796]  do_exit+0x874/0x9a0
 ```
 
 ### 第一次看 panic，按这个顺序
 
 1. `Kernel panic - not syncing:` 后面那句：直接原因。
 2. `PID:` 和 `Comm:`：出事时谁在跑。
-3. `Call trace:`：从下往上是调用顺序。`do_exit+0x84c/0x978` 表示在 `do_exit` 里偏移 `0x84c` 处，函数总长 `0x978`。
+3. `Call trace:`：从下往上是调用顺序。`do_exit+0x874/0x9a0` 表示在 `do_exit` 里偏移 `0x874` 处，函数总长 `0x9a0`。
 4. 往上翻：真正的线索常常在 panic **之前**几行。
 
 ---
@@ -294,7 +294,7 @@ gdb-multiarch -iex "add-auto-load-safe-path $LKD_WORK" \
 Thread 1 hit Breakpoint 1, start_kernel () at .../linux/init/main.c:884
 (gdb) bt
 #0  start_kernel () at .../linux/init/main.c:884
-#1  0xffff800080918ac0 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
+#1  0xffff800080b396e8 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
 (gdb) print init_task.comm
 $1 = "swapper\000\000\000\000\000\000\000\000"
 ```
@@ -310,7 +310,7 @@ $1 = "swapper\000\000\000\000\000\000\000\000"
 停在 `run_init_process` 看调用栈，会见到：
 
 ```
-#1  0xffff8000806b75f4 in kernel_init (unused=<optimized out>) at .../linux/init/main.c:1482
+#1  0xffff8000808585f0 in kernel_init (unused=<optimized out>) at .../linux/init/main.c:1482
 ```
 
 内核用 `-O2` 编译（`CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y`），有些变量只活在寄存器里，用完就被覆盖了。单步时行号前后跳也是同一个原因。主线内核**没有 `-O0` 选项**。对策：往上下层栈帧找同一个值、打印全局结构体，或看反汇编 `disassemble`。
@@ -370,7 +370,7 @@ env/vm run 'uname -a; cat /proc/cmdline; ls /'
 ```
 
 ```
-Linux lkd 6.18.71 #2 SMP PREEMPT Mon Dec 28 15:38:09 UTC 2026 aarch64 GNU/Linux
+Linux lkd 6.18.71 #7 SMP PREEMPT Tue Dec 29 07:10:27 UTC 2026 aarch64 GNU/Linux
 console=ttyAMA0 nokaslr panic=-1 quiet loglevel=4
 bin      etc      linuxrc  proc     sbin     tmp
 dev      init     mnt      root     sys      usr
@@ -437,17 +437,17 @@ dev      init     mnt      root     sys      usr
 
 ## 15. 练习
 
-1. `System.map` 里 `_text` 是 `ffff800080000000`，`start_kernel` 是 `ffff800080910a28`。它离内核开头多远？约多少 MB？
+1. `System.map` 里 `_text` 是 `ffff800080000000`，`start_kernel` 是 `ffff800080b30a28`。它离内核开头多远？约多少 MB？
 2. 片段里写了 `CONFIG_9P_FS=m`，`CONFIG_NET_9P=y`。`9p` 的代码最后在哪里？
 3. `/init` 里最后一行如果是 `exec sh`，在 shell 里输入 `exit` 会怎样？
 4. 不加 `-S` 只加 `-s` 启动 QEMU，连上 GDB 后对 `start_kernel` 下断点，会停住吗？
 
 <details><summary>答案</summary>
 
-1. `0x910a28` = 9505320 字节，约 9.1 MB。
+1. `0xb30a28` = 11733544 字节，约 11.2 MiB。
 2. 编成模块 `9p.ko`。要先加载它（根文件系统里也得有它），才能挂共享目录。本书片段没有这样做。
 3. `exec` 让 shell 顶替了 PID 1，`exit` 就是 PID 1 退出，内核 panic。`env/init` 用循环启动 shell 就是为了避免这个。
-4. 通常不会。启动不到一秒，等你连上时 `start_kernel` 早已执行过，而它只执行一次。
+4. 通常不会。启动只要约一秒，等你连上时 `start_kernel` 早已执行过，而它只执行一次。
 </details>
 
 ---

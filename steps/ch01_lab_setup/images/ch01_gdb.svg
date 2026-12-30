@@ -31,15 +31,15 @@
 <text x="680" y="216" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">客户机内存里的内核代码（每格一个函数）</text>
 <rect x="760" y="232" width="360" height="46" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
 <text x="776" y="261" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">primary_entry</text>
-<text x="1106" y="261" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…808fc088</text>
+<text x="1106" y="261" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…80b2b088</text>
 <rect x="760" y="288" width="360" height="46" rx="6" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
 <text x="776" y="317" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">start_kernel</text>
-<text x="1106" y="317" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…80910a28</text>
+<text x="1106" y="317" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…80b30a28</text>
 <circle cx="730" cy="311" r="14" fill="#DC2F45"/>
 <text x="730" y="350" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">断点</text>
 <rect x="760" y="344" width="360" height="46" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
 <text x="776" y="373" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">__primary_switched</text>
-<text x="1106" y="373" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…80918a38</text>
+<text x="1106" y="373" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…80b39660</text>
 <polyline points="850,176 850,188 1144,188 1144,311 1124,311" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
 <text x="909" y="436" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">-S：上电先冻住，等 GDB 说继续</text>
 <text x="909" y="462" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">-s：在 1234 端口开 GDB 服务</text>
