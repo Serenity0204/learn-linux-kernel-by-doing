@@ -1,0 +1,15 @@
+# 地址和数值写十六进制（0x 可有可无）；多个值用空格隔开。
+
+# 第 1 步：栈里有几个字落在代码区（内核的 _stext.._etext，或模块某个函数内部）
+candidates=
+
+# 第 2 步：调用链，从出错的函数写到 do_one_initcall，函数名用空格隔开
+chain=
+# 返回地址各存放在栈的哪个地址。chain 有几个函数，这里就有几个减一个地址：
+# 第一个是出错函数的返回地址在哪里，最后一个是指回 do_one_initcall 的那个
+ret_slots=
+
+# 第 3 步：lkdx_request 收到的第一个参数 req_id；
+# lkdx_read 或 lkdx_write 当作第一个参数传给下一层的 sector
+req_id=
+sector=

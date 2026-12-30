@@ -1,0 +1,4 @@
+# like a kernel built with ftrace (-pg): a value that lives across a call sits in a
+# callee-saved register or in the stack frame, never in a register the callee happens not to use
+ccflags-y += -fno-ipa-ra
+obj-m := lkdx.o

@@ -507,4 +507,4 @@ CPU 只忙了约 10 ms，其余在等。火焰图帮不上大忙，应该用调�
 - BTF ＋ CO-RE 让一次编译适配多个内核；内核函数和记录点仍不是稳定接口。
 - 跟踪有代价：能在内核里汇总，就别把每个事件送出来。
 
-上一章：[第 24 章 printk、oops 与 ftrace](../ch24_oops_ftrace/README.md)　｜　下一章：第 26 章 kdump 与 crash
+上一章：[第 24 章 printk、oops 与 ftrace](../ch24_oops_ftrace/README.md)　｜　下一章：[第 26 章 kdump 与 crash](../ch26_kdump_crash/README.md)

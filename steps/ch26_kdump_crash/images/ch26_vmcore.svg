@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="568" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">vmcore 就是一个 ELF 核心转储文件</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">本章 lab 抓到的一份：384 MiB 的虚拟机，除去 128 MiB 预留区</text>
+<text x="32" y="112" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">文件里的内容（从文件头到文件尾）</text>
+<rect x="32" y="126" width="150" height="76" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="107" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">ELF 头</text>
+<text x="107" y="180.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">类型 CORE</text>
+<rect x="186" y="126" width="270" height="76" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="321" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">PT_NOTE</text>
+<text x="321" y="180.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">寄存器＋vmcoreinfo</text>
+<rect x="460" y="126" width="180" height="76" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="550" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">PT_LOAD</text>
+<text x="550" y="180.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">内核镜像 21 MiB</text>
+<rect x="644" y="126" width="400" height="76" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="844" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">PT_LOAD</text>
+<text x="844" y="180.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">线性映射的前段 248 MiB</text>
+<rect x="1048" y="126" width="120" height="76" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1108" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">PT_LOAD</text>
+<text x="1108" y="180.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">后段 8 MiB</text>
+<rect x="32" y="244" width="540" height="216" rx="12" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="302" y="274" font-size="16" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">NT_PRSTATUS：每个 CPU 一份</text>
+<text x="56" y="306" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">崩溃那一刻的 x0–x30、sp、pc、pstate</text>
+<text x="56" y="334" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">和当时运行的任务的 pid</text>
+<text x="56" y="374" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">崩溃的 CPU 存自己的现场；</text>
+<text x="56" y="400" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">其他 CPU 被它用中断叫停时各自保存。</text>
+<rect x="612" y="244" width="556" height="216" rx="12" fill="#FFFFFF" stroke="#B7860B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="890" y="274" font-size="16" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">VMCOREINFO：读懂内存的“说明书”</text>
+<text x="636" y="306" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">OSRELEASE=6.18.71</text>
+<text x="636" y="334" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">BUILD-ID=188367fec432…</text>
+<text x="636" y="362" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">PAGESIZE=4096</text>
+<text x="636" y="390" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">SYMBOL(_stext)=ffff800080010000</text>
+<text x="636" y="418" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">KERNELOFFSET=0</text>
+<text x="1144" y="306" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">哪个内核</text>
+<text x="1144" y="334" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">对版本用</text>
+<text x="1144" y="418" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">KASLR 偏移</text>
+<rect x="32" y="500" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="528" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">vmcore 只有内存和寄存器；类型、行号、结构体长什么样，要靠带调试信息的 vmlinux</text>
+</svg>

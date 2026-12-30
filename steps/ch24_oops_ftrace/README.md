@@ -20,7 +20,7 @@
 | 谁调用了谁，花了多久 | ftrace | 运行时开 |
 | 任意函数的参数和返回值 | kprobe | 运行时装，不改代码 |
 | 时间花在哪、按条件聚合 | perf、eBPF | [第 25 章](../ch25_perf_ebpf/README.md) |
-| 机器已经崩了，事后翻内存 | kdump + crash | 本章不讲 |
+| 机器已经崩了，事后翻内存 | kdump + crash | [第 26 章](../ch26_kdump_crash/README.md) |
 
 ---
 

@@ -70,7 +70,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 23 | softirq、tasklet、workqueue、定时器 | [完成](steps/ch23_bottom_half/README.md) |
 | 24 | printk、oops、ftrace | [完成](steps/ch24_oops_ftrace/README.md) |
 | 25 | perf 与 eBPF | [完成](steps/ch25_perf_ebpf/README.md) |
-| 26 | kdump 与 crash | 写作中 |
+| 26 | kdump 与 crash | [完成](steps/ch26_kdump_crash/README.md) |
 | 27 | VFS、文件系统、块层 | [完成](steps/ch27_vfs_block/README.md) |
 | 28 | 网络 | 写作中 |
 | 29 | 容器与虚拟化 | 写作中 |

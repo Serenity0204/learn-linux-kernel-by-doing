@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">现场坏了，就别让现场里的人拍照</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">kdump 事先留一间锁好的小屋，出事时换一个没受伤的内核来取证</text>
+<rect x="32" y="96" width="790" height="350" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="52" y="126" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">出事的大楼：原来的内核占用的内存（它已经信不过）</text>
+<rect x="60" y="150" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="142.5" y="201.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">进程的栈</text>
+<rect x="250" y="150" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="332.5" y="201.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">task_struct</text>
+<rect x="440" y="150" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="522.5" y="201.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">slab 对象</text>
+<rect x="630" y="150" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="712.5" y="201.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">锁</text>
+<rect x="60" y="270" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="142.5" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">页表</text>
+<rect x="250" y="270" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="332.5" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">模块代码</text>
+<rect x="440" y="270" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="522.5" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">内核日志</text>
+<rect x="630" y="270" width="165" height="92" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="712.5" y="321.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">页缓存</text>
+<polyline points="150,150 175,185 160,205 190,242" fill="none" stroke="#DC2F45" stroke-width="3"/>
+<polyline points="505,150 480,190 515,212 500,242" fill="none" stroke="#DC2F45" stroke-width="3"/>
+<text x="427" y="412" font-size="15" fill="#5B6B82" text-anchor="middle" xml:space="preserve">一个字节都不改，原样当证物</text>
+<rect x="860" y="96" width="308" height="350" rx="12" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1014" y="126" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">预留的小屋 crashkernel=</text>
+<circle cx="940" cy="196" r="16.9" fill="#F8C9A0" stroke="#0E9F6E" stroke-width="1.8"/>
+<path d="M914 255.8 q0 -36.4 26 -36.4 q26 0 26 36.4 z" fill="#0E9F6E"/>
+<rect x="990" y="206" width="84" height="56" rx="8" fill="#1E293B"/>
+<circle cx="1032" cy="234" r="19" fill="#D3EEFC" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="1014" y="300" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">捕获内核＋小根文件系统</text>
+<text x="1014" y="326" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">平时锁着，谁也不用</text>
+<rect x="886" y="352" width="256" height="64" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="1014" y="379.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">照片：vmcore</text>
+<text x="1014" y="400.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">带回自己的电脑慢慢看</text>
+<polyline points="822,214 858,214" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">取证的工具要事先装好、放在出事者碰不到的地方：崩溃之后再装就晚了</text>
+</svg>

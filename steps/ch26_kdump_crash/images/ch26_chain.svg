@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">顺着指针走：从一个寄存器查到三个线程</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">lab 26/1 的镜像：崩溃的、释放对象的、等锁的</text>
+<rect x="32" y="110" width="270" height="76" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="167" y="143.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">lkd_audit（pid 234）</text>
+<text x="167" y="164.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">崩在 lkd_audit_one</text>
+<text x="167" y="214" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x19 = 0xffff0000028d4000</text>
+<polyline points="167,228 167,272" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<rect x="32" y="276" width="560" height="98" rx="8" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="48" y="302" font-size="14" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">这个对象：全是 0x6b（已经释放）</text>
+<rect x="48" y="316" width="74" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="85" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="122" y="316" width="74" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="159" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">node</text>
+<rect x="196" y="316" width="74" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="233" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">id</text>
+<rect x="270" y="316" width="74" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="307" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">ops</text>
+<rect x="344" y="316" width="116" height="40" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.4"/>
+<text x="402" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">alloc</text>
+<rect x="460" y="316" width="116" height="40" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.4"/>
+<text x="518" y="340.68" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">free</text>
+<text x="402" y="306" font-size="13" fill="#B7860B" text-anchor="middle" xml:space="preserve">对象后面的记录</text>
+<polyline points="518,356 518,430" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<text x="524" y="402" font-size="13" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">pid=235, addr=lkd_expire_one</text>
+<rect x="390" y="434" width="270" height="76" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="525" y="467.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">lkd_expire（pid 235）</text>
+<text x="525" y="488.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">D 状态：wait_for_completion</text>
+<rect x="850" y="270" width="318" height="110" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="1009" y="320.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">store.lock（mutex）</text>
+<text x="1009" y="341.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">owner 指向 pid 235 的 task_struct</text>
+<polyline points="850,375 662,450" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="766" y="434" font-size="13" fill="#7C3AED" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">owner</text>
+<rect x="850" y="434" width="318" height="76" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="1009" y="467.76" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">lkd_stats（pid 236）</text>
+<text x="1009" y="488.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">D 状态：mutex_lock</text>
+<polyline points="1009,434 1009,384" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="1019" y="414" font-size="13" fill="#64748B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">wait_list</text>
+<rect x="380" y="110" width="788" height="76" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="774" y="143.76" font-size="16" fill="#1E293B" text-anchor="middle" xml:space="preserve">没有任何一条日志提到 pid 235 和 236</text>
+<text x="774" y="164.76" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">它们只能从内存里找出来</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">每一步都是“读出一个指针，问它指向什么”：寄存器 → 对象 → 记录 → 任务 → 锁 → 等待者</text>
+</svg>

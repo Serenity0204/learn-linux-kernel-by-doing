@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="698" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">x86_64 的栈：返回地址混在旧垃圾里</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">lab 26/2 的一份现场；地址从低（RSP）到高，每格 8 字节，只写了低位</text>
+<text x="178" y="112" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…c90</text>
+<rect x="190" y="92" width="250" height="30" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.4"/>
+<text x="315" y="112" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">f579d844</text>
+<text x="456" y="112" font-size="14" fill="#B7860B" text-anchor="start" xml:space="preserve">submit 压的 %rbx</text>
+<text x="178" y="145" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…c98</text>
+<rect x="190" y="125" width="250" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="315" y="145" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a000016a</text>
+<text x="456" y="145" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">返回 lkdx_direct+0x4a</text>
+<text x="178" y="178" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…cb0</text>
+<rect x="190" y="158" width="250" height="30" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="315" y="178" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a0000086</text>
+<text x="456" y="178" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">旧值：prepare 留下的</text>
+<text x="178" y="211" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…cb8</text>
+<rect x="190" y="191" width="250" height="30" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.4"/>
+<text x="315" y="211" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">9372b442</text>
+<text x="456" y="211" font-size="14" fill="#B7860B" text-anchor="start" xml:space="preserve">direct 压的 %rbx ＝ sector</text>
+<text x="178" y="244" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…</text>
+<rect x="190" y="224" width="250" height="30" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="315" y="244" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">⋮</text>
+<text x="456" y="244" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve"></text>
+<text x="178" y="277" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…ce0</text>
+<rect x="190" y="257" width="250" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="315" y="277" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a00001e2</text>
+<text x="456" y="277" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">返回 lkdx_read+0x52</text>
+<text x="178" y="310" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d00</text>
+<rect x="190" y="290" width="250" height="30" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="315" y="310" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a0000086</text>
+<text x="456" y="310" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">旧值</text>
+<text x="178" y="343" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…</text>
+<rect x="190" y="323" width="250" height="30" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="315" y="343" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">⋮</text>
+<text x="456" y="343" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve"></text>
+<text x="178" y="376" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d28</text>
+<rect x="190" y="356" width="250" height="30" rx="4" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.4"/>
+<text x="315" y="376" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">bde4b1d2</text>
+<text x="456" y="376" font-size="14" fill="#B7860B" text-anchor="start" xml:space="preserve">read 压的 %r12 ＝ req_id</text>
+<text x="178" y="409" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d30</text>
+<rect x="190" y="389" width="250" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="315" y="409" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a0000299</text>
+<text x="456" y="409" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">返回 lkdx_request+0x39</text>
+<text x="178" y="442" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…</text>
+<rect x="190" y="422" width="250" height="30" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="315" y="442" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">⋮</text>
+<text x="456" y="442" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve"></text>
+<text x="178" y="475" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d50</text>
+<rect x="190" y="455" width="250" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="315" y="475" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a0000316</text>
+<text x="456" y="475" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">返回 lkdx_init+0x66</text>
+<text x="178" y="508" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d58</text>
+<rect x="190" y="488" width="250" height="30" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="315" y="508" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a00002b0</text>
+<text x="456" y="508" font-size="14" fill="#DC2F45" text-anchor="start" xml:space="preserve">函数指针，不是返回地址</text>
+<text x="178" y="541" font-size="13" fill="#5B6B82" text-anchor="end" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">…d70</text>
+<rect x="190" y="521" width="250" height="30" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="315" y="541" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">812011dc</text>
+<text x="456" y="541" font-size="14" fill="#0E9F6E" text-anchor="start" xml:space="preserve">返回 do_one_initcall+0x6c</text>
+<polyline points="800,92 816,92 816,155 800,155" fill="none" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="830" y="128.5" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">lkdx_submit 的栈帧</text>
+<polyline points="800,158 816,158 816,287 800,287" fill="none" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="830" y="227.5" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">lkdx_direct：5 个 push ＋ 0x18</text>
+<polyline points="800,290 816,290 816,419 800,419" fill="none" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="830" y="359.5" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">lkdx_read：3 个 push ＋ 0x30</text>
+<polyline points="800,422 816,422 816,485 800,485" fill="none" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="830" y="458.5" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">lkdx_request：3 个 push</text>
+<polyline points="800,488 816,488 816,551 800,551" fill="none" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="830" y="524.5" font-size="14" fill="#7C3AED" text-anchor="start" xml:space="preserve">lkdx_init：3 个 push</text>
+<text x="96" y="110" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">RSP →</text>
+<rect x="32" y="632" width="1136" height="44" rx="10" fill="#F1F5F9"/>
+<text x="600" y="660" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">序言告诉你一帧有多大：跳过它，下一格才是返回地址；长得像地址的不一定是</text>
+</svg>
