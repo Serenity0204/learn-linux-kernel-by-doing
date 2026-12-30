@@ -130,7 +130,7 @@ own_tid=1
 
 **为什么**：线上排查 `<defunct>` 时要知道它从哪来、怎么消失。
 
-**动手**：`TODO(4)`。关键是怎样**确定**子进程已经死了而又还没回收：`waitid()` 加 `WNOWAIT`。用睡眠来猜是靠运气。`state_of(pid)` 读 `/proc/PID/stat` 里的状态字母。
+**动手**：`TODO(4)`。关键是怎样**确定**子进程已经死了而又还没回收：`waitid()` 加 `WNOWAIT`。用睡眠来猜是靠运气。`state_of(pid)` 读 `/proc/PID/stat` 里的状态字母。它把 `X`（`EXIT_DEAD`）也当作没有这个进程：子进程被自动回收时，内核先标记它、放锁，然后才删掉它（`kernel/exit.c` 的 `exit_notify()`），这中间 `waitpid()` 已经返回 `ECHILD`，`/proc` 里偶尔还读得到它。
 
 **你应该看到**：
 

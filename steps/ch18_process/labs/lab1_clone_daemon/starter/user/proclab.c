@@ -143,7 +143,10 @@ static void run_thread(void)
 
 /* ---- step 4: zombies ---- */
 
-/* The third field of /proc/<pid>/stat, or '-' if there is no such process. */
+/*
+ * The third field of /proc/<pid>/stat, or '-' if there is no such process.
+ * X (EXIT_DEAD) counts as no process: the kernel is just removing it.
+ */
 static char state_of(pid_t pid)
 {
 	char path[64], line[256], *p;
@@ -156,7 +159,7 @@ static char state_of(pid_t pid)
 	p = fgets(line, sizeof(line), f);
 	fclose(f);
 	p = p ? strrchr(line, ')') : NULL;
-	return p ? p[2] : '-';
+	return p && p[2] != 'X' ? p[2] : '-';
 }
 
 static void run_zombie(void)
