@@ -58,7 +58,7 @@ enum
 };
 ```
 
-驱动**不能**新增软中断，只能用现成的（tasklet、BH work 都搭在上面）。每个 CPU 有一个位图，`raise_softirq(nr)` 就是把第 nr 位置 1。处理时从第 0 位往上找，号小的先做。
+驱动**不能**新增软中断，只能用现成的（tasklet、BH work 都搭在上面）。`NET_RX` 怎样收包见[第 28 章](../ch28_net/README.md)。每个 CPU 有一个位图，`raise_softirq(nr)` 就是把第 nr 位置 1。处理时从第 0 位往上找，号小的先做。
 
 ### 3.1 什么时候跑
 

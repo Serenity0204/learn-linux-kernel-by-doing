@@ -226,7 +226,7 @@ dma_pool_free(pool, desc, desc_dma);
 
 ## 8. streaming mapping：借给设备用一下
 
-要传的数据往往已经在某块内存里了：网络栈给的包、页缓存里的页。这时不另外分配，而是把现成的缓冲区临时“借”给设备：
+要传的数据往往已经在某块内存里了：网络栈给的包（[第 28 章](../ch28_net/README.md)）、页缓存里的页。这时不另外分配，而是把现成的缓冲区临时“借”给设备：
 
 ```c
 dma = dma_map_single(dev, buf, len, DMA_TO_DEVICE);

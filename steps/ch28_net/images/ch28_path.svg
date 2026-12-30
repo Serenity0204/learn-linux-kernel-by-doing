@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="698" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">一个包的去程和回程</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">像寄快递：左边从上往下寄出去，右边从下往上收进来</text>
+<text x="300" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">发送</text>
+<text x="900" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">接收</text>
+<rect x="90" y="118" width="420" height="50" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="104" y="149" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">寄件人写好东西</text>
+<text x="496" y="149" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">write() / send()</text>
+<rect x="690" y="118" width="420" height="50" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="704" y="149" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">收件人拆开看</text>
+<text x="1096" y="149" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">read() / recv()</text>
+<polyline points="300,168 300,185" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,185 900,168" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="186" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="104" y="217" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">前台收件</text>
+<text x="496" y="217" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">socket 层 sock_sendmsg</text>
+<rect x="690" y="186" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="704" y="217" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">放进取件柜、打电话</text>
+<text x="1096" y="217" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">socket 队列 + 唤醒</text>
+<polyline points="300,236 300,253" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,253 900,236" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="254" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="104" y="285" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">分箱、编号</text>
+<text x="496" y="285" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">TCP tcp_sendmsg</text>
+<rect x="690" y="254" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="704" y="285" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">按编号拼好、回执</text>
+<text x="1096" y="285" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">TCP tcp_v4_rcv</text>
+<polyline points="300,304 300,321" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,321 900,304" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="322" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="104" y="353" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">贴面单、选路</text>
+<text x="496" y="353" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">IP ip_queue_xmit</text>
+<rect x="690" y="322" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="704" y="353" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">查地址：是我的吗</text>
+<text x="1096" y="353" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">IP ip_rcv</text>
+<polyline points="300,372 300,389" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,389 900,372" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="390" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="104" y="421" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">排队等装车</text>
+<text x="496" y="421" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">qdisc __dev_queue_xmit</text>
+<rect x="690" y="390" width="420" height="50" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="704" y="421" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">同一家的并成一箱</text>
+<text x="1096" y="421" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">GRO</text>
+<polyline points="300,440 300,457" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,457 900,440" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="458" width="420" height="50" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="104" y="489" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">司机装车</text>
+<text x="496" y="489" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">驱动 ndo_start_xmit</text>
+<rect x="690" y="458" width="420" height="50" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="704" y="489" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">分拣员成批搬</text>
+<text x="1096" y="489" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">NAPI 轮询（软中断）</text>
+<polyline points="300,508 300,525" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="900,525 900,508" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<rect x="90" y="526" width="420" height="50" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="104" y="557" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">货车开走</text>
+<text x="496" y="557" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">DMA 环 → 网卡</text>
+<rect x="690" y="526" width="420" height="50" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="704" y="557" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">货车按门铃</text>
+<text x="1096" y="557" font-size="13" fill="#1E293B" text-anchor="end" xml:space="preserve">网卡 → DMA 环 → 硬中断</text>
+<polyline points="510,551 600,551 690,551" fill="none" stroke="#EA8A0B" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#mEA8A0B)"/>
+<text x="600" y="540" font-size="14" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">网线</text>
+<rect x="32" y="630" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="658" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">发送大多在调用者自己的进程上下文里做完；接收从中断开始，和读它的进程是两条线</text>
+</svg>

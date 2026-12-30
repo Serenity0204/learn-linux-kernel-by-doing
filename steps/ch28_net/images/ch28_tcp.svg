@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="688" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">TCP：建连接的两个队列，关连接的 TIME_WAIT</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间从上往下；服务端调过 listen(fd, backlog)</text>
+<text x="130" y="108" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">客户端</text>
+<text x="560" y="108" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">服务端内核</text>
+<polyline points="130,120 130,560" fill="none" stroke="#0284C7" stroke-width="2"/>
+<polyline points="560,120 560,560" fill="none" stroke="#7C3AED" stroke-width="2"/>
+<polyline points="130,140 560,170" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="147" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">SYN</text>
+<polyline points="560,190 130,220" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="197" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">SYN+ACK</text>
+<polyline points="130,240 560,270" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="247" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">ACK</text>
+<polyline points="130,380 560,405" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="384.5" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">FIN（先关的一方）</text>
+<polyline points="560,415 130,440" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="419.5" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">ACK</text>
+<polyline points="560,450 130,475" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="454.5" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">FIN</text>
+<polyline points="130,485 560,510" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m1E293B)"/>
+<text x="345" y="489.5" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">ACK</text>
+<rect x="40" y="512" width="180" height="44" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="130" y="540" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">TIME_WAIT 60 秒</text>
+<rect x="640" y="124" width="520" height="130" rx="12" fill="#FFFFFF" stroke="#EA8A0B" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="900" y="154" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">半连接队列（SYN_RECV）</text>
+<text x="660" y="184" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">收到 SYN 后放进一个小的 request_sock</text>
+<text x="660" y="208" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">条数超过 backlog：改用 SYN cookie 或丢弃 SYN</text>
+<text x="660" y="232" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">攻击者只发 SYN，就是想把这里塞满</text>
+<polyline points="562,170 636,170" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="640" y="268" width="520" height="130" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="900" y="298" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">全连接队列（等 accept）</text>
+<text x="660" y="328" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">收到最后的 ACK：建好真正的 socket，排在这里</text>
+<text x="660" y="352" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">满了（超过 backlog）：丢，让对方重传</text>
+<text x="660" y="376" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">ss -ltn：Recv-Q 是排队数，Send-Q 是上限</text>
+<polyline points="562,272 636,300" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="900,398 900,428" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="760" y="430" width="280" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="900" y="456.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">accept() 取走一个</text>
+<text x="640" y="516" font-size="14" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">TIME_WAIT 在先发 FIN 的一方，用来：</text>
+<text x="640" y="540" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">① 最后的 ACK 丢了，还能重发；② 让旧连接的迟到包消失</text>
+<rect x="32" y="620" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="648" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">半连接满和全连接满是两回事：ListenOverflows 只数全连接满，ListenDrops 两种都数</text>
+</svg>

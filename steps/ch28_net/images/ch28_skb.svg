@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m1E293B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E293B"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">sk_buff：一张描述卡，加一块缓冲区</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">协议头往前加、往后剥，只挪指针，不搬数据</text>
+<text x="32" y="108" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">缓冲区（以发送为例，从低地址到高地址）</text>
+<rect x="60" y="150" width="190" height="54" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="155" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">headroom 空着</text>
+<rect x="250" y="150" width="100" height="54" rx="3" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="300" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">以太网 14</text>
+<rect x="350" y="150" width="100" height="54" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="400" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">IP 20</text>
+<rect x="450" y="150" width="100" height="54" rx="3" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="500" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">TCP 32</text>
+<rect x="550" y="150" width="200" height="54" rx="3" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="650" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据（线性部分）</text>
+<rect x="750" y="150" width="130" height="54" rx="3" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="815" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">tailroom</text>
+<rect x="880" y="150" width="240" height="54" rx="3" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="1000" y="182" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">skb_shared_info</text>
+<polyline points="60,126 60,148" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<text x="66" y="134" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">head</text>
+<polyline points="250,126 250,148" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<text x="256" y="134" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">data</text>
+<polyline points="750,126 750,148" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<text x="756" y="134" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">tail</text>
+<polyline points="880,126 880,148" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#m1E293B)"/>
+<text x="886" y="134" font-size="14" fill="#1E293B" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">end</text>
+<text x="155" y="225" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">skb_push() 把 data 往左挪</text>
+<text x="815" y="225" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">skb_put() 把 tail 往右挪</text>
+<text x="1000" y="225" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">nr_frags、frags[]、gso_size</text>
+<rect x="960" y="262" width="160" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1040" y="287.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">页里的一段 0</text>
+<polyline points="940,204 940,282 958,282" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<rect x="960" y="316" width="160" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1040" y="341.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">页里的一段 1</text>
+<polyline points="940,204 940,336 958,336" fill="none" stroke="#B7860B" stroke-width="2.2" marker-end="url(#mB7860B)"/>
+<text x="750" y="290" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">非线性部分：数据还散在别的页里</text>
+<text x="750" y="314" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">skb-&gt;len = 线性长度 + data_len</text>
+<rect x="40" y="380" width="540" height="180" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="310" y="410" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">skb_clone()：两张卡，一份数据</text>
+<rect x="70" y="430" width="130" height="42" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="135" y="456.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sk_buff A</text>
+<rect x="70" y="490" width="130" height="42" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="135" y="516.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sk_buff B</text>
+<rect x="360" y="454" width="190" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="455" y="476.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">同一块缓冲区</text>
+<text x="455" y="497.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">dataref = 2</text>
+<polyline points="200,451 358,470" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="200,511 358,492" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="620" y="380" width="540" height="180" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="890" y="410" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">skb_copy()：两张卡，两份数据</text>
+<rect x="650" y="430" width="130" height="42" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="715" y="456.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sk_buff A</text>
+<rect x="650" y="490" width="130" height="42" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="715" y="516.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">sk_buff C</text>
+<rect x="920" y="430" width="210" height="42" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1025" y="456.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">原缓冲区</text>
+<rect x="920" y="490" width="210" height="42" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1025" y="516.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">新缓冲区（复制来的）</text>
+<polyline points="780,451 918,451" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<polyline points="780,511 918,511" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">只读就 clone；要改数据，先确认它归你独有（skb_cow、skb_ensure_writable）</text>
+</svg>

@@ -477,4 +477,4 @@ MMIO 访问（设备模拟）、客户机关机或复位（`KVM_EXIT_SYSTEM_EVEN
 - ARM64 虚拟化靠 EL2、stage-2、vGIC；VHE 让宿主内核直接住在 EL2。
 - KVM 的 vCPU 是一个调 `KVM_RUN` 的线程；virtio 和直通都是为了少退出。
 
-上一章：第 28 章　网络
+上一章：[第 28 章 网络：从 socket 到网卡](../ch28_net/README.md)

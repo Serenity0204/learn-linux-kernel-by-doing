@@ -124,7 +124,7 @@ docker exec lkd-control-plane sh -c 'p=$(pgrep -nx server); cat /proc/$p/cgroup;
 | 一个 pod | 共享 net、IPC、UTS namespace（由 `pause` 进程持有） | `/proc/<pid>/ns` | 同左 |
 | `USER 65532` | 进程的 uid | `/proc/<pid>/status` | 同左 |
 | 探针 | **不是内核机制**：kubelet 自己发 HTTP 请求 | | |
-| Service | 节点上 kube-proxy 写的 netfilter 规则做地址转换（第 28 章） | | |
+| Service | 节点上 kube-proxy 写的 netfilter 规则做地址转换（[第 28 章](../../../ch28_net/README.md)） | | |
 
 ## 想更进一步
 

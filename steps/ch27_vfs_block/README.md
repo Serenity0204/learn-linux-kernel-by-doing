@@ -560,4 +560,4 @@ bio 是上层提交的 I/O 描述：设备、扇区、一组内存段、完成�
 
 ---
 
-上一章：[第 26 章 宕机分析：kdump 与 crash](../ch26_kdump_crash/README.md)　｜　下一章：第 28 章
+上一章：[第 26 章 宕机分析：kdump 与 crash](../ch26_kdump_crash/README.md)　｜　下一章：[第 28 章 网络：从 socket 到网卡](../ch28_net/README.md)
