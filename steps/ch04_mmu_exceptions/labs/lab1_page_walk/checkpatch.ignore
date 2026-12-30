@@ -1,0 +1,4 @@
+PREFER_KERNEL_TYPES  userspace code
+CAMELCASE  PRIx64 from inttypes.h
+PREFER_DEFINED_ATTRIBUTE_MACRO  userspace has no __printf()
+LONG_LINE_STRING  keep messages searchable

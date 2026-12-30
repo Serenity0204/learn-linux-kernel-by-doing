@@ -44,7 +44,7 @@ ARM64 是 **load/store 架构**：加减、比较这些运算只能在寄存器�
 
 ## 3. 异常级别和寄存器
 
-**异常级别（Exception Level，EL）** 是 CPU 的特权级。EL0 跑用户程序，EL1 跑内核，EL2 给虚拟机管理器，EL3 给安全固件；数字越大权力越大。系统调用和中断让 CPU 从低级别进到高级别，`eret` 指令回去（细节在第 04 章）。x86 的对应物是 ring 3 和 ring 0。我们的虚拟机里内核跑在 EL1。较新的硬件带 VHE（虚拟化主机扩展）时，Linux 可以直接跑在 EL2。
+**异常级别（Exception Level，EL）** 是 CPU 的特权级。EL0 跑用户程序，EL1 跑内核，EL2 给虚拟机管理器，EL3 给安全固件；数字越大权力越大。系统调用和中断让 CPU 从低级别进到高级别，`eret` 指令回去（细节在[第 04 章](../ch04_mmu_exceptions/README.md)）。x86 的对应物是 ring 3 和 ring 0。我们的虚拟机里内核跑在 EL1。较新的硬件带 VHE（虚拟化主机扩展）时，Linux 可以直接跑在 EL2。
 
 ![寄存器分工](images/ch03_regs.svg)
 
@@ -580,4 +580,4 @@ LL/SC 用 `ldxr`/`stxr` 循环，被抢就重试；LSE 用一条 `ldadd` 之类�
 
 ---
 
-上一章：[第 02 章](../ch02_toolbox/README.md)　｜　下一章：第 04 章
+上一章：[第 02 章](../ch02_toolbox/README.md)　｜　下一章：[第 04 章](../ch04_mmu_exceptions/README.md)

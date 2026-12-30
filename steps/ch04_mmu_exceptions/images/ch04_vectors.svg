@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">异常向量表：16 个入口，硬件按两个问题挑一个</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">问题一：异常来自哪里（行）？问题二：是哪一类（列）？每个格子 128 字节，整张表 2 KiB</text>
+<text x="415" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">同步</text>
+<text x="415" y="122" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">指令自己引起</text>
+<text x="585" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">IRQ</text>
+<text x="585" y="122" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">设备中断</text>
+<text x="755" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">FIQ</text>
+<text x="755" y="122" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">快速中断</text>
+<text x="925" y="104" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">SError</text>
+<text x="925" y="122" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">异步错误</text>
+<text x="1034" y="122" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">偏移</text>
+<text x="314" y="160" font-size="15" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">当前级别，用 SP_EL0</text>
+<text x="314" y="182" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">Linux 不这样运行</text>
+<rect x="334" y="136" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="415" y="164" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1t_sync</text>
+<text x="415" y="184" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x000</text>
+<rect x="504" y="136" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="585" y="164" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1t_irq</text>
+<text x="585" y="184" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x080</text>
+<rect x="674" y="136" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="755" y="164" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1t_fiq</text>
+<text x="755" y="184" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x100</text>
+<rect x="844" y="136" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="925" y="164" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1t_error</text>
+<text x="925" y="184" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x180</text>
+<text x="1034" y="172" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x000 起</text>
+<text x="314" y="234" font-size="15" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">当前级别，用 SP_ELx</text>
+<text x="314" y="256" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">在内核里出事</text>
+<rect x="334" y="210" width="162" height="62" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="415" y="238" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1h_sync</text>
+<text x="415" y="258" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x200</text>
+<rect x="504" y="210" width="162" height="62" rx="6" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="585" y="238" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1h_irq</text>
+<text x="585" y="258" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x280</text>
+<rect x="674" y="210" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="755" y="238" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1h_fiq</text>
+<text x="755" y="258" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x300</text>
+<rect x="844" y="210" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="925" y="238" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el1h_error</text>
+<text x="925" y="258" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x380</text>
+<text x="1034" y="246" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x200 起</text>
+<text x="314" y="308" font-size="15" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">更低级别，AArch64</text>
+<text x="314" y="330" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">64 位程序出事</text>
+<rect x="334" y="284" width="162" height="62" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="3"/>
+<text x="415" y="312" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_64_sync</text>
+<text x="415" y="332" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x400</text>
+<rect x="504" y="284" width="162" height="62" rx="6" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="585" y="312" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_64_irq</text>
+<text x="585" y="332" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x480</text>
+<rect x="674" y="284" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="755" y="312" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_64_fiq</text>
+<text x="755" y="332" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x500</text>
+<rect x="844" y="284" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="925" y="312" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_64_error</text>
+<text x="925" y="332" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x580</text>
+<text x="1034" y="320" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x400 起</text>
+<text x="314" y="382" font-size="15" fill="#1E293B" text-anchor="end" font-weight="700" xml:space="preserve">更低级别，AArch32</text>
+<text x="314" y="404" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">32 位程序出事</text>
+<rect x="334" y="358" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="415" y="386" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_32_sync</text>
+<text x="415" y="406" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x600</text>
+<rect x="504" y="358" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="585" y="386" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_32_irq</text>
+<text x="585" y="406" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x680</text>
+<rect x="674" y="358" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="755" y="386" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_32_fiq</text>
+<text x="755" y="406" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x700</text>
+<rect x="844" y="358" width="162" height="62" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="925" y="386" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">el0t_32_error</text>
+<text x="925" y="406" font-size="12" fill="#5B6B82" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">+0x780</text>
+<text x="1034" y="394" font-size="13" fill="#5B6B82" text-anchor="start" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x600 起</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">硬件按来源和类别跳到 VBAR_EL1 + 偏移。缺页和系统调用走同一个入口 el0t_64_sync，靠 ESR 区分</text>
+</svg>

@@ -18,7 +18,7 @@
 - 合法的话，内容从哪来：清零的页，还是某个文件的某一页？权限是什么？
 - 新的映射放在哪段空地上？
 
-记这本账的就是**地址空间（address space）**：每个进程一个 `mm_struct`，里面有很多段 **VMA**（virtual memory area，`struct vm_area_struct`）。第 04 章讲过的页表是“硬件看的实情”，VMA 是“内核记的约定”。本章讲约定怎么记、怎么改；访问时缺页、写时复制怎么兑现约定，留给第 15 章。
+记这本账的就是**地址空间（address space）**：每个进程一个 `mm_struct`，里面有很多段 **VMA**（virtual memory area，`struct vm_area_struct`）。[第 04 章](../ch04_mmu_exceptions/README.md)讲过的页表是“硬件看的实情”，VMA 是“内核记的约定”。本章讲约定怎么记、怎么改；访问时缺页、写时复制怎么兑现约定，留给第 15 章。
 
 ---
 

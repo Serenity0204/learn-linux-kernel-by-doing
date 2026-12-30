@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mCBD5E1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#CBD5E1"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">换掉一个映射：先拆，清掉所有 CPU 的旧记忆，再装</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间从左到右；写时复制把页框 A 换成页框 B 时的顺序（break-before-make）</text>
+<text x="40" y="176" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">CPU 0（改页表）</text>
+<text x="40" y="336" font-size="15" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">CPU 1（同一进程的线程）</text>
+<polyline points="250,210 1160,210" fill="none" stroke="#CBD5E1" stroke-width="2" marker-end="url(#mCBD5E1)"/>
+<polyline points="250,370 1160,370" fill="none" stroke="#CBD5E1" stroke-width="2" marker-end="url(#mCBD5E1)"/>
+<rect x="260" y="130" width="136" height="66" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="328" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">① 写 0</text>
+<text x="328" y="179.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">项无效</text>
+<rect x="420" y="130" width="136" height="66" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="488" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">② dsb ishst</text>
+<text x="488" y="179.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">让 ① 可见</text>
+<rect x="580" y="130" width="156" height="66" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="658" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ tlbi …is</text>
+<text x="658" y="179.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">广播作废</text>
+<rect x="760" y="130" width="136" height="66" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="828" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ dsb ish</text>
+<text x="828" y="179.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">等全部完成</text>
+<rect x="920" y="130" width="146" height="66" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="993" y="158.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ 写新项</text>
+<text x="993" y="179.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">指向 B</text>
+<rect x="260" y="300" width="300" height="54" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="410" y="332.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">TLB 里还是旧项：访问到 A</text>
+<rect x="760" y="300" width="160" height="54" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="840" y="322.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">碰到就缺页</text>
+<text x="840" y="343.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">进内核等锁</text>
+<rect x="930" y="300" width="210" height="54" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1035" y="332.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">重走页表：访问到 B</text>
+<polyline points="660,198 660,366" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="672" y="250" font-size="13" fill="#EA8A0B" text-anchor="start" xml:space="preserve">硬件广播：不用发中断，</text>
+<text x="672" y="270" font-size="13" fill="#EA8A0B" text-anchor="start" xml:space="preserve">CPU 1 的旧项失效</text>
+<polyline points="260,400 260,414 906,414 906,400" fill="none" stroke="#64748B" stroke-width="2.2"/>
+<text x="583" y="436" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">① 到 ⑤ 之间页表里没有这个映射：TLB 里没有旧项的访问会缺页</text>
+<rect x="40" y="456" width="1120" height="76" rx="12" fill="#FFFFFF" stroke="#DC2F45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="60" y="486" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">如果跳过 ①③，直接把 A 改成 B：有的 CPU 或同一个 CPU 的不同访问还在用 A，有的已经用 B。</text>
+<text x="60" y="514" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">架构对这种情况不保证结果（可能读到混合的数据，或报 TLB 冲突异常）。</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">改权限可以直接改再 tlbi；换页框、换内存类型、换映射大小，必须先拆后装</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="698" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">走一次页表：0x0000200000000123</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">4 KiB 页、48 位地址：9 + 9 + 9 + 9 位下标，加 12 位页内偏移（描述符是 Lab 04/1 读到的真实值）</text>
+<text x="125" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">位 63–48</text>
+<rect x="40" y="114" width="170" height="56" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="125" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x0000</text>
+<text x="125" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">选 TTBR0</text>
+<text x="314.5" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">47–39</text>
+<rect x="222" y="114" width="185" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="314.5" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">64</text>
+<text x="314.5" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">0 级下标</text>
+<text x="507.5" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">38–30</text>
+<rect x="415" y="114" width="185" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="507.5" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="507.5" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">1 级下标</text>
+<text x="700.5" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">29–21</text>
+<rect x="608" y="114" width="185" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="700.5" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="700.5" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">2 级下标</text>
+<text x="893.5" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">20–12</text>
+<rect x="801" y="114" width="185" height="56" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="893.5" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<text x="893.5" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">3 级下标</text>
+<text x="1077" y="106" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">11–0</text>
+<rect x="994" y="114" width="166" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1077" y="138.12" font-size="17" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x123</text>
+<text x="1077" y="159.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">页内偏移</text>
+<rect x="222" y="236" width="170" height="196" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="307" y="266" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">0 级表</text>
+<rect x="236" y="280" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="236" y="304" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="236" y="328" width="142" height="22" rx="3" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="236" y="352" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="236" y="376" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="307" y="343" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x…422ef403</text>
+<text x="307" y="418" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">第 64 项 · 一项管 512 GiB</text>
+<polyline points="262,172 262,232" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<rect x="415" y="236" width="170" height="196" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="500" y="266" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">1 级表</text>
+<rect x="429" y="280" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="429" y="304" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="429" y="328" width="142" height="22" rx="3" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="429" y="352" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="429" y="376" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="500" y="343" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x…422d9403</text>
+<text x="500" y="418" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">第 0 项 · 一项管 1 GiB</text>
+<polyline points="455,172 455,232" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="378,339 403,339 403,258 413,258" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="608" y="236" width="170" height="196" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="693" y="266" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">2 级表</text>
+<rect x="622" y="280" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="622" y="304" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="622" y="328" width="142" height="22" rx="3" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="622" y="352" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="622" y="376" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="693" y="343" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x…422d6403</text>
+<text x="693" y="418" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">第 0 项 · 一项管 2 MiB</text>
+<polyline points="648,172 648,232" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="571,339 596,339 596,258 606,258" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="801" y="236" width="170" height="196" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="886" y="266" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">3 级表</text>
+<rect x="815" y="280" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="815" y="304" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="815" y="328" width="142" height="22" rx="3" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="815" y="352" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="815" y="376" width="142" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="886" y="343" font-size="13" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x…480edf43</text>
+<text x="886" y="418" font-size="12" fill="#5B6B82" text-anchor="middle" xml:space="preserve">第 0 项 · 一项管 4 KiB</text>
+<polyline points="841,172 841,232" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<polyline points="764,339 789,339 789,258 799,258" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="40" y="300" width="140" height="76" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="110" y="333.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">TTBR0_EL1</text>
+<text x="110" y="354.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">根表的物理地址</text>
+<polyline points="182,338 220,338" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<rect x="801" y="500" width="170" height="68" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="886" y="529.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x480ed000</text>
+<text x="886" y="550.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">页框（末级项里）</text>
+<polyline points="886,434 886,498" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<rect x="994" y="500" width="166" height="68" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1077" y="529.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0x480ed123</text>
+<text x="1077" y="550.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">物理地址</text>
+<polyline points="973,534 992,534" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<polyline points="1077,172 1077,498" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="1070" y="214" font-size="13" fill="#EA8A0B" text-anchor="end" xml:space="preserve">偏移原样抄过来</text>
+<text x="40" y="520" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">前三项低两位是 11：下一级表在哪。</text>
+<text x="40" y="548" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">末级项低两位也是 11：这就是页。</text>
+<rect x="32" y="630" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="658" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一次 TLB 未命中，硬件最多读 4 次内存，才能开始真正要做的那一次访问</text>
+</svg>

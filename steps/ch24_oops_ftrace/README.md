@@ -154,7 +154,7 @@ Unable to handle kernel write to read-only memory at virtual address 00000000000
 | [6] WnR | `0x44 & 0x40` 不为 0 | 是**写** |
 | [5:0] DFSC | `0x44 & 0x3f = 0x04` | level 0 translation fault |
 
-`[0000000000000018] pgd=... pmd=0000000000000000` 是按出错地址走页表（第 04 章）：走到 `pmd` 是 0，没有映射。它查的是当前进程的用户页表；而软件 PAN 在内核态把这张表整个换掉了，所以硬件报的是 level 0。
+`[0000000000000018] pgd=... pmd=0000000000000000` 是按出错地址走页表（[第 04 章](../ch04_mmu_exceptions/README.md)）：走到 `pmd` 是 0，没有映射。它查的是当前进程的用户页表；而软件 PAN 在内核态把这张表整个换掉了，所以硬件报的是 level 0。
 
 ### 4.3 现场
 
