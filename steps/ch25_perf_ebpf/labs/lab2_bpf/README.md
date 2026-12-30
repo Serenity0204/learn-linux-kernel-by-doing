@@ -157,6 +157,6 @@ env/lab test ch25/2
 
 - 把第 3 步的计数换成每 CPU 的 hash map，对比 `reject.c` 里读每 CPU 值的写法。
 - 给 `spawnwatch` 加一个 `const volatile` 变量，只报告某个父进程的子进程（加载前经 `skel->rodata` 设置）。
-- 用 `bpftool prog dump xlated`、`dump jited` 看同一个程序的 BPF 指令和 ARM64 指令（后者未在本环境验证）。
+- 用 `bpftool prog dump xlated`、`dump jited` 看同一个程序的 BPF 指令和 ARM64 指令。后者要求 `bpftool` 编进了反汇编库；本书 Ubuntu 根文件系统里的那个没有，输出是 `Error: No JIT disassembly support`，这时只能从 `bpftool prog show` 的 `jited` 一栏看编译后有多少字节。
 
 回到：[第 25 章](../../README.md)

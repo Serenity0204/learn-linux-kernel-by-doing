@@ -132,7 +132,7 @@ ARM64 的约定：非叶子函数一进来就把旧的 `x29`（帧指针）和 `
 
 先报 `pc`，再从 `x29` 一路走。由此得到两条结论。
 
-- **用户程序要保留帧指针**。用 `-fomit-frame-pointer` 编译的代码里 `x29` 不指向帧记录，链在那里断掉或乱掉。这时用 `perf record --call-graph=dwarf`：每个样本拷一段用户栈，事后按调试信息展开，数据大得多（本书未在本环境验证）。
+- **用户程序要保留帧指针**。用 `-fomit-frame-pointer` 编译的代码里 `x29` 不指向帧记录，链在那里断掉或乱掉。这时用 `perf record --call-graph=dwarf`：每个样本拷一段用户栈，事后按调试信息展开，数据大得多。本书虚拟机里用一个 `-fomit-frame-pointer` 编译、调用链为 `main → outer → middle → spin` 的小程序试过：`-g` 的样本是 `spin;middle;__libc_start_main;_start`，丢了 `outer` 和 `main`；`--call-graph=dwarf` 能看到它们，数据文件从几十 KB 变成两 MB 多。
 - **叶子函数会让它的调用者消失**。叶子函数不建帧记录，`x29` 指着的还是调用者的记录，里面存的返回地址指向“调用者的调用者”。调用者的名字只在 `x30` 里，上面的代码不读它。
 
 ![帧记录与漏掉的一层](images/ch25_frames.svg)
