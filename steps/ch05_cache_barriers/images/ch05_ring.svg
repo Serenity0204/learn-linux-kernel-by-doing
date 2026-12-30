@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="618" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">环形队列的两对屏障</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">时间从上往下；一对里缺哪一半，另一半都白写</text>
+<text x="300" y="112" font-size="17" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">生产者（CPU 0）</text>
+<text x="900" y="112" font-size="17" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">消费者（CPU 1）</text>
+<polyline points="300,124 300,500" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<polyline points="900,124 900,500" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="150" y="140" width="300" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="300" y="165.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">写消息到槽位</text>
+<rect x="150" y="206" width="300" height="46" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="300" y="234.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">smp_store_release(&amp;head)</text>
+<rect x="750" y="260" width="300" height="46" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="900" y="288.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">smp_load_acquire(&amp;head)</text>
+<rect x="750" y="326" width="300" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="900" y="351.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">读槽位里的消息</text>
+<rect x="750" y="392" width="300" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="900" y="420.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">smp_store_release(&amp;tail)</text>
+<rect x="150" y="424" width="300" height="46" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="300" y="452.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">READ_ONCE(tail) 发现有空位</text>
+<rect x="150" y="494" width="300" height="40" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="300" y="519.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">覆盖这个槽位</text>
+<polyline points="452,232 746,280" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="600" y="232" font-size="14" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">第一对：消息在 head 之前可见</text>
+<polyline points="748,418 454,446" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="600" y="404" font-size="14" fill="#0284C7" text-anchor="middle" xml:space="preserve">第二对：读完才归还</text>
+<text x="470" y="478" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">先读后写，靠控制依赖保序</text>
+<rect x="32" y="550" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="578" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">release 把「之前的事」挡在前面，acquire 把「之后的事」挡在后面：成对才有顺序</text>
+</svg>

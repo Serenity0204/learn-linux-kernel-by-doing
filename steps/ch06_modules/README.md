@@ -479,4 +479,4 @@ whereami               12288  0
 - 调别的模块的函数指针前先 `try_module_get`；`exit` 要收回留在外面的一切。
 - 装不上时看 `dmesg`：vermagic、CRC、签名各有各的说法，有几种情况什么也不说。
 
-上一章：第 05 章　Cache、伪共享、内存屏障　｜　下一章：[第 07 章　字符设备、proc/sysfs/debugfs](../ch07_chardev/README.md)
+上一章：[第 05 章　Cache、伪共享、内存屏障](../ch05_cache_barriers/README.md)　｜　下一章：[第 07 章　字符设备、proc/sysfs/debugfs](../ch07_chardev/README.md)

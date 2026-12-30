@@ -49,7 +49,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 02 | C 技巧、链表、哈希表、红黑树、git 与补丁 | [完成](steps/ch02_toolbox/README.md) |
 | 03 | ARM64 汇编 | [完成](steps/ch03_arm64_asm/README.md) |
 | 04 | 异常、MMU、页表、TLB、线性映射 | [完成](steps/ch04_mmu_exceptions/README.md) |
-| 05 | Cache、伪共享、内存屏障 | 写作中 |
+| 05 | Cache、伪共享、内存屏障 | [完成](steps/ch05_cache_barriers/README.md) |
 | 06 | 内核模块与 Kbuild | [完成](steps/ch06_modules/README.md) |
 | 07 | 字符设备、proc/sysfs/debugfs | [完成](steps/ch07_chardev/README.md) |
 | 08 | 等待：阻塞、poll、异步通知 | [完成](steps/ch08_waiting/README.md) |

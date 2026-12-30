@@ -2,7 +2,7 @@
 
 > **你会做出**：`/dev/lkdring`。驱动把 5 页内存映射给用户，内核往环形队列里生产记录，用户程序不用系统调用就能读走。  
 > **难度**：★★★  
-> **需要先会**：[Lab 07/1](../../../ch07_chardev/labs/lab1_fifo/README.md)、[第 14 章](../../README.md)、第 05 章的 acquire／release
+> **需要先会**：[Lab 07/1](../../../ch07_chardev/labs/lab1_fifo/README.md)、[第 14 章](../../README.md)、[第 05 章](../../../ch05_cache_barriers/README.md)的 acquire／release
 
 ---
 

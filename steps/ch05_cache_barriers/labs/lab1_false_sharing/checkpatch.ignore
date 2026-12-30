@@ -1,0 +1,6 @@
+# The programs of this lab are userspace programs.
+PREFER_KERNEL_TYPES  userspace uses stdint.h
+LONG_LINE  Chinese messages
+LONG_LINE_STRING  Chinese messages
+PREFER_DEFINED_ATTRIBUTE_MACRO  __aligned() is a kernel macro
+LINE_SPACING  a comment inside a struct

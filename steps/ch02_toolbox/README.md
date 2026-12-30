@@ -353,7 +353,7 @@ rb_insert_color(&new->rb, root);	/* then rebalance */
 			__kfifo->in++; \
 ```
 
-`kfifo_get` 那一侧读完数据后也是 `smp_wmb()`。它只约束写与写的顺序。按内存模型的写法推理，这不如上表严格；本章没有在任何硬件上复现出问题，不下「它有 bug」的结论。自己写新代码时用 acquire/release。屏障的道理和查错方法在第 05 章细讲。
+`kfifo_get` 那一侧读完数据后也是 `smp_wmb()`。它只约束写与写的顺序。按内存模型的写法推理，这不如上表严格；本章没有在任何硬件上复现出问题，不下「它有 bug」的结论。自己写新代码时用 acquire/release。屏障的道理和查错方法在[第 05 章](../ch05_cache_barriers/README.md)细讲。
 
 ---
 

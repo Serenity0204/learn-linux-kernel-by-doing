@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="mB7860B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B7860B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两边都读到 0：store buffer 里的写还没出门</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">开始时 x = y = 0。每个 CPU 先写自己的变量，再读对方的</text>
+<rect x="40" y="96" width="430" height="270" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="255" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 0</text>
+<rect x="70" y="146" width="370" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="255" y="173.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">① x = 1        ② r0 = y</text>
+<rect x="70" y="212" width="180" height="58" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="160" y="236.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x = 1</text>
+<text x="160" y="257.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">store buffer：排队中</text>
+<rect x="260" y="212" width="180" height="58" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="350" y="236.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">y = 0</text>
+<text x="350" y="257.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">自己的缓存</text>
+<polyline points="350,272 350,312" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="340" y="334" font-size="15" fill="#DC2F45" text-anchor="middle" xml:space="preserve">② 读到旧值 r0 = 0</text>
+<polyline points="160,272 160,420" fill="none" stroke="#B7860B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mB7860B)"/>
+<text x="172" y="402" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">③ 之后才写进缓存</text>
+<rect x="730" y="96" width="430" height="270" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="945" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 1</text>
+<rect x="760" y="146" width="370" height="44" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="945" y="173.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">① y = 1        ② r1 = x</text>
+<rect x="760" y="212" width="180" height="58" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="850" y="236.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">y = 1</text>
+<text x="850" y="257.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">store buffer：排队中</text>
+<rect x="950" y="212" width="180" height="58" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="1040" y="236.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">x = 0</text>
+<text x="1040" y="257.4" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">自己的缓存</text>
+<polyline points="1040,272 1040,312" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="1030" y="334" font-size="15" fill="#DC2F45" text-anchor="middle" xml:space="preserve">② 读到旧值 r1 = 0</text>
+<polyline points="850,272 850,420" fill="none" stroke="#B7860B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mB7860B)"/>
+<text x="862" y="402" font-size="13" fill="#5B6B82" text-anchor="start" xml:space="preserve">③ 之后才写进缓存</text>
+<rect x="40" y="424" width="1120" height="56" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="600" y="457.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">一致的内存系统：x = 0，y = 0（两个写都还没到）</text>
+<text x="600" y="516" font-size="15" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">r0 = 0 且 r1 = 0：任何「四步按某种顺序交错」的解释都得不出这个结果</text>
+<rect x="32" y="570" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="598" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">x86 只有这一种重排（读越过先前的写），所以它也需要 smp_mb()；ARM64 允许更多</text>
+</svg>

@@ -352,7 +352,7 @@ static inline bool nvme_cqe_pending(struct nvme_queue *nvmeq)
 	}
 ```
 
-`dma_rmb()` 阻止 CPU 把后面的读提前到 phase 检查之前（第 05 章讲屏障）。反过来，你往 coherent 内存里先写内容、再写一个“归设备了”的标志，而设备会自己轮询这个标志时，两次写之间要放 `dma_wmb()`。
+`dma_rmb()` 阻止 CPU 把后面的读提前到 phase 检查之前（[第 05 章](../ch05_cache_barriers/README.md)讲屏障）。反过来，你往 coherent 内存里先写内容、再写一个“归设备了”的标志，而设备会自己轮询这个标志时，两次写之间要放 `dma_wmb()`。
 
 **第三，`writel()` 返回不代表设备已经收到。** PCI 的写是 **posted**：发出去就走，不等回应。需要确认写已到达时（比如随后要延时），读一次同一设备的寄存器，读请求会把前面的写“推”过去。QEMU 模拟的设备立刻收到每一次写，这个现象在本教程的虚拟机里看不到。
 

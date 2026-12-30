@@ -229,7 +229,7 @@ VMA 的 `rwx`（[第 14 章](../ch14_vma_mmap/README.md)）经过 `protection_ma
 | 3 | `MT_DEVICE_nGnRnE` | `0x00` | 设备，最严格 |
 | 4 | `MT_DEVICE_nGnRE` | `0x04` | 设备，写可以提前得到确认；`ioremap()` 用它 |
 
-`nG`、`nR`、`nE` 分别是不合并（Gathering）、不重排（Reordering）、不提前应答（Early ack）。这就是驱动必须用 `ioremap()` 和 `readl()` 访问寄存器的原因（[第 11 章](../ch11_pci_dma/README.md)）：拿普通内存属性去映射设备，读写次数和顺序都没有保证。缓存本身是第 05 章的事。
+`nG`、`nR`、`nE` 分别是不合并（Gathering）、不重排（Reordering）、不提前应答（Early ack）。这就是驱动必须用 `ioremap()` 和 `readl()` 访问寄存器的原因（[第 11 章](../ch11_pci_dma/README.md)）：拿普通内存属性去映射设备，读写次数和顺序都没有保证。缓存本身是[第 05 章](../ch05_cache_barriers/README.md)的事。
 
 ---
 
@@ -552,4 +552,4 @@ ARM64 的 `tlbi ...is` 指令在硬件上广播到内部共享域，再用 `dsb 
 - 改页表后要 `dsb`、`tlbi ...is`、`dsb`；换页框或换大小要先拆后装。
 - ESR 的 EC 说是哪类事，状态码说是翻译、访问标志还是权限，以及在第几级。
 
-上一章：[第 03 章](../ch03_arm64_asm/README.md)　｜　下一章：第 05 章
+上一章：[第 03 章](../ch03_arm64_asm/README.md)　｜　下一章：[第 05 章](../ch05_cache_barriers/README.md)

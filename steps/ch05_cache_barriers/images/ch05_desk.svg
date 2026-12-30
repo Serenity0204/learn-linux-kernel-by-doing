@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="638" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两个抄写员，一个档案柜</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">每人桌上放着档案页的复印件：读复印件快，改之前要让别人的复印件作废</text>
+<rect x="40" y="96" width="430" height="330" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="255" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 0 的桌子</text>
+<circle cx="92" cy="160" r="13" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M72 206 q0 -28 20 -28 q20 0 20 28 z" fill="#7C3AED"/>
+<text x="92" y="228" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">抄写员</text>
+<rect x="150" y="144" width="296" height="62" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="298" y="170.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">便签条：写好还没交的改动</text>
+<text x="298" y="191.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">store buffer</text>
+<rect x="150" y="224" width="296" height="74" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="298" y="256.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">桌上的复印件（一次整页）</text>
+<text x="298" y="277.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">cache，单位是 64 字节的行</text>
+<rect x="150" y="316" width="296" height="62" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="298" y="342.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">来件筐：还没处理的作废通知</text>
+<text x="298" y="363.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">invalidate queue</text>
+<text x="255" y="408" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">只有自己能看到便签条上的内容</text>
+<rect x="730" y="96" width="430" height="330" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="945" y="126" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">CPU 1 的桌子</text>
+<circle cx="782" cy="160" r="13" fill="#F8C9A0" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M762 206 q0 -28 20 -28 q20 0 20 28 z" fill="#7C3AED"/>
+<text x="782" y="228" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">抄写员</text>
+<rect x="840" y="144" width="296" height="62" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="988" y="170.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">便签条：写好还没交的改动</text>
+<text x="988" y="191.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">store buffer</text>
+<rect x="840" y="224" width="296" height="74" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="988" y="256.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">桌上的复印件（一次整页）</text>
+<text x="988" y="277.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">cache，单位是 64 字节的行</text>
+<rect x="840" y="316" width="296" height="62" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="988" y="342.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">来件筐：还没处理的作废通知</text>
+<text x="988" y="363.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">invalidate queue</text>
+<text x="945" y="408" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">只有自己能看到便签条上的内容</text>
+<rect x="525" y="190" width="150" height="140" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="600" y="256.12" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">档案柜</text>
+<text x="600" y="277.12" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">内存（和共享缓存）</text>
+<polyline points="474,260 521,260" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)" marker-start="url(#mEA8A0B)"/>
+<polyline points="679,260 726,260" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)" marker-start="url(#mEA8A0B)"/>
+<polyline points="255,430 255,470 945,470 945,432" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#mDC2F45)" marker-start="url(#mDC2F45)"/>
+<text x="600" y="494" font-size="14" fill="#DC2F45" text-anchor="middle" xml:space="preserve">作废通知和页面在两张桌子之间直接传递（缓存一致性协议）</text>
+<rect x="32" y="566" width="1136" height="50" rx="10" fill="#F1F5F9"/>
+<text x="600" y="594" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">复印件保证大家最终看到一致的页；便签条和来件筐让「什么时候看到」不再按你写代码的顺序</text>
+</svg>

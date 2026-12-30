@@ -1,0 +1,31 @@
+C ring-free-rmb
+
+(*
+ * The consumer reads a slot, then moves tail to give the slot back.
+ * The producer overwrites the slot only if it sees the new tail.
+ * smp_rmb() orders loads with loads, not this load with that store.
+ *)
+
+{
+	slot=1;
+}
+
+P0(int *slot, int *tail)
+{
+	int r0;
+
+	r0 = READ_ONCE(*slot);
+	smp_rmb();
+	WRITE_ONCE(*tail, 1);
+}
+
+P1(int *slot, int *tail)
+{
+	int r1;
+
+	r1 = READ_ONCE(*tail);
+	if (r1)
+		WRITE_ONCE(*slot, 2);
+}
+
+exists (0:r0=2 /\ 1:r1=1) (* the consumer read the next message *)

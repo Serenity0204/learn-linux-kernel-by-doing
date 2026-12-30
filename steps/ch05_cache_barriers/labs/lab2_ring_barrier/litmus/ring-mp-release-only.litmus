@@ -1,0 +1,22 @@
+C ring-publish-release-only
+
+(* The producer fills a slot, then moves head. *)
+
+{}
+
+P0(int *slot, int *head)
+{
+	WRITE_ONCE(*slot, 1);
+	smp_store_release(head, 1);
+}
+
+P1(int *slot, int *head)
+{
+	int r0;
+	int r1;
+
+	r0 = READ_ONCE(*head);
+	r1 = READ_ONCE(*slot);
+}
+
+exists (1:r0=1 /\ 1:r1=0) (* new head, old message *)

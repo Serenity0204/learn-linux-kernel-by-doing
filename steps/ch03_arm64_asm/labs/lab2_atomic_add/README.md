@@ -124,6 +124,6 @@ aarch64-linux-gnu-objdump -d --disassemble=worker atomtest.ko
 ## 想更进一步
 
 - 用 `"Ir"` 约束代替 `"r"`，写一个只传常数 1 的调用，看指令变成什么。
-- 把 `llsc_fetch_add` 改成带 `ldaxr`/`stlxr` 的版本。测试还过吗？多了什么保证（第 05 章）？
+- 把 `llsc_fetch_add` 改成带 `ldaxr`/`stlxr` 的版本。测试还过吗？多了什么保证（[第 05 章](../../../ch05_cache_barriers/README.md)）？
 
 回到：[第 03 章](../../README.md)
