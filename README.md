@@ -4,7 +4,7 @@
 
 **在线阅读**：<https://serenity0204.github.io/learn-linux-kernel-by-doing/>
 
-本书还在写作中。下面两张表列出哪些部分已经可以用。
+全部 30 章和 66 个 lab 已经写完；8 个项目里完成了 1 个（mynvme），其余 7 个在计划中。下面两张表列出各部分的状态。
 
 ## 写给谁
 
@@ -84,13 +84,13 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 项目 | 内容 | 状态 |
 |---|---|---|
 | mynvme | 从零写 NVMe 驱动 | [完成](projects/mynvme/README.zh.md) |
-| tnpu-drv | AI 加速器驱动（QEMU 里的虚拟 NPU） | 写作中 |
-| kscope | 基于 eBPF 的诊断工具 | 写作中 |
-| safeboot | 嵌入式 A/B 安全更新：U-Boot、签名镜像、回滚 | 写作中 |
-| agentbox | 容器与 AI 代码沙箱 | 写作中 |
-| tinyvmm | 基于 KVM 的小型虚拟机 | 写作中 |
-| jfs-lite | 带日志的文件系统 | 写作中 |
-| xlb | 基于 XDP 的负载均衡器 | 写作中 |
+| tnpu-drv | AI 加速器驱动（QEMU 里的虚拟 NPU） | 计划中 |
+| kscope | 基于 eBPF 的诊断工具 | 计划中 |
+| safeboot | 嵌入式 A/B 安全更新：U-Boot、签名镜像、回滚 | 计划中 |
+| agentbox | 容器与 AI 代码沙箱 | 计划中 |
+| tinyvmm | 基于 KVM 的小型虚拟机 | 计划中 |
+| jfs-lite | 带日志的文件系统 | 计划中 |
+| xlb | 基于 XDP 的负载均衡器 | 计划中 |
 <!-- /projects -->
 
 ## 许可证

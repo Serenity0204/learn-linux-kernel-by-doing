@@ -374,24 +374,21 @@ stxr  w3, w2, [x1]
 
 ARMv8.1 加了 **LSE（Large System Extensions）** 原子指令：`ldadd w1, w0, [x2]` 把 w1 加到内存里，旧值放 w0；不要旧值就用 `stadd`。CPU 很多时它比 LL/SC 扩展得好，因为不用反复重试。x86-64 早就有类似的 `lock add`、`lock xadd`。
 
-一份内核镜像要在两种 CPU 上跑。办法是**两套代码都编进去，开机时改指令**（alternatives）。把 `atomic_add` 按打开 `CONFIG_ARM64_USE_LSE_ATOMICS`（默认开）的样子编译，反汇编是（节选，省掉机器码）：
+一份内核镜像要在两种 CPU 上跑。办法是**两套代码都编进去，开机时改指令**（alternatives）。实验内核打开了 `CONFIG_ARM64_USE_LSE_ATOMICS`。下面是一个模块里只调用 `atomic_add(i, v)` 的函数，对 `.ko` 文件做 `objdump -d` 得到（节选）：
 
 ```
-10:	b	24                 // 没有 LSE：跳到下面的 LL/SC
-14:	adrp	x1, ...
-18:	add	x1, x1, ...
-1c:	stadd	w0, [x1]           // LSE 版本
-20:	ret
-24:	adrp	x1, ...
-28:	add	x1, x1, ...
-2c:	prfm	pstl1strm, [x1]    // 预取，准备写
-30:	ldxr	w2, [x1]           // LL/SC 版本
-...
+10:	14000003 	b	1c		// 没有 LSE：跳到下面的 LL/SC
+14:	b820003f 	stadd	w0, [x1]	// LSE 版本
+18:	d65f03c0 	ret
+1c:	f9800031 	prfm	pstl1strm, [x1]	// 预取，准备写
+20:	885f7c22 	ldxr	w2, [x1]	// LL/SC 版本
+24:	0b000042 	add	w2, w2, w0
+28:	88037c22 	stxr	w3, w2, [x1]
+2c:	35ffffa3 	cbnz	w3, 20
+30:	d65f03c0 	ret
 ```
 
-开机时检测到 CPU 有 LSE，就把第一条 `b` 改成 `nop`（`alt_cb_patch_nops`，由 `alternative.c` 的 `__apply_alternatives` 执行）。之后每次调用没有任何判断开销。
-
-**注意**：本教程的实验内核没开这个选项，所以它的 `atomic_add` 只有 LL/SC。上面这段是在模块里手动定义该宏编译出来看指令布局的，开机改指令这一步未在本环境验证。
+内核开机时（模块则在装载时）检查 CPU，有 LSE 就把偏移 `10` 处的 `b` 改成 `nop`，于是往下走到 `stadd`（`arch/arm64/kernel/alternative.c`）。之后每次调用没有任何判断开销。在本书环境里让模块打印出这个函数在内存里的指令字：默认的 `cortex-a72`（没有 LSE）上，这一条仍是 `14000003`；QEMU 换成 `-cpu max` 后是 `d503201f`，即 `nop`，启动日志里还多一行 `CPU features: detected: LSE atomic instructions`。
 
 需要原子操作时，内核代码用 `atomic_t` 的接口（[第 20 章](../ch20_spinlock/README.md)），不要自己写汇编。自己写一遍是为了看懂它。
 

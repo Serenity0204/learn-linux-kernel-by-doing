@@ -14,7 +14,8 @@ make -s -C "$LINUX" O="$KBUILD" olddefconfig
 # An option that did not survive has a missing dependency: say so instead of failing later.
 for f in "${fragments[@]}"; do
   grep -E '^CONFIG_.*=y' "$f" | while read -r line; do
-    grep -qxF "$line" "$KBUILD/.config" || echo "warning: $line was dropped" >&2
+    # (unless a fragment switches it off on purpose)
+    grep -qxF "$line" "$KBUILD/.config" || grep -qxF "# ${line%=y} is not set" "${fragments[@]}" || echo "warning: $line was dropped" >&2
   done
 done
 make -C "$LINUX" O="$KBUILD" -j"$(nproc)" Image modules scripts_gdb

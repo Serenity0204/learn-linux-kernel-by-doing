@@ -119,7 +119,7 @@ aarch64-linux-gnu-objdump -d --disassemble=w_llsc atomtest.ko
 aarch64-linux-gnu-objdump -d --disassemble=worker atomtest.ko
 ```
 
-`worker` 里内联着内核的 `atomic_add`：你会看到 `prfm`、`ldxr`、`stxr`。和你的循环比一比。
+`worker` 里内联着内核的 `atomic_add`，它两套指令都有：一条 `stadd`，和旁边一条 `b` 跳过去的 `prfm`、`ldxr`、`stxr`。内核装载模块时按 CPU 决定那条 `b` 留不留（[第 03 章](../../README.md) 9.2 节）。和你的循环比一比。
 
 ## 想更进一步
 

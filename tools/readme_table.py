@@ -38,7 +38,7 @@ rows = ["| 项目 | 内容 | 状态 |", "|---|---|---|"]
 for name, what, total in PROJECTS:
     n = sum(bool(re.fullmatch(rf"projects/{name}/docs/step\d+/README\.md", p)) for p in files)
     link = f"(projects/{name}/README.zh.md)"
-    state = f"[完成]{link}" if n >= total else f"写作中，[已有 {n}/{total} 步]{link}" if n else "写作中"
+    state = f"[完成]{link}" if n >= total else f"写作中，[已有 {n}/{total} 步]{link}" if n else "计划中"
     rows.append(f"| {name} | {what} | {state} |")
 projects = "\n".join(rows)
 

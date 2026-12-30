@@ -98,18 +98,22 @@ do {
 
 ### 3.2 ARM64 上是什么指令
 
-ARM64 有两套做法。ARMv8.0 用一对**独占访问**指令；下面是 demo 模块里 `atomic_inc` 的真实反汇编（指令和内联汇编的写法见[第 03 章](../ch03_arm64_asm/README.md)第 9 节）：
+ARM64 有两套做法：ARMv8.0 的一对**独占访问**指令，和 ARMv8.1 加的 LSE 指令。内核把两套都编进去。下面是 demo 模块里只做一次 `atomic_inc` 的函数 `add_atomic` 的真实反汇编（节选；指令和内联汇编的写法见[第 03 章](../ch03_arm64_asm/README.md)第 9 节）：
 
 ```
-  1c:	885f7c01 	ldxr	w1, [x0]	// load and mark the address
-  20:	11000421 	add	w1, w1, #0x1
-  24:	88027c01 	stxr	w2, w1, [x0]	// store only if still marked
-  28:	35ffffa2 	cbnz	w2, 1c		// somebody else wrote: retry
+  10:	14000006 	b	28		// no LSE: go to the LL/SC code
+  20:	b821001f 	stadd	w1, [x0]	// LSE: one instruction
+  24:	d65f03c0 	ret
+  ...
+  34:	885f7c01 	ldxr	w1, [x0]	// load and mark the address
+  38:	11000421 	add	w1, w1, #0x1
+  3c:	88027c01 	stxr	w2, w1, [x0]	// store only if still marked
+  40:	35ffffa2 	cbnz	w2, 34		// somebody else wrote: retry
 ```
 
 `ldxr`/`stxr` 之间要是别的 CPU 写过这个地址，`stxr` 失败（w2 非 0），从头再来。
 
-ARMv8.1 加了 **LSE** 指令（`stadd`、`ldadd`、`cas`、`swp`），一条指令完成读改写，竞争激烈时更好。内核开了 LSE 支持时，启动时检测 CPU，把指令换掉（`arch/arm64/include/asm/lse.h`）。本教程用的是第一套：内核配置里 `CONFIG_ARM64_USE_LSE_ATOMICS` 没开，QEMU 的 `cortex-a72` 也不支持（`/proc/cpuinfo` 的 `Features` 里没有 `atomics`）。
+**LSE** 指令（`stadd`、`ldadd`、`cas`、`swp`）一条完成读改写，竞争激烈时更好。内核开机和装模块时检测 CPU，有 LSE 就把开头那条 `b` 改成 `nop`（`arch/arm64/include/asm/lse.h`，过程见第 03 章 9.2 节）。QEMU 默认给本教程的 CPU 是 `cortex-a72`，没有 LSE（`/proc/cpuinfo` 的 `Features` 里没有 `atomics`），所以实验里跑的是 `ldxr`/`stxr` 那一套。
 
 ### 3.3 顺序：锁为什么要 acquire 和 release
 
