@@ -43,7 +43,7 @@ Segmentation fault
 
 ARM64 把“打断当前指令流”统称为异常。分两大类：
 
-- **同步异常**：由正在执行的指令引起。缺页（page fault，访问的地址还没有可用的映射）、权限错、`svc`（系统调用，第 09 章）、`brk`、未定义指令。
+- **同步异常**：由正在执行的指令引起。缺页（page fault，访问的地址还没有可用的映射）、权限错、`svc`（系统调用，[第 09 章](../ch09_syscall/README.md)）、`brk`、未定义指令。
 - **异步异常**：和当前指令无关。IRQ（[第 22 章](../ch22_interrupts/README.md)）、FIQ、SError。
 
 **异常级别**（EL）见[第 03 章](../ch03_arm64_asm/README.md)：用户程序在 EL0，本书虚拟机里内核在 EL1。

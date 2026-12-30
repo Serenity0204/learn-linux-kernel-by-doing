@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="588" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">带大小的结构体：新老程序和新老内核都能对上话</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">copy_struct_from_user(dst, ksize, src, usize)：usize 是用户说的大小，ksize 是内核认识的大小</text>
+<text x="32" y="126" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">一样大</text>
+<text x="200" y="126" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">用户给的</text>
+<rect x="210" y="104" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="236" y="125.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="104" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="288" y="125.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="104" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="340" y="125.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="104" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="392" y="125.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<text x="200" y="176" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">内核看到的</text>
+<rect x="210" y="154" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="236" y="175.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="154" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="288" y="175.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="154" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="340" y="175.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="154" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="392" y="175.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<rect x="690" y="104" width="478" height="84" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="710" y="136" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">整块复制</text>
+<text x="710" y="164" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">usize == ksize</text>
+<text x="32" y="250" font-size="16" fill="#0E9F6E" text-anchor="start" font-weight="700" xml:space="preserve">老程序</text>
+<text x="200" y="250" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">用户给的</text>
+<rect x="210" y="228" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="236" y="249.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="228" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="288" y="249.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="228" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="340" y="249.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="228" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="392" y="249.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<text x="200" y="300" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">内核看到的</text>
+<rect x="210" y="278" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="236" y="299.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="278" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="288" y="299.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="278" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="340" y="299.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="278" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="392" y="299.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<rect x="418" y="278" width="52" height="34" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="444" y="299.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="690" y="228" width="478" height="84" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="710" y="260" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">内核新增的字段补 0</text>
+<text x="710" y="288" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">usize &lt; ksize；0 必须表示“和从前一样”</text>
+<text x="32" y="374" font-size="16" fill="#B7860B" text-anchor="start" font-weight="700" xml:space="preserve">新程序</text>
+<text x="200" y="374" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">用户给的</text>
+<rect x="210" y="352" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="236" y="373.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="352" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="288" y="373.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="352" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="340" y="373.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="352" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="392" y="373.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<rect x="418" y="352" width="52" height="34" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="444" y="373.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">0</text>
+<text x="200" y="424" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">内核看到的</text>
+<rect x="210" y="402" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="236" y="423.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="402" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="288" y="423.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="402" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="340" y="423.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="402" width="52" height="34" rx="4" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.4"/>
+<text x="392" y="423.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<rect x="690" y="352" width="478" height="84" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="710" y="384" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">尾部全是 0：没用新功能，照常办</text>
+<text x="710" y="412" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">usize &gt; ksize；只复制认识的部分</text>
+<text x="32" y="494" font-size="16" fill="#DC2F45" text-anchor="start" font-weight="700" xml:space="preserve">尾部非 0</text>
+<rect x="210" y="472" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="236" y="493.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">flags</text>
+<rect x="262" y="472" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="288" y="493.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">src</text>
+<rect x="314" y="472" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="340" y="493.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">dst</text>
+<rect x="366" y="472" width="52" height="34" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="392" y="493.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">len</text>
+<rect x="418" y="472" width="52" height="34" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="444" y="493.32" font-size="12" fill="#1E293B" text-anchor="middle" xml:space="preserve">7</text>
+<rect x="690" y="468" width="478" height="42" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="710" y="495" font-size="15" fill="#1E293B" text-anchor="start" xml:space="preserve">返回 -E2BIG：它要的东西，这个内核给不了</text>
+<rect x="32" y="520" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="548" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">新字段只能加在末尾，并且全 0 表示旧行为。这样一个系统调用号能用很多年。</text>
+</svg>

@@ -494,4 +494,4 @@ blocking  CPU time: 0.00 s
 - 只等一件事用 completion。
 - `kthread_stop` 只是提出请求：线程要在睡眠条件里检查 `kthread_should_stop()`，自己返回。
 
-上一章：[第 07 章　字符设备](../ch07_chardev/README.md)　｜　下一章：第 09 章
+上一章：[第 07 章　字符设备](../ch07_chardev/README.md)　｜　下一章：[第 09 章　系统调用](../ch09_syscall/README.md)

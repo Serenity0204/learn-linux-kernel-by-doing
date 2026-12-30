@@ -53,7 +53,7 @@ env/lab test ch01/1 --solution    # the same tests with the reference solution
 | 06 | 内核模块与 Kbuild | [完成](steps/ch06_modules/README.md) |
 | 07 | 字符设备、proc/sysfs/debugfs | [完成](steps/ch07_chardev/README.md) |
 | 08 | 等待：阻塞、poll、异步通知 | [完成](steps/ch08_waiting/README.md) |
-| 09 | 系统调用 | 写作中 |
+| 09 | 系统调用 | [完成](steps/ch09_syscall/README.md) |
 | 10 | 设备模型、设备树、platform 驱动 | [完成](steps/ch10_device_model/README.md) |
 | 11 | MMIO、DMA、PCI 驱动 | [完成](steps/ch11_pci_dma/README.md) |
 | 12 | 物理内存与伙伴系统 | [完成](steps/ch12_buddy/README.md) |

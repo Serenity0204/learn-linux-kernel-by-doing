@@ -1,0 +1,57 @@
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -410,3 +410,4 @@
+ 467	common	open_tree_attr			sys_open_tree_attr
+ 468	common	file_getattr			sys_file_getattr
+ 469	common	file_setattr			sys_file_setattr
++470	common	lkd_echo			sys_lkd_echo
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -9,6 +9,7 @@
+ #ifndef _LINUX_SYSCALLS_H
+ #define _LINUX_SYSCALLS_H
+ 
++struct lkd_echo_args;
+ struct __aio_sigset;
+ struct epoll_event;
+ struct iattr;
+@@ -382,6 +383,8 @@
+ asmlinkage long sys_file_setattr(int dfd, const char __user *filename,
+ 				 struct file_attr __user *attr, size_t usize,
+ 				 unsigned int at_flags);
++asmlinkage long sys_lkd_echo(struct lkd_echo_args __user *uargs,
++			     size_t usize);
+ asmlinkage long sys_getcwd(char __user *buf, unsigned long size);
+ asmlinkage long sys_eventfd2(unsigned int count, int flags);
+ asmlinkage long sys_epoll_create1(int flags);
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -393,3 +393,5 @@
+ 
+ COND_SYSCALL(uretprobe);
+ COND_SYSCALL(uprobe);
++
++COND_SYSCALL(lkd_echo);
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -205,3 +205,5 @@
+ 	$(call filechk,kheaders_md5sum)
+ 
+ clean-files := kheaders.md5 kheaders-srclist kheaders-objlist
++
++obj-$(CONFIG_LKD_ECHO) += lkd_echo.o
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1897,6 +1897,12 @@
+ 
+ 	  If unsure, say Y.
+ 
++config LKD_ECHO
++	bool "lkd_echo() system call (tutorial)"
++	default y
++	help
++	  An example system call of chapter 09.
++
+ config KCMP
+ 	bool "Enable kcmp() system call" if EXPERT
+ 	help

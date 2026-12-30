@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m64748B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="538" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">读两次就可能读到两个值（double fetch）</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">长度在用户内存里，另一个线程随时能改它</text>
+<text x="150" y="112" font-size="15" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">线程 A 在内核里</text>
+<text x="150" y="236" font-size="15" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">用户内存 req-&gt;len</text>
+<text x="150" y="342" font-size="15" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">线程 B 在用户态</text>
+<polyline points="270,132 1140,132" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+<polyline points="270,256 1140,256" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+<polyline points="270,362 1140,362" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="290" y="92" width="220" height="52" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="400" y="113.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第一次读：len = 16</text>
+<text x="400" y="134.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">检查 16 &lt;= 64，通过</text>
+<rect x="290" y="216" width="220" height="44" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="400" y="243.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">16</text>
+<rect x="560" y="216" width="220" height="44" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="670" y="243.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4096</text>
+<rect x="830" y="216" width="220" height="44" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="940" y="243.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">4096</text>
+<rect x="560" y="318" width="220" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="670" y="339.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">趁机改成 4096</text>
+<text x="670" y="360.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">store</text>
+<rect x="830" y="92" width="260" height="52" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="960" y="113.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">第二次读：len = 4096</text>
+<text x="960" y="134.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">拿它去复制，缓冲区溢出</text>
+<polyline points="400,214 400,146" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<polyline points="670,316 670,262" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<polyline points="940,214 940,146" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<polyline points="270,402 1140,402" fill="none" stroke="#64748B" stroke-width="2.2" marker-end="url(#m64748B)"/>
+<text x="1140" y="424" font-size="13" fill="#5B6B82" text-anchor="end" xml:space="preserve">时间</text>
+<rect x="32" y="470" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="498" font-size="15" fill="#0E9F6E" text-anchor="middle" xml:space="preserve">正确做法：只复制一次，之后检查和使用的都是内核里的那一份。</text>
+</svg>

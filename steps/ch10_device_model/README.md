@@ -468,4 +468,4 @@ bus 表示设备怎么连接、怎么匹配驱动；class 表示设备提供什�
 
 ---
 
-上一章：第 09 章　｜　下一章：[第 11 章 MMIO、DMA、PCI 驱动](../ch11_pci_dma/README.md)
+上一章：[第 09 章　系统调用](../ch09_syscall/README.md)　｜　下一章：[第 11 章 MMIO、DMA、PCI 驱动](../ch11_pci_dma/README.md)

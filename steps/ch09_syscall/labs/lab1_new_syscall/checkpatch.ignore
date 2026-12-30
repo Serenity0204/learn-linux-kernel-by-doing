@@ -1,0 +1,4 @@
+# user/echotest.c is a userspace test, not kernel code
+PREFER_KERNEL_TYPES  userspace uses stdint.h
+ENOSYS  the test has to report that the system call is missing
+LONG_LINE_STRING  the message is printed as one line

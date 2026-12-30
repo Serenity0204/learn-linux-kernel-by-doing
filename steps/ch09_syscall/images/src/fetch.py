@@ -1,0 +1,21 @@
+from _common import *
+
+f = Fig(1200, 540, "读两次就可能读到两个值（double fetch）", "长度在用户内存里，另一个线程随时能改它")
+f.text(150, 112, "线程 A 在内核里", 15, PURPLE, "middle", bold=True)
+f.text(150, 236, "用户内存 req->len", 15, BLUE, "middle", bold=True)
+f.text(150, 342, "线程 B 在用户态", 15, ORANGE, "middle", bold=True)
+for y in (132, 256, 362):
+    f.line([(270, y), (1140, y)], LINE, 1.5, dash="4 5")
+f.box(290, 92, 220, 52, "第一次读：len = 16", GREEN, "检查 16 <= 64，通过", 14)
+f.cells(290, 216, 220, 44, ["16"], BLUE, 15)
+f.cells(560, 216, 220, 44, [("4096", RED)], BLUE, 15)
+f.cells(830, 216, 220, 44, [("4096", RED)], BLUE, 15)
+f.box(560, 318, 220, 52, "趁机改成 4096", ORANGE, "store", 14)
+f.box(830, 92, 260, 52, "第二次读：len = 4096", RED, "拿它去复制，缓冲区溢出", 14)
+f.arrow(400, 214, 400, 146, BLUE)
+f.arrow(670, 316, 670, 262, ORANGE)
+f.arrow(940, 214, 940, 146, RED)
+f.arrow(270, 402, 1140, 402, GRAY)
+f.text(1140, 424, "时间", 13, SOFT, "end")
+f.footer(("正确做法：只复制一次，之后检查和使用的都是内核里的那一份。", GREEN))
+f.save(__file__, "ch09_fetch")
