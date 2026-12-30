@@ -245,7 +245,7 @@ module_put(src->owner);
 
 引用计数只管「能不能开始卸载」。一旦开始，`exit` 函数要负责收回模块留在外面的一切：注销注册过的接口、`free_irq`、停定时器、`cancel_work_sync()`、停内核线程；用过 `call_rcu()` 且回调在模块里的，还要 `rcu_barrier()`（这几样东西后面的章节讲，这里记住原则就够）。漏一样，就是一颗定时炸弹。
 
-没有 `exit` 函数的模块装上就卸不掉。`rmmod -f` 需要 `CONFIG_MODULE_FORCE_UNLOAD`，发行版和本书的内核都不开。
+没有 `exit` 函数的模块装上就卸不掉。`rmmod -f` 需要 `CONFIG_MODULE_FORCE_UNLOAD`，本书的内核不开；就算内核开了，强行卸掉正在被使用的模块多半也是 oops。
 
 ---
 

@@ -154,6 +154,6 @@ WARNING: CPU: 0 PID: 64 at lib/list_debug.c:32 __list_add_valid_or_report+0xd8/0
 ## 想更进一步
 
 - 给每一阶加一个位图或计数，让 `mb_show()` 不用遍历。
-- 模仿 pcp：给 order 0 做一个每 CPU 的小缓存。此时检查器会怎么看？（本环境未验证）
+- 模仿 pcp：给 order 0 做一个每 CPU 的小缓存。此时检查器会怎么看？（会不认账：缓存里的页没有还给空闲链表，第 3 步会报某一阶的空闲块数目不对。和内核一样，pcp 里的页不算在 buddy 的空闲链表上。）
 
 回到：[第 12 章](../../README.md)

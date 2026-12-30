@@ -175,6 +175,6 @@ preempt_count: 1, expected: 0
 
 ## 想更进一步
 
-- 把 `free_lock`、`busy_lock` 换成两个 `struct pool` 里的成员，在同一处循环里 `spin_lock_init()`。即使顺序正确，lockdep 也会报递归。为什么？查 `spin_lock_nested()`（未在本环境验证）。
+- 把 `free_lock`、`busy_lock` 换成两个 `struct pool` 里的成员，在同一处循环里 `spin_lock_init()`。即使顺序正确，lockdep 也会报递归。为什么？报告标题是 `possible recursive locking detected`，两把锁的名字都是 `&pools[i].lock`：同一处初始化的锁算同一类。查 `spin_lock_nested()`。
 
 回到：[第 20 章](../../README.md)

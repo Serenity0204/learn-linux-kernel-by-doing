@@ -266,7 +266,7 @@ timer_shutdown_sync(&d->timer);
 
 手算 `mod_timer(t, jiffies + 250)`（1 秒）：250 落在第 1 层（63 到 503 个 jiffy），粒度 8 个 jiffy（32 ms），所以可能晚几十毫秒。Lab 23/2 量出来在几毫秒到三十毫秒之间。超时类定时器绝大多数在到期前就被取消，这点误差无所谓。
 
-**回调在哪个 CPU 上跑？** `mod_timer` 把定时器挂在调用者所在 CPU 的时间轮上。但开了 `NO_HZ` 时，如果到期那一刻这个 CPU 正空闲、节拍停着，内核通常不叫醒它，而是让一个醒着的 CPU 代为执行回调（`kernel/time/timer_migration.c`，`timer_expire_remote`）。所以别在回调里假设 CPU 号。一定要固定，就用 `add_timer_on()`，或者 `timer_setup()` 时给 `TIMER_PINNED` 标志。这一段按源码写，未在本环境观察到。
+**回调在哪个 CPU 上跑？** `mod_timer` 把定时器挂在调用者所在 CPU 的时间轮上。但开了 `NO_HZ` 时，如果到期那一刻这个 CPU 正空闲、节拍停着，内核通常不叫醒它，而是让一个醒着的 CPU 代为执行回调（`kernel/time/timer_migration.c`，`timer_expire_remote`）。所以别在回调里假设 CPU 号。一定要固定，就用 `add_timer_on()`，或者 `timer_setup()` 时给 `TIMER_PINNED` 标志。在 4 个 CPU 的虚拟机里（`SMP=4 env/vm shell`）让每个 CPU 上的线程装一个几百毫秒后到期的定时器、装完就退出，回调打印装定时器的和正在跑的 CPU 号：多数时候两个号不一样。
 
 ### 7.3 hrtimer
 

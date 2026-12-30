@@ -28,7 +28,7 @@ struct lkdser {
 	struct miscdevice misc;
 	int index;		/* the N of /dev/lkdserN */
 	struct kref ref;	/* one for the PCI device, one per open file */
-	spinlock_t lock;	/* IER and "dead" */
+	spinlock_t lock;	/* IER, the DLAB bit and "dead" */
 	bool dead;		/* the PCI device is gone, registers too */
 
 	/* one producer and one consumer each, so no lock is needed */

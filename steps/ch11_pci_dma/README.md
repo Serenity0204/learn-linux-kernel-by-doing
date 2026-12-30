@@ -319,7 +319,7 @@ DMA-API: pci 0000:00:05.0: device driver has pending DMA allocations while relea
 
 `edu` 卡一次做一件事，CPU 把地址、长度、命令写进寄存器，再等。真正的高速设备（NVMe 盘、网卡）让 CPU **不用等**：命令排在内存里的环形队列上，设备自己去取。
 
-`edu` 卡没有队列，所以这一节没有实验：内容来自 6.18 的 NVMe 驱动和内核文档，未在本环境验证。把它当作读 NVMe 驱动之前的地图。
+`edu` 卡没有队列，所以本章的 lab 里没有这一节的实验。要亲手做一遍，是 [mynvme](../../projects/mynvme/README.md) 这个 project：从零写 NVMe 驱动，队列、门铃、phase 位、PRP 清单都在 QEMU 里实现并测试。这里先当作读 NVMe 驱动之前的地图。
 
 ![NVMe 式的队列](images/ch11_ring.svg)
 

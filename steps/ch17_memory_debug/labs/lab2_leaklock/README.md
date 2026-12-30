@@ -226,7 +226,7 @@ ffff80007b9a3e08 (config_lock){....}-{4:4}, at: reload_fn+0x28/0x50 [leaklock]
 
 ## 想更进一步
 
-- 把第 4 步改成 `mutex_lock_nest_lock()`：用一把外层锁 `bank_lock` 保证任何时候只有一个转账在嵌套拿锁（未在本环境验证）。
+- 把第 4 步改成 `mutex_lock_nest_lock()`：用一把外层锁 `bank_lock` 保证任何时候只有一个转账在嵌套拿锁。两把账户锁都要用它拿；只给第二把用，调试内核会报 `DEBUG_LOCKS_WARN_ON(!hlock->nest_lock)`。
 - 读 `Documentation/dev-tools/kmemleak.rst`，试试 `echo dump=<地址>`。
 
 回到：[第 17 章](../../README.md)

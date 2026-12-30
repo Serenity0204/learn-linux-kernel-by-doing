@@ -190,6 +190,6 @@ ffff000007964cc8 (&edu->lock){?...}-{2:2}, at: events_show+0x50/0x158 [edushare]
 ## 想更进一步
 
 - 让慢活在卡自己的 workqueue 里做，硬函数返回 `IRQ_HANDLED`。比较卡 B 的延迟。
-- 启动参数加 `threadirqs`，看哪些处理函数变成了线程。（本环境未验证）
+- 启动参数加 `threadirqs`（在仓库根目录 `KARGS=threadirqs env/lab shell ch22/2`），用 `ps | grep irq/` 看哪些处理函数变成了线程。本虚拟机里串口、RTC、virtio 的会出现，时钟中断（`arch_timer`）不会：它是每 CPU 中断。
 
 回到：[第 22 章](../../README.md)

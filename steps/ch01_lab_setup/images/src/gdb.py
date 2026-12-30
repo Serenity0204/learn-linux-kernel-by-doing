@@ -25,7 +25,7 @@ f.text(680, 164, "寄存器", 14, INK, bold=True)
 f.cells(760, 146, 180, 30, ["pc"], ORANGE)
 f.cells(940, 146, 180, 30, ["sp"], GRAY)
 f.text(680, 216, "客户机内存里的内核代码（每格一个函数）", 14, INK, bold=True)
-for i, (name, addr) in enumerate((("primary_entry", "…80b2b088"), ("start_kernel", "…80b30a28"), ("__primary_switched", "…80b39660"))):
+for i, (name, addr) in enumerate((("primary_entry", "…80b4b088"), ("start_kernel", "…80b50a28"), ("__primary_switched", "…80b596b0"))):
     y = 232 + 56 * i
     hit = name == "start_kernel"
     f.rect(760, y, 360, 46, PALE[RED] if hit else PALE[PURPLE], RED if hit else PURPLE, rx=6)

@@ -132,6 +132,8 @@ ERROR: modpost: module lkduser uses symbol lkd_source_register from namespace LK
 
 **动手**：`TODO(4)`：写 `lkd_table_sample()`，在 `lkdstat_main.c` 的 `sample_set()` 里调用它。注意 `echo` 送来的字符串末尾有换行（起始代码里的 `find_slot()` 已经用 `sysfs_streq()` 处理）。`sample()` 可能睡很久，**调用时不要拿着锁**。
 
+注意还有一把不归你管的锁：sysfs 调参数的 `.set`、`.get` 时，拿着这个模块自己的参数互斥锁（`kernel/params.c:param_attr_store`、`param_attr_show`）。所以 `sample()` 睡着的时候，另一个进程读 `lkdstat` 的 `report` 或写 `sample` 照样会等它。不拿 `table_lock` 保证的是注册和注销不被挡住。真实驱动里会长时间睡眠的接口，应该做成字符设备或 debugfs 文件，不用模块参数。
+
 **你应该看到**：`✓ 第 4 步：lkdstat 回头调用 lkduser`。没做时：
 
 ```

@@ -218,7 +218,8 @@ static ssize_t edu_read(struct file *file, char __user *buf,
 		return -ENODEV;
 	if (copy_to_user(buf, &seq, sizeof(seq)))
 		return -EFAULT;
-	WRITE_ONCE(f->want, 0);
+	/* another thread may have submitted the next one meanwhile: keep that */
+	cmpxchg(&f->want, seq, 0);
 	return sizeof(seq);
 }
 

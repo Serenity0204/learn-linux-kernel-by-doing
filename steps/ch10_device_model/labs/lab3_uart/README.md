@@ -143,7 +143,7 @@ echo $d > /sys/bus/pci/drivers_probe
 
 **动手**：`TODO(5)`。
 - `write`：`tx_mutex`；满则 `O_NONBLOCK` 返回 `-EAGAIN`，否则睡；`kfifo_from_user()`；然后在 `spin_lock_irqsave(&s->lock)` 下开 `UART_IER_THRI`。
-- 处理函数：`IER` 开了 `THRI` 且 `LSR_THRE`：最多取 16 字节写 `UART_TX`；环空了就**关掉 `THRI`**；`tx_irqs` 加一；唤醒 `tx_wq`。改 `IER` 也在 `s->lock` 下。
+- 处理函数：`IER` 开了 `THRI` 且 `LSR_THRE`：最多取 16 字节写 `UART_TX`；环空了就**关掉 `THRI`**；`tx_irqs` 加一；唤醒 `tx_wq`。改 `IER` 也在 `s->lock` 下。整个处理函数都要拿这把锁：读 `regs` 文件时会临时置 `UART_LCR_DLAB`，这期间偏移 0、1 读到的是除数而不是数据和 `IER`，另一个 CPU 上的中断处理不能插进来。
 
 **你应该看到**：`✓ 第 5 步：发送中断：32 KiB 一字不差`。
 

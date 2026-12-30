@@ -144,7 +144,7 @@ CONFIG_NET=y
 
 ```
 $ grep -w start_kernel $LKD_WORK/build-base/System.map
-ffff800080b30a28 T start_kernel
+ffff800080b50a28 T start_kernel
 ```
 
 ### 交叉编译
@@ -220,14 +220,14 @@ panic("No working init found. " /* ... */);
 执行成功时，这个内核线程**变成**用户进程，从此在用户态运行。日志上是这一行：
 
 ```
-[    0.557779] Run /init as init process
+[    0.990734] Run /init as init process
 ```
 
 ---
 
 ## 7. initramfs：放在内存里的根文件系统
 
-内核启动后需要一个 `/`。磁盘要驱动、要文件系统，步骤多。**initramfs** 简单得多：它是一个压缩过的 cpio 归档，内核启动时解到内存文件系统里（`init/initramfs.c`，日志里的 `Unpacking initramfs...`）。
+内核启动后需要一个 `/`。磁盘要驱动、要文件系统，步骤多。**initramfs** 简单得多：它是一个压缩过的 cpio 归档，内核启动时解到内存文件系统里（`init/initramfs.c`，本书内核的日志里是 `Trying to unpack rootfs image as initramfs...`）。
 
 `env/make-rootfs.sh` 的做法：
 
@@ -253,15 +253,15 @@ if (unlikely(is_global_init(tsk)))
 亲手试一下：加命令行参数 `rdinit=/bin/true`，让第一个程序立刻结束。本环境的输出：
 
 ```
-[    1.291194] Run /bin/true as init process
-[    1.398596] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
-[    1.399936] CPU: 1 UID: 0 PID: 1 Comm: true Not tainted 6.18.71 #7 PREEMPT 
-[    1.400603] Hardware name: linux,dummy-virt (DT)
-[    1.401183] Call trace:
-[    1.401827]  show_stack+0x1c/0x30 (C)
+[    0.949272] Run /bin/true as init process
+[    1.021214] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+[    1.021747] CPU: 0 UID: 0 PID: 1 Comm: true Not tainted 6.18.71 #1 PREEMPT 
+[    1.022031] Hardware name: linux,dummy-virt (DT)
+[    1.022248] Call trace:
+[    1.022417]  show_stack+0x1c/0x30 (C)
 ...
-[    1.404575]  panic+0x50/0x58
-[    1.404796]  do_exit+0x874/0x9a0
+[    1.023741]  panic+0x50/0x58
+[    1.023869]  do_exit+0x870/0x9f0
 ```
 
 ### 第一次看 panic，按这个顺序
@@ -294,7 +294,7 @@ gdb-multiarch -iex "add-auto-load-safe-path $LKD_WORK" \
 Thread 1 hit Breakpoint 1, start_kernel () at .../linux/init/main.c:884
 (gdb) bt
 #0  start_kernel () at .../linux/init/main.c:884
-#1  0xffff800080b396e8 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
+#1  0xffff800080b59738 in __primary_switched () at .../linux/arch/arm64/kernel/head.S:246
 (gdb) print init_task.comm
 $1 = "swapper\000\000\000\000\000\000\000\000"
 ```
@@ -310,7 +310,7 @@ $1 = "swapper\000\000\000\000\000\000\000\000"
 停在 `run_init_process` 看调用栈，会见到：
 
 ```
-#1  0xffff8000808585f0 in kernel_init (unused=<optimized out>) at .../linux/init/main.c:1482
+#1  0xffff800080878798 in kernel_init (unused=<optimized out>) at .../linux/init/main.c:1482
 ```
 
 内核用 `-O2` 编译（`CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y`），有些变量只活在寄存器里，用完就被覆盖了。单步时行号前后跳也是同一个原因。主线内核**没有 `-O0` 选项**。对策：往上下层栈帧找同一个值、打印全局结构体，或看反汇编 `disassemble`。
@@ -437,14 +437,14 @@ dev      init     mnt      root     sys      usr
 
 ## 15. 练习
 
-1. `System.map` 里 `_text` 是 `ffff800080000000`，`start_kernel` 是 `ffff800080b30a28`。它离内核开头多远？约多少 MB？
+1. `System.map` 里 `_text` 是 `ffff800080000000`，`start_kernel` 是 `ffff800080b50a28`。它离内核开头多远？约多少 MB？
 2. 片段里写了 `CONFIG_9P_FS=m`，`CONFIG_NET_9P=y`。`9p` 的代码最后在哪里？
 3. `/init` 里最后一行如果是 `exec sh`，在 shell 里输入 `exit` 会怎样？
 4. 不加 `-S` 只加 `-s` 启动 QEMU，连上 GDB 后对 `start_kernel` 下断点，会停住吗？
 
 <details><summary>答案</summary>
 
-1. `0xb30a28` = 11733544 字节，约 11.2 MiB。
+1. `0xb50a28` = 11864616 字节，约 11.3 MiB。
 2. 编成模块 `9p.ko`。要先加载它（根文件系统里也得有它），才能挂共享目录。本书片段没有这样做。
 3. `exec` 让 shell 顶替了 PID 1，`exit` 就是 PID 1 退出，内核 panic。`env/init` 用循环启动 shell 就是为了避免这个。
 4. 通常不会。启动只要约一秒，等你连上时 `start_kernel` 早已执行过，而它只执行一次。

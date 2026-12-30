@@ -30,6 +30,7 @@ fail() {
 	exit 1
 }
 send() { sh -c "echo $1 > /proc/faulty" 2>/dev/null; }
+objects() { awk '$1 == "kmalloc-64" {print $2}' /proc/slabinfo; }
 clean() { ! dmesg | grep -qE "$bad"; }
 said() { dmesg | grep -q "faulty: $1"; }
 
@@ -50,7 +51,13 @@ case $n in
 	clean || fail "flush still crashes"
 	said "flushed 150 bytes" || fail "expected 'flushed 150 bytes'"
 	send flush || fail "the second flush failed"
-	clean || fail "the second flush crashes" ;;
+	clean || fail "the second flush crashes"
+	# 1000 more rounds of 5 items: a fix that no longer frees them shows here
+	before=$(objects)
+	i=0
+	while [ $i -lt 1000 ]; do echo flush > /proc/faulty; i=$((i + 1)); done
+	more=$(($(objects) - before))
+	[ $more -lt 2500 ] || fail "1000 flushes left $more more objects in kmalloc-64: are the items still freed?" ;;
 5)	send "calib 2" && fail "calib 2: mode 2 has no table, the write should fail"
 	clean || fail "calib 2 still crashes"
 	cat /proc/faulty > out5 &

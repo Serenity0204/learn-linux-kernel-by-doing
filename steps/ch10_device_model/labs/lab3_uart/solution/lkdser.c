@@ -28,7 +28,7 @@ struct lkdser {
 	struct miscdevice misc;
 	int index;		/* the N of /dev/lkdserN */
 	struct kref ref;	/* one for the PCI device, one per open file */
-	spinlock_t lock;	/* IER and "dead" */
+	spinlock_t lock;	/* IER, the DLAB bit and "dead" */
 	bool dead;		/* the PCI device is gone, registers too */
 
 	/* one producer and one consumer each, so no lock is needed */
@@ -73,8 +73,12 @@ static irqreturn_t lkdser_irq(int irq, void *data)
 	u8 lsr, byte;
 	int i;
 
-	if (reg_read(s, UART_IIR) & UART_IIR_NO_INT)
+	/* the whole handler: regs_show() sets DLAB, which hides RX and IER */
+	spin_lock(&s->lock);
+	if (reg_read(s, UART_IIR) & UART_IIR_NO_INT) {
+		spin_unlock(&s->lock);
 		return IRQ_NONE;
+	}
 
 	lsr = reg_read(s, UART_LSR);
 	while (lsr & UART_LSR_DR) {
@@ -86,7 +90,6 @@ static irqreturn_t lkdser_irq(int irq, void *data)
 	}
 	wake_up_interruptible(&s->rx_wq);
 
-	spin_lock(&s->lock);
 	if ((reg_read(s, UART_IER) & UART_IER_THRI) && (lsr & UART_LSR_THRE)) {
 		s->tx_irqs++;
 		for (i = 0; i < FIFO_DEPTH && kfifo_get(&s->tx, &byte); i++)

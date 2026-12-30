@@ -237,7 +237,7 @@ void sock_def_readable(struct sock *sk)
 
 netfilter 在 IP 层有 5 个钩子。任何人可以用 `nf_register_net_hook()` 挂函数，返回判决：`NF_ACCEPT` 放行，`NF_DROP` 丢掉（核心代码替你释放 skb，记原因 `NETFILTER_DROP`），`NF_STOLEN` 表示「skb 归我了」。
 
-- **nftables**（以及旧的 iptables）就是挂在这些钩子上的规则引擎。现在发行版的 `iptables` 命令多半是翻译成 nftables 规则的兼容层（虚拟机里没有这两个命令，未在本环境验证）。
+- **nftables**（以及旧的 iptables）就是挂在这些钩子上的规则引擎。现在发行版的 `iptables` 命令多半是翻译成 nftables 规则的兼容层（在本书的 Ubuntu 24.04 宿主机上，`iptables -V` 输出 `iptables v1.8.10 (nf_tables)`；虚拟机里没有装这两个命令）。
 - **conntrack** 在优先级 -200 处记录每条连接。有状态防火墙和 NAT 都靠它，有规则用到它时内核才挂上这个钩子。表满了、又没有可淘汰的旧项时，新连接的包被丢掉，`dmesg` 里出现 `nf_conntrack: table full, dropping packet`。
 - **XDP** 和 **tc**（6.6 起的 tcx）是更早的钩子，挂 eBPF 程序（[第 25 章](../ch25_perf_ebpf/README.md)）。XDP 在驱动里、还没分配 skb 时就能丢包或改发，抗 DDoS 和负载均衡用它；xlb 项目专门做这个。
 
@@ -268,7 +268,7 @@ netfilter 在 IP 层有 5 个钩子。任何人可以用 `nf_register_net_hook()
 ### 零拷贝（大纲）
 
 - `sendfile()`：文件页直接挂到 skb 的 `frags[]` 上，不经过用户缓冲区。内核内部现在靠 `MSG_SPLICE_PAGES`。
-- `MSG_ZEROCOPY`（先设 `SO_ZEROCOPY`）：用户缓冲区直接给网卡。发完之前不能改，完成通知从 socket 的错误队列读。只有大块数据划算（这一项未在本环境验证）。
+- `MSG_ZEROCOPY`（先设 `SO_ZEROCOPY`）：用户缓冲区直接给网卡。发完之前不能改，完成通知从 socket 的错误队列读。只有大块数据划算。走环回时内核照样复制：在本书虚拟机里发 64 KiB 到 `127.0.0.1`，完成通知带着 `SO_EE_CODE_ZEROCOPY_COPIED`。真网卡上的效果未在本环境验证。
 
 ---
 
