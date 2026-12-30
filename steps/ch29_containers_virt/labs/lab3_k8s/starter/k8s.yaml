@@ -1,0 +1,9 @@
+# TODO(2): a Deployment named web: 2 replicas, label app=web, one container named
+# web with image lkd/web:1 (the test puts its own tag there) and
+# imagePullPolicy: Never. Give it requests 50m / 16Mi and limits 200m / 32Mi.
+#
+# TODO(3): a Service named web: port 80 to port 8080 of those pods.
+#
+# TODO(4): a readiness probe on /readyz (every 2 s, 1 failure is enough) and a
+# liveness probe on /healthz (every 2 s, 3 failures). Add
+# terminationGracePeriodSeconds: 10 while you are there.

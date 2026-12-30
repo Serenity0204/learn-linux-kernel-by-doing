@@ -25,7 +25,7 @@ else
   [[ $unit != */* ]] || [ ${#labdirs[@]} -gt 0 ] || { echo "no lab $unit" >&2; exit 2; }
 fi
 export GATE_OUT=${GATE_OUT:-${TMPDIR:-/tmp}/lkd-gate/${unit/\//-}${last:+-$last}}
-rm -rf "$GATE_OUT"; mkdir -p "$GATE_OUT/fail"
+rm -rf "$GATE_OUT"; mkdir -p "$GATE_OUT/fail" "$GATE_OUT/skip"
 
 # ---- static parts, each in the background; a part that fails leaves fail/<name> ----
 part() {  # part <name> <command...>
@@ -106,6 +106,8 @@ job() {
   local name=$1 expect=$2 tag=$3 log code why=; shift 3
   log=$GATE_OUT/$(tr -c 'a-zA-Z0-9\n' - <<< "$name").log
   RUN_TAG=$tag "$@" > "$log" 2>&1; code=$?
+  # 77: a lab that needs a tool this computer does not have (nothing was tested)
+  [ $code != 77 ] || { echo "$name: $(tail -1 "$log")" > "$GATE_OUT/skip/$(basename "$log" .log)"; return 0; }
   case $expect in
   pass|clean) [ $code = 0 ] || why="it fails (exit $code)" ;;
   # a starter has to build and load, and then fail a test
@@ -151,10 +153,14 @@ if [ -z "$static" ]; then
 fi
 wait
 
+if [ -n "$(ls "$GATE_OUT/skip")" ]; then
+  echo "NOT TESTED:"; cat "$GATE_OUT/skip"/*
+fi
 if [ -n "$(ls "$GATE_OUT/fail")" ]; then
   for f in "$GATE_OUT/fail"/*; do echo "== ${f##*/}"; head -40 "$f"; done
   echo "gate $unit${last:+ $last}: FAILED (logs in $GATE_OUT)"; exit 1
 fi
 extra=; [ -f "$GATE_OUT/figures.png" ] && extra=", figures $GATE_OUT/figures.png"
 [ -s "$GATE_OUT/refs.txt" ] && extra+=", chapter references $GATE_OUT/refs.txt"
+[ -z "$(ls "$GATE_OUT/skip")" ] || extra+=", SOME VM OR HOST TESTS SKIPPED (see above)"
 echo "gate $unit${last:+ $last}: OK${static:+ (static only, VM runs skipped)}$extra"

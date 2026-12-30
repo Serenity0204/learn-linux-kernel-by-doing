@@ -1,0 +1,4 @@
+# a userspace program: the guest code is a block of asm() and its two ends are
+# symbols of this file, and there is no u64 type outside the kernel
+AVOID_EXTERNS		the labels guest_start and guest_end of the asm() block
+PREFER_KERNEL_TYPES	uint64_t is the userspace type

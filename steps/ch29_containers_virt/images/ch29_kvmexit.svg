@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0E9F6E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E9F6E"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">客户机写一个字节到“串口”，走过的路</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">nVHE 的情形：宿主内核在 EL1，EL2 里只有一小段切换代码（VHE 下 ②③ 合在宿主内核里）</text>
+<rect x="50" y="92" width="230" height="36" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="165" y="115.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">客户机 (EL1)</text>
+<polyline points="165,128 165,548" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+<rect x="300" y="92" width="230" height="36" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="415" y="115.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">EL2</text>
+<polyline points="415,128 415,548" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+<rect x="590" y="92" width="230" height="36" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="705" y="115.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">宿主内核 KVM</text>
+<polyline points="705,128 705,548" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+<rect x="905" y="92" width="230" height="36" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1020" y="115.4" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">你的程序 (EL0)</text>
+<polyline points="1020,128 1020,548" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4 5"/>
+<polyline points="1020,168 705,168" fill="none" stroke="#0E9F6E" stroke-width="2.2" marker-end="url(#m0E9F6E)"/>
+<text x="862.5" y="159" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">① ioctl(KVM_RUN)</text>
+<polyline points="705,206 415,206" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="560" y="197" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">② hvc：请切过去</text>
+<polyline points="415,244 165,244" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="290" y="235" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">③ 装好客户机寄存器，eret</text>
+<rect x="60" y="262" width="210" height="40" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="165" y="287.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">strb w3, [x1]</text>
+<polyline points="165,342 415,342" fill="none" stroke="#DC2F45" stroke-width="2.2" marker-end="url(#mDC2F45)"/>
+<text x="290" y="333" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">④ stage-2 缺页，陷入</text>
+<polyline points="415,382 705,382" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="560" y="373" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑤ 保存客户机，切回宿主</text>
+<rect x="590" y="398" width="230" height="48" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="705" y="426.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">这地址没有内存：是设备</text>
+<polyline points="705,488 1020,488" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="862.5" y="479" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">⑥ KVM_RUN 返回，exit_reason = MMIO</text>
+<rect x="905" y="500" width="230" height="40" rx="8" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.8"/>
+<text x="1020" y="525.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">write(1, data, 1)</text>
+<text x="600" y="578" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">然后回到 ①，内核先把这条指令跳过去，客户机从下一条继续</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">打印一个字节 = 一次完整的往返。virtio 存在的理由就是把这种往返变少</text>
+</svg>

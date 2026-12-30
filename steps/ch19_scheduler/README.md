@@ -207,7 +207,7 @@ found:
 
 **能量感知调度（EAS）**：big.LITTLE 这类芯片上大小核能力不同。有能耗模型、用 `schedutil` 调频且系统没有过载时，唤醒路径先走 `find_energy_efficient_cpu()`，选预计最省电又放得下的核。过载后退回普通均衡。本书虚拟机核都相同，**未在本环境验证**。
 
-**绑核**：`sched_setaffinity()`（命令 `taskset`）限制任务能跑的 CPU；内核线程用 `kthread_bind()`。按组限制 CPU（cpuset、cgroup 配额）在第 29 章。
+**绑核**：`sched_setaffinity()`（命令 `taskset`）限制任务能跑的 CPU；内核线程用 `kthread_bind()`。按组限制 CPU（cpuset、cgroup 配额）在[第 29 章](../ch29_containers_virt/README.md)。
 
 **per-CPU 数据**：`DEFINE_PER_CPU()` 给每个 CPU 一份变量，各写各的，不抢缓存行。但“读出、计算、写回”中间如果被抢占，另一个任务会在同一个 CPU 上改同一份。要用 `get_cpu_ptr()` / `put_cpu_ptr()`（关抢占）包起来；单个的 `this_cpu_inc()` 本身是安全的。关抢占挡不住中断，中断里也改时要关中断。
 

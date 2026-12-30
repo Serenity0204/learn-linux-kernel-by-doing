@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="mDC2F45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2F45"/></marker><marker id="mEA8A0B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA8A0B"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="558" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两级地址翻译：客户机以为的物理地址还要再翻一次</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">lab 29/2 的客户机：64 KiB 内存放在 0x80000000，串口放在 0x09000000</text>
+<text x="200" y="112" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">客户机虚拟地址 (GVA)</text>
+<text x="600" y="112" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">客户机物理地址 (IPA)</text>
+<text x="1000" y="112" font-size="16" fill="#EA8A0B" text-anchor="middle" font-weight="700" xml:space="preserve">真实物理地址 (PA)</text>
+<rect x="70" y="140" width="260" height="52" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="200" y="170.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">MMU 关着：GVA = IPA</text>
+<rect x="470" y="140" width="260" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="170.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">0x80000000 内存第 0 页</text>
+<rect x="870" y="140" width="260" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1000" y="170.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">某一页 PA（你 mmap 的那页）</text>
+<rect x="470" y="210" width="260" height="52" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="600" y="240.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">0x80001000 … 0x8000f000</text>
+<rect x="870" y="210" width="260" height="52" rx="8" fill="#FEE9C7" stroke="#EA8A0B" stroke-width="1.8"/>
+<text x="1000" y="240.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">散在各处的页</text>
+<rect x="470" y="330" width="260" height="52" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="600" y="360.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">0x09000000 串口</text>
+<rect x="870" y="330" width="260" height="52" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="1000" y="360.68" font-size="13" fill="#1E293B" text-anchor="middle" xml:space="preserve">stage-2 页表里故意没有</text>
+<polyline points="330,166 470,166" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="400" y="158" font-size="13" fill="#0284C7" text-anchor="middle" xml:space="preserve">stage 1</text>
+<polyline points="730,166 870,166" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<text x="800" y="158" font-size="13" fill="#EA8A0B" text-anchor="middle" xml:space="preserve">stage 2</text>
+<polyline points="730,236 870,236" fill="none" stroke="#EA8A0B" stroke-width="2.2" marker-end="url(#mEA8A0B)"/>
+<polyline points="730,356 860,356" fill="none" stroke="#DC2F45" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#mDC2F45)"/>
+<text x="800" y="344" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">访问即陷入</text>
+<text x="200" y="250" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">客户机自己的页表管</text>
+<text x="200" y="270" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">（TTBR0_EL1 / TTBR1_EL1）</text>
+<text x="1000" y="290" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">宿主 KVM 管（VTTBR_EL2），第一次访问才填</text>
+<rect x="32" y="420" width="1136" height="56" rx="8" fill="#FBF0C9" stroke="#B7860B" stroke-width="1.8"/>
+<text x="600" y="453.4" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">同一套机制做两件事：内存按需分给虚拟机（像缺页），设备地址留空就变成“退出给用户态模拟”</text>
+<rect x="32" y="490" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="518" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">客户机看不到真实物理地址，也改不了 stage-2：这是虚拟机隔离的底线</text>
+</svg>

@@ -17,7 +17,7 @@
 - 一个 8 线程的服务，`fork` 出来的子进程里只剩 1 个线程。
 - 启动脚本拉起的守护进程，终端一关就死了。
 
-本章按一生的顺序讲：出生（`fork`/`clone`）、换装（`execve`）、睡和醒、收信号、让出 CPU、退出、收尸。调度器**挑谁**运行是[第 19 章](../ch19_scheduler/README.md)的事，namespace 和 cgroup 是第 29 章的事。
+本章按一生的顺序讲：出生（`fork`/`clone`）、换装（`execve`）、睡和醒、收信号、让出 CPU、退出、收尸。调度器**挑谁**运行是[第 19 章](../ch19_scheduler/README.md)的事，namespace 和 cgroup 是[第 29 章](../ch29_containers_virt/README.md)的事。
 
 ---
 
