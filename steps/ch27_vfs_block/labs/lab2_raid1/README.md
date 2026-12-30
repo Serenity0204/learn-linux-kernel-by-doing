@@ -36,7 +36,7 @@ env/lab test ch27/2 1     # fails for now
 
 这里**不能直接用 `debug` 内核**。它开着 `CONFIG_DEBUG_KOBJECT_RELEASE`：故意把 kobject 的清理推迟 1–4 秒，好抓出「还没清理完就释放了内存」的代码。6.18 的块层正好有这样一处：`disk_release()`（`block/genhd.c`）放掉 `gendisk` 里内嵌的 `queue_kobj` 之后，马上释放整个 `gendisk`，推迟用的定时器就留在已释放的内存里。另外，磁盘本身的释放也被推迟，如果这时模块已经卸载，内核读它的 `disk->fops` 会 Oops。这不是你的驱动写错了：任何块设备删盘都一样，树内的 `zram` 反复增删盘，KASAN 照样报 use-after-free。驱动绕不开它。
 
-所以另编一个 `blkdebug` 内核：和 `debug` 完全一样，只去掉这一个选项（`env/configs/blkdebug.config`）。编一次约 20 分钟（4 核，同时还有别的任务在跑时测得），占 2 GB 磁盘：
+所以另编一个 `blkdebug` 内核：和 `debug` 完全一样，只去掉这一个选项（`env/configs/blkdebug.config`）。编一次约 10 分钟（4 核，同时还有别的任务在跑时测得），占 2 GB 磁盘：
 
 ```bash
 env/build-kernel.sh blkdebug

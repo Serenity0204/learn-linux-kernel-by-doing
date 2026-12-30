@@ -61,7 +61,7 @@ env/vm shell                      # boot
 | 脚本 | 做什么 | 时间 |
 |---|---|---|
 | `env/setup.sh` | 用 apt 装交叉编译器、QEMU、`gdb-multiarch` 和编内核要的工具 | 看网速（未计时） |
-| `env/build-kernel.sh` | 第一次时 `git clone --depth 1` 下载 6.18.71 源码；配置；编译 | 编译约 6 分钟（4 核），下载另计 |
+| `env/build-kernel.sh` | 第一次时 `git clone --depth 1` 下载 6.18.71 源码；配置；编译 | 编译约 7 分钟（4 核），下载另计 |
 | `env/make-rootfs.sh` | 下载静态链接的 busybox，打成 initramfs | 本环境约 3 秒 |
 | `env/vm shell [目录]` | 启动虚拟机，把目录（默认当前目录）挂到 `/mnt` | 内核启动约一秒 |
 
@@ -69,7 +69,7 @@ env/vm shell                      # boot
 
 ```
 2.0G	linux                 # kernel source
-1.6G	build-base            # build folder
+1.7G	build-base            # build folder
 988K	initramfs.cpio.gz
 ```
 

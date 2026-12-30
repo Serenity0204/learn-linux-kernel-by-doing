@@ -19,7 +19,7 @@ lkdring: 744044 messages sent, 744039 received, 0 bad
 
 ## 准备
 
-需要带 KCSAN 的内核。做过 lab 20/3 的可选部分就已经有了；否则要编一次（本书环境只给 2 个编译任务时约 18 分钟，占 1.7 GB 磁盘）。
+需要带 KCSAN 的内核。做过 lab 20/3 的可选部分就已经有了；否则要编一次（本书的 4 核环境约 10 分钟，占 1.8 GB 磁盘）。
 
 ```bash
 export LKD_WORK=${LKD_WORK:-$HOME/lkd-work}
