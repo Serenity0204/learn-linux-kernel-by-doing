@@ -69,8 +69,9 @@ figures() {
   if [ -n "$last" ]; then
     dirs=("projects/$unit/images")
     for ((n = 1; n <= last; n++)); do dirs+=("$(printf 'projects/%s/docs/step%02d/images' "$unit" "$n")"); done
-  elif [[ $unit != */* ]]; then
-    dirs=("$chapter/images")
+  else
+    [[ $unit == */* ]] || dirs=("$chapter/images")
+    for d in "${labdirs[@]}"; do dirs+=("$d/images"); done
   fi
   for d in "${dirs[@]}"; do
     svgs=("$d"/*.svg); [ -f "${svgs[0]}" ] || continue
@@ -122,13 +123,21 @@ job() {
 export -f job
 
 jobs_of_labs() {
-  local d id steps n kind
+  local d id steps n kind last
   for d in "${labdirs[@]}"; do
     id=${d#steps/}; id=${id%%_*}/$(sed -E 's|.*/lab([0-9]+)_.*|\1|' <<< "$d")
     echo "'$id starter' fail gs env/lab test $id --starter"
     for n in 1 2 3; do echo "'$id solution run $n' pass g$n env/lab test $id --solution"; done
     steps=$(grep -c '^## 第 [0-9]* 步' "$d/README.md")
     for ((n = 1; n < steps; n++)); do echo "'$id solution step $n' pass gp$n env/lab test $id --solution $n"; done
+    # a page in the new format: the code blocks up to step n must pass the tests up to step n
+    # (the last step gives solution/ exactly, which the static check compares)
+    if grep -q '^## 完整答案' "$d/README.md"; then
+      last=$((steps - 1))
+      # steps that are commands cannot be compared with solution/: test the result of the last one too
+      grep -q '^<!-- run -->' "$d/README.md" && last=$steps
+      for ((n = 1; n <= last; n++)); do echo "'$id follow step $n' pass gf$n env/lab test $id $n --follow"; done
+    fi
     # drivers once more under KASAN and lockdep; expect-splats marks labs that provoke reports on purpose
     if [ -f "$d/solution/Kbuild" ] && [ ! -f "$d/host-test.sh" ]; then
       kind=clean; [ -f "$d/expect-splats" ] && kind=pass

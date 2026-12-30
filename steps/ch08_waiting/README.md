@@ -424,7 +424,7 @@ blocking  CPU time: 0.00 s
 | Lab | 内容 |
 |---|---|
 | [Lab 08/1　让 /dev/pipe0 会等人](labs/lab1_pipe/README.md) | 非阻塞、阻塞读写、信号、`poll`、`SIGIO`，六步 |
-| [Lab 08/2　抓出五个等待的 bug](labs/lab2_bughunt/README.md) | 只给症状，自己找原因 |
+| [Lab 08/2　抓出五个等待的 bug](labs/lab2_bughunt/README.md) | 从症状出发，一步步查到出错的那一行；想自己抓也行 |
 | [Lab 08/3　内核线程和 completion](labs/lab3_worker/README.md) | 每请求一个 completion、超时与信号、引用计数、`kthread_stop`，四步 |
 
 <!-- labs -->

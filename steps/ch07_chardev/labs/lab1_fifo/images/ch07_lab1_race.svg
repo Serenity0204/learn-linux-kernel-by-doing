@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="658" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">两个写者不加锁：B 写的 bb 整个没了，还多出两个旧字节</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">开始时 in = 0。A 要写 aaa，B 要写 bb。时间从上往下走</text>
+<text x="60" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" xml:space="preserve">时刻</text>
+<text x="230" y="112" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">写者 A</text>
+<text x="520" y="112" font-size="16" fill="#DC2F45" text-anchor="middle" font-weight="700" xml:space="preserve">写者 B</text>
+<text x="718" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in</text>
+<text x="960" y="112" font-size="14" fill="#5B6B82" text-anchor="middle" font-weight="700" xml:space="preserve">缓冲区的下标 0–4（? 是旧内容）</text>
+<circle cx="60" cy="154" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<rect x="100" y="130" width="260" height="48" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="230" y="159.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">读到 in = 0</text>
+<text x="718" y="160" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="810" y="134" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="840" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="870" y="134" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="900" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="930" y="134" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="960" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="990" y="134" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="134" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="159.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<circle cx="60" cy="220" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="225.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<rect x="100" y="196" width="260" height="48" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="230" y="225.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">开始复制（缺页，被换下）</text>
+<rect x="390" y="196" width="260" height="48" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="520" y="225.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">读到 in = 0</text>
+<text x="718" y="226" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="810" y="200" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="840" y="225.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="870" y="200" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="900" y="225.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="930" y="200" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="960" y="225.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="990" y="200" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="225.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="200" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="225.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<circle cx="60" cy="286" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="291.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<rect x="390" y="262" width="260" height="48" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="520" y="291.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">把 bb 复制到下标 0、1</text>
+<text x="718" y="292" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="810" y="266" width="60" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="840" y="291.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">b</text>
+<rect x="870" y="266" width="60" height="40" rx="4" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.4"/>
+<text x="900" y="291.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">b</text>
+<rect x="930" y="266" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="960" y="291.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="990" y="266" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="291.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="266" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="291.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<circle cx="60" cy="352" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="357.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<rect x="100" y="328" width="260" height="48" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="230" y="357.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">把 aaa 复制到下标 0、1、2</text>
+<text x="718" y="358" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">0</text>
+<rect x="810" y="332" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="840" y="357.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="870" y="332" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="900" y="357.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="930" y="332" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="960" y="357.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="990" y="332" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="357.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="332" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="357.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<circle cx="60" cy="418" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="423.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<rect x="100" y="394" width="260" height="48" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="230" y="423.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">in += 3</text>
+<text x="718" y="424" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">3</text>
+<rect x="810" y="398" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="840" y="423.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="870" y="398" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="900" y="423.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="930" y="398" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="960" y="423.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="990" y="398" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="423.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="398" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="423.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<circle cx="60" cy="484" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="60" y="489.04" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<rect x="390" y="460" width="260" height="48" rx="8" fill="#FFE0E3" stroke="#DC2F45" stroke-width="1.8"/>
+<text x="520" y="489.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">in += 2</text>
+<text x="718" y="490" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">5</text>
+<rect x="810" y="464" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="840" y="489.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="870" y="464" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="900" y="489.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="930" y="464" width="60" height="40" rx="4" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.4"/>
+<text x="960" y="489.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">a</text>
+<rect x="990" y="464" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1020" y="489.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<rect x="1050" y="464" width="60" height="40" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+<text x="1080" y="489.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">?</text>
+<polyline points="992,512 992,522 1108,522 1108,512" fill="none" stroke="#DC2F45" stroke-width="2"/>
+<text x="1050" y="546" font-size="13" fill="#DC2F45" text-anchor="middle" xml:space="preserve">读者照样读出这两个旧字节</text>
+<rect x="32" y="590" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="618" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">「看 in → 复制 → 改 in」必须一口气做完：这一整段要用同一把锁包住</text>
+</svg>

@@ -248,8 +248,10 @@ static void *reader(void *arg)
 		if (atomic_fetch_add(&bytes_read, n) > 2L * WRITERS * PER_WRITER) {
 			static atomic_flag said = ATOMIC_FLAG_INIT;
 
-			if (!atomic_flag_test_and_set(&said))
-				printf("    read far more bytes than were written\n");
+			/* one thread reports and ends the process, the others wait */
+			if (atomic_flag_test_and_set(&said))
+				pause();
+			printf("    read far more bytes than were written\n");
 			_exit(1);
 		}
 	}

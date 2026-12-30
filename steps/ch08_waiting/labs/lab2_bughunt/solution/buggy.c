@@ -163,6 +163,7 @@ static ssize_t bug4_read(struct file *file, char __user *buf,
 	return ret;
 }
 
+/* This function is correct; the bug of /dev/bug5 is elsewhere. */
 static ssize_t bug5_read(struct file *file, char __user *buf,
 			 size_t count, loff_t *ppos)
 {

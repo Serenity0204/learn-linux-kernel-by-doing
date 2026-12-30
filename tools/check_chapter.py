@@ -9,6 +9,8 @@ import os
 import re
 import sys
 
+import follow_lab
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 problems = []
 refs = collections.Counter()
@@ -109,7 +111,7 @@ def english_prose(text):
 def check_language(folder, english=()):
     """Simplified characters in every text file; no English pages or figure titles (except the files in `english`)."""
     for base, dirs, names in os.walk(folder):
-        dirs[:] = [d for d in dirs if d != "my"]
+        dirs[:] = [d for d in dirs if d != "my" and not d.startswith("my.bak-")]
         for name in sorted(names):
             path = os.path.join(base, name)
             try:
@@ -228,13 +230,21 @@ def check_lab(folder):
     found = sections(text)
     titles = [t for t, _ in found]
     steps = [m[1] for m in (re.match(r"第 (\d+) 步", t) for t in titles) if m]
-    expected = ["目标", "准备"] + [f"第 {i} 步" for i in range(1, len(steps) + 1)] + ["做完了？", "想更进一步"]
+    # a page with 完整答案 is in the new format; the old one is accepted until every lab is rewritten
+    new = "完整答案" in titles
+    expected = (["目标", "准备"] + [f"第 {i} 步" for i in range(1, len(steps) + 1)] + ["完整答案"] * new
+                + ["做完了？", "想更进一步"])
     if [t.split("　")[0] for t in titles] != expected or not steps:
         bad(path, f"the sections must be {', '.join(expected)}; got {', '.join(titles)}")
     for title, body in found:
         if title == "目标" and "```" not in body:
             bad(path, "目标 shows no output")
-        if re.match(r"第 \d+ 步", title):
+        if re.match(r"第 \d+ 步", title) and new:
+            parts = [t.strip() for t in re.findall(r"^### (.*)$", no_code(body), re.M)]
+            wanted = ["要解决什么", "概念", "怎么想", "写代码", "跑一跑"]
+            if [t for t in parts if t in wanted] != wanted:
+                bad(path, f"{title}: needs the ### headings {'、'.join(wanted)}, in this order")
+        elif re.match(r"第 \d+ 步", title):
             missing = [k for k in ("做什么", "为什么", "动手", "你应该看到") if f"**{k}**" not in body]
             if missing:
                 bad(path, f"{title}: no {'、'.join(missing)}")
@@ -260,6 +270,12 @@ def check_lab(folder):
             bad(config, f"no env/configs/{kernel}.config")
         if f"env/build-kernel.sh {kernel}" not in text:
             bad(path, f"the lab needs the {kernel} kernel: say env/build-kernel.sh {kernel}")
+    if new:
+        problems.extend(follow_lab.check(folder))
+        for image in figures(path, text, 1, 2):
+            stem = re.sub(rf"^ch{chapter}_", "", os.path.splitext(os.path.basename(image))[0])
+            if not os.path.exists(os.path.join(folder, "images", "src", stem + ".py")):
+                bad(path, f"{image} has no source images/src/{stem}.py")
     check_links(path, text)
 
 

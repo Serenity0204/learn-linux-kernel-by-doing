@@ -38,9 +38,13 @@ article li { margin: .25em 0; }
 blockquote { margin: 1.2em 0; padding: 10px 18px; border-radius: 8px; background: #eff8fe; }
 blockquote p { margin: .3em 0; }
 code { font-family: var(--mono); font-size: .875em; background: #eef2f6; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-pre { margin: 1em 0; padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: var(--panel); font: 13.5px/1.6 var(--mono); }
+pre { margin: 1em 0; padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: var(--panel); font: 13.5px/1.6 var(--mono); tab-size: 8; }
 pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
 .scroll { overflow-x: auto; margin: 1em 0; }
+article .codehilite { position: relative; }
+article .copyable pre { padding-top: 30px; }
+.copy { position: absolute; top: 4px; right: 4px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--soft); font: 12px/1.8 var(--mono); opacity: .7; cursor: pointer; }
+.copy:hover, .copy:focus { opacity: 1; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
 th { background: var(--panel); }

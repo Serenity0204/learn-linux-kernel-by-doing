@@ -1,6 +1,7 @@
 _site/
 __pycache__/
 steps/*/labs/*/my/
+steps/*/labs/*/my.bak-*/
 projects/*/my/
 .vm-run
 .vm-exit

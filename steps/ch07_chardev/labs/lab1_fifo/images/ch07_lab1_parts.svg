@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">
+<defs><marker id="m0284C7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0284C7"/></marker><marker id="m7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity="0.16"/></filter></defs>
+<rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFDF8" stroke="#CBD5E1"/>
+<text x="32" y="44" font-size="22" fill="#1E293B" text-anchor="start" font-weight="700" xml:space="preserve">fifo0：一个节点、一张表、几个函数、一块内存</text>
+<text x="32" y="70" font-size="14" fill="#5B6B82" text-anchor="start" xml:space="preserve">echo 写进去的字节留在内核里，之后由 cat 读走。标号是在第几步做出来的</text>
+<rect x="32" y="100" width="250" height="390" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="157" y="130" font-size="16" fill="#0284C7" text-anchor="middle" font-weight="700" xml:space="preserve">用户程序</text>
+<rect x="60" y="160" width="194" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="157" y="192.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">echo hi &gt; …</text>
+<rect x="60" y="300" width="194" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="157" y="332.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cat /dev/fifo0</text>
+<rect x="60" y="410" width="194" height="54" rx="8" fill="#D3EEFC" stroke="#0284C7" stroke-width="1.8"/>
+<text x="157" y="442.4" font-size="15" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">cat …/fifo0/len</text>
+<rect x="350" y="100" width="260" height="390" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="480" y="130" font-size="16" fill="#7C3AED" text-anchor="middle" font-weight="700" xml:space="preserve">fifo_fops：函数表</text>
+<rect x="376" y="150" width="208" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="480" y="175.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.open  .release  ①</text>
+<rect x="376" y="200" width="208" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="480" y="225.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.write  ②</text>
+<rect x="376" y="300" width="208" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="480" y="325.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.read  ②</text>
+<rect x="376" y="350" width="208" height="40" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="480" y="375.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">.unlocked_ioctl  ⑤</text>
+<rect x="376" y="414" width="208" height="48" rx="8" fill="#E9DDFE" stroke="#7C3AED" stroke-width="1.8"/>
+<text x="480" y="433.04" font-size="14" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">len_show()  ⑥</text>
+<text x="480" y="454.04" font-size="13" fill="#5B6B82" text-anchor="middle" xml:space="preserve">走 sysfs，不走这张表</text>
+<polyline points="254,190 376,218" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="316" y="182" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">write</text>
+<polyline points="254,327 376,320" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<text x="316" y="310" font-size="13" fill="#0284C7" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">read</text>
+<polyline points="254,437 376,437" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#m0284C7)"/>
+<rect x="720" y="100" width="448" height="390" rx="12" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="944" y="130" font-size="16" fill="#0E9F6E" text-anchor="middle" font-weight="700" xml:space="preserve">内核内存</text>
+<text x="944" y="162" font-size="14" fill="#B7860B" text-anchor="middle" font-weight="700" xml:space="preserve">fifo_lock  ④：改下面的东西之前先拿它</text>
+<rect x="744" y="180" width="400" height="190" rx="10" fill="#FFFFFF" stroke="#B7860B" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="944" y="214" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="700" xml:space="preserve">fifo  ③：64 字节的环形缓冲区</text>
+<rect x="776" y="236" width="42" height="44" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="797" y="263.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">h</text>
+<rect x="818" y="236" width="42" height="44" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="839" y="263.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">i</text>
+<rect x="860" y="236" width="42" height="44" rx="4" fill="#CFF3E3" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="881" y="263.76" font-size="16" fill="#1E293B" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">\n</text>
+<rect x="902" y="236" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="944" y="236" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="986" y="236" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1028" y="236" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<rect x="1070" y="236" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+<text x="797" y="302" font-size="13" fill="#0E9F6E" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">out = 0</text>
+<text x="923" y="302" font-size="13" fill="#0E9F6E" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">in = 3</text>
+<text x="944" y="346" font-size="14" fill="#5B6B82" text-anchor="middle" xml:space="preserve">里面有 in − out = 3 个字节</text>
+<rect x="768" y="414" width="352" height="48" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8"/>
+<text x="944" y="443.04" font-size="14" fill="#1E293B" text-anchor="middle" xml:space="preserve">users：现在开着几个  ①</text>
+<polyline points="584,220 744,240" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="662" y="212" font-size="13" fill="#7C3AED" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">copy_from_user</text>
+<polyline points="744,320 584,320" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#m7C3AED)"/>
+<text x="662" y="346" font-size="13" fill="#7C3AED" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" xml:space="preserve">copy_to_user</text>
+<rect x="32" y="530" width="1136" height="46" rx="10" fill="#F1F5F9"/>
+<text x="600" y="558" font-size="15" fill="#1E293B" text-anchor="middle" xml:space="preserve">数据属于驱动，不属于任何一次打开：echo 退出以后，那 3 个字节还在</text>
+</svg>

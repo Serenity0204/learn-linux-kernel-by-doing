@@ -9,6 +9,7 @@ import shutil
 import sys
 
 import markdown
+from markdown.preprocessors import Preprocessor
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -46,6 +47,40 @@ def sources(folder):
     for base, _, names in os.walk(top):
         found += [os.path.relpath(os.path.join(base, n), top) for n in names if language(n)]
     return sorted(found, key=lambda n: ("/" in n, not n.endswith(".h"), n in ("Kbuild", "Makefile"), n))
+
+
+class KeepTabs(Preprocessor):
+    """Python-Markdown turns every tab into spaces. Keep the tabs of fenced code blocks: readers copy
+    that code into kernel sources and Makefiles. Takes the place of its "normalize_whitespace"."""
+
+    def run(self, lines):
+        fence, out = None, []
+        for line in "\n".join(lines).replace("\x02", "").replace("\x03", "").replace("\r", "").split("\n"):
+            mark = re.match(r"(`{3,}|~{3,})", line)
+            if fence is None and mark:
+                fence = mark[1]
+            elif fence and line.rstrip() == fence:
+                fence = None
+            elif fence:
+                out.append(line)
+                continue
+            line = line.expandtabs(self.md.tab_length)
+            out.append(line if line.strip(" ") else "")
+        return out + ["", ""]
+
+
+# Buttons only on blocks that are highlighted as code (not on program output, not on diffs: the +/- would come along).
+COPY = """<script>
+for (const block of document.querySelectorAll("article .codehilite")) {
+  if (!navigator.clipboard || !block.querySelector("pre span[class]:not(.w)") || block.querySelector(".gi, .gd")) continue;
+  const button = document.createElement("button");
+  button.className = "copy"; button.type = "button"; button.textContent = "复制";
+  button.onclick = () => navigator.clipboard.writeText(block.querySelector("pre").textContent)
+    .then(() => { button.textContent = "已复制"; setTimeout(() => button.textContent = "复制", 1500); });
+  block.append(button);
+  block.classList.add("copyable");
+}
+</script>"""
 
 
 PAGES = {}   # folder in the repository -> folder of the page on the site
@@ -137,9 +172,11 @@ class Page:
 
     def body(self):
         text = self.text.replace("<details>", '<details markdown="1">')
-        out = markdown.markdown(text, extensions=["tables", "fenced_code", "codehilite", "md_in_html", "sane_lists", "toc"],
-                                extension_configs={"codehilite": {"guess_lang": False},
-                                                   "toc": {"slugify": lambda value, sep: re.sub(r"\s+", sep, value.strip())}})
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "codehilite", "md_in_html", "sane_lists", "toc"],
+                               extension_configs={"codehilite": {"guess_lang": False},
+                                                  "toc": {"slugify": lambda value, sep: re.sub(r"\s+", sep, value.strip())}})
+        md.preprocessors.register(KeepTabs(md), "normalize_whitespace", 30)
+        out = md.convert(text)
         out = re.sub(r'<a href="([^"]+)"', lambda m: f'<a href="{self.link(m.group(1))}"', out)
         out = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>',
                      r'<a class="figure" href="\2"><img alt="\1" src="\2"></a>', out)
@@ -212,6 +249,7 @@ def html_page(title, side, main, up):
 <details class="menu"><summary>目录</summary><nav aria-label="章节">{side}</nav></details>
 <aside><nav aria-label="章节">{side}</nav></aside>
 <main id="main">{main}</main>
+{COPY}
 </body>
 </html>
 """

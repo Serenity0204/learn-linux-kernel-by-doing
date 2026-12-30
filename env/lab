@@ -4,20 +4,48 @@
 #   env/lab shell ch07/1              builds, then opens a VM with your code in /mnt
 #   env/lab test  ch07/1 [step]       builds, then runs the tests in a VM (all steps, or up to one)
 #   env/lab reset ch07/1              throws your code away and starts again from starter/
-# Your code is in the lab's my/ folder, copied from starter/ the first time. --solution uses solution/.
+#   env/lab reset ch07/1 --step 3     stuck? gives you the code as it is after step 3 of the page (my/ is kept aside)
+# Your code is in the lab's my/ folder, copied from starter/ the first time. --solution uses solution/,
+# --follow builds what the code blocks of the page give (up to the step you name).
 set -euo pipefail
 source "$(dirname "$0")/common.sh"; source "$ROOT/env/unit.sh"
-usage() { sed -n '2,8s/^# \?//p' "$0"; exit 2; }
+usage() { sed -n '2,10s/^# \?//p' "$0"; exit 2; }
 [ $# -ge 2 ] || usage
-action=$1; name=$2; shift 2; variant=my; step=
-for a in "$@"; do case $a in --solution) variant=solution ;; --starter) variant=starter ;; *) step=$a ;; esac; done
+action=$1; name=$2; shift 2; variant=my; step=; reset_to=
+while [ $# -gt 0 ]; do
+  case $1 in
+  --solution) variant=solution ;;
+  --starter) variant=starter ;;
+  --follow) variant=follow ;;
+  --step) [[ $action == reset && ${2:-} =~ ^[0-9]+$ ]] || usage; reset_to=$2; shift ;;
+  *) step=$1 ;;
+  esac
+  shift
+done
 case $action in build|shell|test|reset) ;; *) usage ;; esac
+# "reset ch07/1 3" is a mistyped "--step 3": it must not delete my/
+[[ $action != reset || -z $step ]] || usage
 lab=$(ls -d "$ROOT"/steps/"${name%%/*}"_*/labs/lab"${name##*/}"_* 2>/dev/null) || { echo "no lab $name" >&2; exit 2; }
 use_config "$lab"
+if [ "$action" = reset ] && [ -n "$reset_to" ]; then
+  # build the new copy first: if the page does not apply, my/ stays where it is
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  python3 "$ROOT/tools/follow_lab.py" "$name" "$reset_to" -o "$tmp/my" > /dev/null
+  if [ -e "$lab/my" ]; then
+    n=1; while [ -e "$lab/my.bak-$n" ]; do n=$((n + 1)); done
+    mv "$lab/my" "$lab/my.bak-$n"; echo "your old code is now in ${lab#"$ROOT"/}/my.bak-$n"
+  fi
+  cp -r "$tmp/my" "$lab/my"; echo "${lab#"$ROOT"/}/my is now as after step $reset_to"; exit
+fi
 if [ "$action" = reset ]; then rm -rf "$lab/my"; cp -r "$lab/starter" "$lab/my"; echo "fresh copy in ${lab#"$ROOT"/}/my"; exit; fi
 if [ $variant = my ] && [ ! -d "$lab/my" ]; then cp -r "$lab/starter" "$lab/my"; echo "copied starter/ to ${lab#"$ROOT"/}/my"; fi
 
 new_out "$WORK/labs/$CONFIG/${name/\//-}-$variant" "$name"
-cp -r "$lab/$variant/." "$OUT/"; cp "$lab"/*test.sh "$OUT/"
+src=$lab/$variant
+if [ $variant = follow ]; then
+  src=$OUT.src; rm -rf "$src"
+  python3 "$ROOT/tools/follow_lab.py" "$name" $step -o "$src" > /dev/null
+fi
+cp -r "$src/." "$OUT/"; cp "$lab"/*test.sh "$OUT/"
 use_vm_conf "$lab"
 run_out "$action" "$name" "$step"
